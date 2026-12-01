@@ -38,7 +38,7 @@ from wagtail.models import (
 )
 from wagtail.search import index
 
-from .blocks import BaseStreamBlock
+from .blocks import BaseStreamBlock, HeroSlideBlock
 
 # Allow filtering by collection
 Image.api_fields = [APIField("collection")]
@@ -327,6 +327,13 @@ class HomePage(Page):
     """
 
     # Hero section of HomePage
+    hero_slides = StreamField(
+        [("slide", HeroSlideBlock())],
+        blank=True,
+        use_json_field=True,
+        verbose_name="首頁輪播圖片",
+        help_text="新增圖片後可拖曳排序；請填寫替代文字，並發布頁面使修改生效。",
+    )
     hero_badge = models.CharField(max_length=255, blank=True, default="")
     image = models.ForeignKey(
         "wagtailimages.Image",
@@ -452,6 +459,7 @@ class HomePage(Page):
     )
 
     content_panels = Page.content_panels + [
+        FieldPanel("hero_slides"),
         MultiFieldPanel(
             [
                 FieldPanel("image"),
@@ -514,6 +522,7 @@ class HomePage(Page):
     promote_panels = _search_engine_promote_panels()
 
     api_fields = [
+        APIField("hero_slides"),
         APIField("image"),
         APIField("hero_badge"),
         APIField("hero_text"),

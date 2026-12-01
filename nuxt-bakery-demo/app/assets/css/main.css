@@ -41,7 +41,7 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   scroll-behavior: smooth;
 }
 
@@ -1153,6 +1153,103 @@ h3 {
   margin-right: auto;
   margin-left: auto;
   padding-bottom: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+
+.home-showcase {
+  background: var(--color-navy);
+}
+
+.home-showcase > h1:not(.visually-hidden) {
+  max-width: none;
+  margin: 0;
+  padding: 2rem;
+  color: #fff;
+}
+
+.home-carousel {
+  display: grid;
+  background: var(--color-navy);
+}
+
+.home-carousel-slide {
+  min-width: 0;
+  grid-row: 1;
+}
+
+.home-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-carousel-controls {
+  display: flex;
+  grid-row: 2;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: #fff;
+}
+
+.carousel-button {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: #fff;
+  background: var(--color-navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.carousel-button:hover,
+.carousel-play {
+  border-color: var(--color-lime);
+  color: var(--color-navy);
+  background: var(--color-lime);
+}
+
+.carousel-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.home-carousel-status {
+  font-size: 1rem;
+}
+
+.home-page > .home-news-below {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 2rem auto;
+  box-sizing: border-box;
+}
+
+.home-news-below .section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.home-news-below .content-card h3 {
+  font-size: 1.125rem;
+}
+
+.home-news-below .content-card__number,
+.home-news-below a.content-link {
+  font-size: 1rem;
 }
 
 .standard-page {

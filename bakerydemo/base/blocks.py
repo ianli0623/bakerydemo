@@ -49,6 +49,30 @@ def get_image_api_representation(image, filter_spec=None):
     return representation
 
 
+class HeroSlideBlock(StructBlock):
+    image = ImageChooserBlock(label="輪播圖片", required=True)
+    alt_text = CharBlock(
+        label="圖片替代文字",
+        required=True,
+        max_length=500,
+        help_text="請寫出圖片傳達的內容；圖片含文字時，需包含完整文字。",
+    )
+
+    def get_api_representation(self, value, context=None):
+        image = value.get("image")
+        return {
+            "image": get_image_api_representation(image, "width-2100")
+            if image
+            else None,
+            "alt_text": value.get("alt_text", ""),
+        }
+
+    class Meta:
+        icon = "image"
+        label = "輪播圖片"
+        label_format = "{alt_text}"
+
+
 class ContentLinkBlock(StructBlock):
     label = CharBlock(
         required=False,

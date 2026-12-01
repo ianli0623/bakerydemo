@@ -163,7 +163,17 @@ export type BakeryStreamBlock =
 
 export type BakeryPageReference = BakeryPageSummary;
 
+export interface BakeryHeroSlideBlock {
+  id: string;
+  type: 'slide';
+  value: {
+    image: BakeryImage | null;
+    alt_text: string;
+  };
+}
+
 export interface BakeryHomePage extends BakeryPageSummary {
+  hero_slides?: BakeryHeroSlideBlock[];
   hero_badge: string;
   hero_text: string;
   hero_cta: string;

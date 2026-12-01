@@ -1,4 +1,14 @@
 {
+  "carousel": {
+    "label": "Homepage highlights",
+    "description": "carousel",
+    "slide": "slide",
+    "play": "Start slideshow",
+    "pause": "Pause slideshow",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "position": "Slide {current} of {total}"
+  },
   "accessibility": {
     "skipToContent": "Skip to main content",
     "toolbar": "Website accessibility tools",

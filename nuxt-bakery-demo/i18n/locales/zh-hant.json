@@ -1,4 +1,14 @@
 {
+  "carousel": {
+    "label": "首頁主視覺",
+    "description": "圖片輪播",
+    "slide": "投影片",
+    "play": "開始輪播",
+    "pause": "暫停輪播",
+    "previous": "上一張",
+    "next": "下一張",
+    "position": "第 {current} 張，共 {total} 張"
+  },
   "accessibility": {
     "skipToContent": "跳到主要內容",
     "toolbar": "網站輔助工具",

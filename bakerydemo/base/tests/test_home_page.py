@@ -61,6 +61,7 @@ class HomePageRenderTest(WagtailPageTestCase):
                 "slug": "test-home-2",
                 "hero_text": "Welcome",
                 "hero_cta": "Get Started",
+                "hero_slides": streamfield([]),
                 "body": streamfield(
                     [
                         ("text", "This is some dummy content for the body block"),
