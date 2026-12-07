@@ -52,6 +52,23 @@ export interface BakeryCard {
   link: BakeryContentLink | null;
 }
 
+export interface BakeryNewsItem {
+  id: number | string;
+  date: string;
+  title: string;
+  category: string;
+  link: BakeryContentLink;
+}
+
+export interface BakeryNewsList {
+  source: 'legacy' | 'unified';
+  items: BakeryNewsItem[];
+  total_count: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+}
+
 export interface BakeryCardGridBlock {
   id: string;
   type: 'card_grid';
@@ -98,6 +115,39 @@ export interface BakeryProcessStepsBlock {
     heading: string;
     introduction: string;
     steps: BakeryProcessStep[];
+  };
+}
+
+export interface BakeryOrganizationTableBlock {
+  id: string;
+  type: 'organization_table';
+  value: {
+    kind: 'bodies' | 'labs';
+    heading: string;
+    anchor_id: string;
+    rows: Array<{
+      accreditation_number: string;
+      accreditation_url: string;
+      organization: string;
+      unit_name: string;
+      valid_from: string;
+      valid_until: string;
+      contact: string;
+      phones: string[];
+      email: string;
+    }>;
+  };
+}
+
+export interface BakeryFaqGroupsBlock {
+  id: string;
+  type: 'faq_groups';
+  value: {
+    heading: string;
+    categories: Array<{
+      title: string;
+      items: Array<{ question: string; answer: string; source: string }>;
+    }>;
   };
 }
 
@@ -158,6 +208,8 @@ export type BakeryStreamBlock =
   | BakeryCardGridBlock
   | BakeryDocumentTableBlock
   | BakeryProcessStepsBlock
+  | BakeryFaqGroupsBlock
+  | BakeryOrganizationTableBlock
   | BakeryCaseStudyBlock
   | { id: string; type: 'embed_block'; value: string };
 

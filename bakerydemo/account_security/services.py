@@ -38,9 +38,19 @@ def get_password_expiry_status(user, at=None):
         return None
 
     at = at or timezone.now()
-    max_age = timedelta(
-        days=getattr(settings, "ACCOUNT_SECURITY_PASSWORD_MAX_AGE_DAYS", 90)
+    max_age_days = getattr(settings, "ACCOUNT_SECURITY_PASSWORD_MAX_AGE_DAYS", 90)
+    overrides = getattr(settings, "ACCOUNT_SECURITY_PASSWORD_MAX_AGE_BY_EMAIL", {})
+    email = (user.email or "").strip().casefold()
+    account_max_age = (
+        overrides.get(email) if email and isinstance(overrides, dict) else None
     )
+    if (
+        isinstance(account_max_age, int)
+        and not isinstance(account_max_age, bool)
+        and account_max_age > 0
+    ):
+        max_age_days = account_max_age
+    max_age = timedelta(days=max_age_days)
     expires_at = state.password_changed_at + max_age
     remaining_days = math.ceil((expires_at - at).total_seconds() / 86400)
 

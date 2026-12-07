@@ -11,6 +11,7 @@ from wagtail.images.views.serve import ServeView
 from bakerydemo.search import views as search_views
 
 from .api import api_router
+from .base.news_api import public_news
 from .base.public_api import public_site_settings
 
 urlpatterns = [
@@ -25,6 +26,7 @@ urlpatterns = [
     ),
     path("search/", search_views.search, name="search"),
     path("sitemap.xml", sitemap),
+    path("api/v2/news/", public_news, name="public_news"),
     path("api/v2/", api_router.urls),
     path("api/site-settings/", public_site_settings, name="public_site_settings"),
     path("__debug__/", include(debug_toolbar.urls)),

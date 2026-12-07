@@ -5,45 +5,12 @@ const props = defineProps<{ slides: HomeSlide[] }>();
 const { t } = useI18n();
 const state = reactive(new HomeCarouselController(props.slides.length));
 const activeSlide = computed(() => props.slides[state.activeIndex]);
-let timer: ReturnType<typeof setInterval> | undefined;
-let motionQuery: MediaQueryList | undefined;
-
-function clearTimer() {
-  if (timer !== undefined) clearInterval(timer);
-  timer = undefined;
-}
-
-function stopForHiddenPage() {
-  if (document.hidden) state.pause();
-}
-
-function stopForMotionPreference(event: MediaQueryListEvent) {
-  if (event.matches) state.pause();
-}
+const slideId = useId();
 
 watch(
   () => props.slides,
   (slides) => state.reset(slides.length),
 );
-watch(
-  () => state.playing,
-  (playing) => {
-    clearTimer();
-    if (playing) timer = setInterval(() => state.tick(), 8000);
-  },
-);
-
-onMounted(() => {
-  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  motionQuery.addEventListener('change', stopForMotionPreference);
-  document.addEventListener('visibilitychange', stopForHiddenPage);
-});
-
-onBeforeUnmount(() => {
-  clearTimer();
-  motionQuery?.removeEventListener('change', stopForMotionPreference);
-  document.removeEventListener('visibilitychange', stopForHiddenPage);
-});
 </script>
 
 <template>
@@ -54,37 +21,9 @@ onBeforeUnmount(() => {
     :aria-roledescription="
       state.canRotate ? t('carousel.description') : undefined
     "
-    @focusin="state.pause()"
-    @mouseenter="state.pause()"
   >
-    <div v-if="state.canRotate" class="home-carousel-controls">
-      <button
-        class="carousel-button carousel-play"
-        type="button"
-        @click="state.playing ? state.pause() : state.start()"
-      >
-        {{ state.playing ? t('carousel.pause') : t('carousel.play') }}
-      </button>
-      <button class="carousel-button" type="button" @click="state.previous()">
-        {{ t('carousel.previous') }}
-      </button>
-      <span
-        class="home-carousel-status"
-        :aria-live="state.playing ? 'off' : 'polite'"
-        aria-atomic="true"
-      >
-        {{
-          t('carousel.position', {
-            current: state.activeIndex + 1,
-            total: slides.length,
-          })
-        }}
-      </span>
-      <button class="carousel-button" type="button" @click="state.next()">
-        {{ t('carousel.next') }}
-      </button>
-    </div>
     <div
+      :id="slideId"
       class="home-carousel-slide"
       role="group"
       :aria-roledescription="state.canRotate ? t('carousel.slide') : undefined"
@@ -107,5 +46,48 @@ onBeforeUnmount(() => {
         fetchpriority="high"
       />
     </div>
+    <template v-if="state.canRotate">
+      <button
+        class="carousel-arrow carousel-arrow--previous"
+        type="button"
+        :aria-label="t('carousel.previous')"
+        :title="t('carousel.previous')"
+        :aria-controls="slideId"
+        @click="state.previous()"
+      >
+        <span class="carousel-arrow__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="m14 6-6 6 6 6" />
+          </svg>
+        </span>
+      </button>
+      <button
+        class="carousel-arrow carousel-arrow--next"
+        type="button"
+        :aria-label="t('carousel.next')"
+        :title="t('carousel.next')"
+        :aria-controls="slideId"
+        @click="state.next()"
+      >
+        <span class="carousel-arrow__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="m10 6 6 6-6 6" />
+          </svg>
+        </span>
+      </button>
+      <span
+        class="home-carousel-status visually-hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {{
+          t('carousel.position', {
+            current: state.activeIndex + 1,
+            total: slides.length,
+          })
+        }}
+      </span>
+    </template>
   </section>
 </template>

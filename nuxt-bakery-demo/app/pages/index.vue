@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type {
   BakeryHomeViewModel,
+  BakeryNewsList,
   BakerySiteSettings,
 } from '#shared/types/bakery';
 import { normalizeBakeryLocale } from '#shared/utils/locale';
-import CardGrid from '~/components/blocks/CardGrid.vue';
+import { getNewsPage } from '~/utils/news';
 import {
   getLocalizedSeoLinks,
   getPageSeoPresentation,
@@ -14,6 +15,16 @@ import { toHomeSlides } from '~/utils/home-carousel';
 
 const { locale, t } = useI18n();
 const localeQuery = computed(() => ({ locale: locale.value }));
+const route = useRoute();
+const newsQuery = computed(() => ({
+  locale: locale.value,
+  page: String(getNewsPage(route.query.news_page)),
+}));
+const {
+  data: news,
+  error: newsError,
+  refresh: refreshNews,
+} = await useFetch<BakeryNewsList>('/api/bakery/news', { query: newsQuery });
 const {
   data: home,
   status,
@@ -110,12 +121,21 @@ useHead(() => ({
         <HomeCarousel :slides="heroSlides" />
       </section>
 
-      <section
-        v-if="homePresentation.newsBlock"
-        class="home-news home-news-below"
-        :aria-label="homePresentation.newsBlock.value.heading"
-      >
-        <CardGrid :value="homePresentation.newsBlock.value" />
+      <section class="home-news home-news-below" :aria-label="t('news.title')">
+        <div v-if="newsError" class="state-panel state-error" role="alert">
+          <div>
+            <h2 class="section-title">{{ t('news.title') }}</h2>
+            <p>{{ t('news.loadError') }}</p>
+          </div>
+          <button
+            class="button button-secondary"
+            type="button"
+            @click="refreshNews()"
+          >
+            {{ t('status.retry') }}
+          </button>
+        </div>
+        <NewsList v-else-if="news" :news="news" />
       </section>
 
       <div v-if="homePresentation.remainingBlocks.length" class="home-body">

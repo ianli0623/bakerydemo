@@ -1,94 +1,144 @@
 <script setup lang="ts">
-import type { BakerySiteSettings, BakeryStandardPage } from '#shared/types/bakery'
-import { isMissingBakeryPageError, isValidStandardPageSlug } from '#shared/utils/bakery'
-import { normalizeBakeryLocale } from '#shared/utils/locale'
+import type {
+  BakerySiteSettings,
+  BakeryStandardPage,
+} from '#shared/types/bakery';
+import {
+  isMissingBakeryPageError,
+  isValidStandardPageSlug,
+} from '#shared/utils/bakery';
+import { normalizeBakeryLocale } from '#shared/utils/locale';
+import { needsSharedResourceProcess } from '~/utils/resource-tabs';
 import {
   getLocalizedSeoLinks,
-  getPageSeoPresentation
-} from '#shared/utils/localized-seo'
-import { getStandardPagePresentation } from '~/utils/site-presentation'
+  getPageSeoPresentation,
+} from '#shared/utils/localized-seo';
+import {
+  getAboutPagePresentation,
+  getStandardPagePresentation,
+} from '~/utils/site-presentation';
 
-const route = useRoute()
-const { locale, t } = useI18n()
-const slug = computed(() => String(route.params.slug ?? ''))
-const localeQuery = computed(() => ({ locale: locale.value }))
+definePageMeta({ scrollToTop: true });
+
+const route = useRoute();
+const { locale, t } = useI18n();
+const slug = computed(() => String(route.params.slug ?? ''));
+const localeQuery = computed(() => ({ locale: locale.value }));
 
 function missingPageError() {
   return createError({
     statusCode: 404,
-    statusMessage: t('status.notFound')
-  })
+    statusMessage: t('status.notFound'),
+  });
 }
 
 if (!isValidStandardPageSlug(route.params.slug)) {
-  throw missingPageError()
+  throw missingPageError();
 }
 
 watch(slug, (value) => {
   if (!isValidStandardPageSlug(value)) {
-    showError(missingPageError())
+    showError(missingPageError());
   }
-})
+});
 
 const requestUrl = computed(
-  () => `/api/bakery/pages/${encodeURIComponent(slug.value)}`
-)
+  () => `/api/bakery/pages/${encodeURIComponent(slug.value)}`,
+);
 
-const { data: page, status, error, refresh } =
-  await useFetch<BakeryStandardPage>(requestUrl, { query: localeQuery })
-const { data: settings } =
-  await useFetch<BakerySiteSettings>('/api/bakery/site-settings', {
-    query: localeQuery
-  })
+const {
+  data: page,
+  status,
+  error,
+  refresh,
+} = await useFetch<BakeryStandardPage>(requestUrl, { query: localeQuery });
+const { data: settings } = await useFetch<BakerySiteSettings>(
+  '/api/bakery/site-settings',
+  {
+    query: localeQuery,
+  },
+);
+
+const {
+  data: resourceProcess,
+  status: resourceProcessStatus,
+  refresh: refreshResourceProcess,
+} = await useAsyncData<Pick<BakeryStandardPage, 'body'>>(
+  () => `resource-process-${locale.value}-${slug.value}`,
+  async () => {
+    if (!page.value || !needsSharedResourceProcess(slug.value, page.value.body))
+      return { body: [] };
+    return await $fetch<BakeryStandardPage>('/api/bakery/pages/certification', {
+      query: localeQuery.value,
+      timeout: 10_000,
+      retry: 0,
+    });
+  },
+  { server: false, lazy: true, watch: [page] },
+);
 
 const presentation = computed(() =>
-  page.value ? getStandardPagePresentation(slug.value, page.value) : null
-)
-const reservedSectionAnchors = computed(() =>
-  presentation.value?.sections.map(section => section.anchorId) ?? []
-)
+  page.value
+    ? slug.value === 'about'
+      ? getAboutPagePresentation(page.value, route.query.section)
+      : getStandardPagePresentation(slug.value, page.value)
+    : null,
+);
+const reservedSectionAnchors = computed(
+  () => presentation.value?.sections.map((section) => section.anchorId) ?? [],
+);
 
 if (isMissingBakeryPageError(error.value)) {
-  throw missingPageError()
+  throw missingPageError();
 }
 
 watch(error, (value) => {
   if (isMissingBakeryPageError(value)) {
-    showError(missingPageError())
+    showError(missingPageError());
   }
-})
+});
 
-const seoPresentation = computed(() => getPageSeoPresentation(
-  {
-    title: page.value?.title || 'SEMI E187',
-    seoTitle: page.value?.meta.seo_title || '',
-    searchDescription: page.value?.meta.search_description || '',
-    introduction: page.value?.introduction || ''
-  },
-  settings.value?.title_suffix || ''
-))
-const requestOrigin = useRequestURL().origin
-const seoLinks = computed(() => getLocalizedSeoLinks(
-  requestOrigin,
-  normalizeBakeryLocale(locale.value),
-  slug.value
-))
+const seoPresentation = computed(() =>
+  getPageSeoPresentation(
+    {
+      title:
+        presentation.value?.sections[0]?.title ||
+        page.value?.title ||
+        'SEMI E187',
+      seoTitle:
+        slug.value === 'about' && route.query.section
+          ? ''
+          : page.value?.meta.seo_title || '',
+      searchDescription: page.value?.meta.search_description || '',
+      introduction: page.value?.introduction || '',
+    },
+    settings.value?.title_suffix || '',
+  ),
+);
+const requestOrigin = useRequestURL().origin;
+const seoLinks = computed(() =>
+  getLocalizedSeoLinks(
+    requestOrigin,
+    normalizeBakeryLocale(locale.value),
+    slug.value,
+  ),
+);
 
 useSeoMeta({
   title: () => seoPresentation.value.title,
-  description: () => seoPresentation.value.description
-})
+  description: () => seoPresentation.value.description,
+});
 useHead(() => ({
   link: [
     { rel: 'canonical', href: seoLinks.value.canonical },
-    ...seoLinks.value.alternatives.map(alternative => ({
+    ...seoLinks.value.alternatives.map((alternative) => ({
       rel: 'alternate' as const,
       type: 'text/html',
       hreflang: alternative.hreflang,
-      href: alternative.href
-    }))
-  ]
-}))
+      href: alternative.href,
+    })),
+  ],
+}));
 </script>
 
 <template>
@@ -126,13 +176,15 @@ useHead(() => ({
         class="standard-section"
         :class="[
           `standard-section--${section.layout}`,
-          `standard-section--${section.surface}`
+          `standard-section--${section.surface}`,
         ]"
         :aria-labelledby="section.headingId"
       >
         <div class="standard-section__inner">
           <header class="standard-section__intro">
-            <p class="section-kicker">{{ section.kicker }}</p>
+            <p v-if="section.kicker" class="section-kicker">
+              {{ section.kicker }}
+            </p>
             <component
               :is="sectionIndex === 0 ? 'h1' : 'h2'"
               :id="section.headingId"
@@ -155,7 +207,28 @@ useHead(() => ({
           </header>
 
           <div v-if="section.body.length" class="standard-section__body">
+            <ResourceTabs
+              v-if="slug === 'resources'"
+              :blocks="section.body"
+              :process-blocks="resourceProcess?.body || []"
+              :process-status="resourceProcessStatus"
+              @retry="refreshResourceProcess()"
+            />
+            <CertificationTabs
+              v-else-if="slug === 'certification'"
+              :blocks="section.body"
+              :reserved-anchors="reservedSectionAnchors"
+            />
+            <EcosystemTabs
+              v-else-if="slug === 'ecosystem' && sectionIndex === 0"
+              :blocks="section.body"
+              :reserved-anchors="reservedSectionAnchors"
+              :case-kicker="page.secondary_section_kicker"
+              :case-heading="page.secondary_section_heading"
+              :case-introduction="page.secondary_section_introduction"
+            />
             <StreamField
+              v-else
               :blocks="section.body"
               :reserved-anchors="reservedSectionAnchors"
               :page-slug="slug"
@@ -163,6 +236,9 @@ useHead(() => ({
           </div>
         </div>
       </section>
+      <p v-if="!presentation.sections.length" class="state-panel" role="status">
+        {{ t('status.sectionUnavailable') }}
+      </p>
     </article>
   </main>
 </template>

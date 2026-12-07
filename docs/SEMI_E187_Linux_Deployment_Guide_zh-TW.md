@@ -370,7 +370,10 @@ set +a
 
 python manage.py migrate --noinput
 python manage.py createsuperuser
-python manage.py collectstatic --noinput
+(
+  umask 022
+  python manage.py collectstatic --noinput
+)
 python manage.py check --deploy \
   --settings=bakerydemo.settings.production
 
@@ -742,7 +745,10 @@ set +a
 
 python manage.py migrate --noinput
 python manage.py showmigrations account_security
-python manage.py collectstatic --noinput
+(
+  umask 022
+  python manage.py collectstatic --noinput
+)
 python manage.py check --deploy \
   --settings=bakerydemo.settings.production
 
@@ -947,7 +953,10 @@ set +a
 
 python manage.py migrate --noinput
 python manage.py showmigrations account_security
-python manage.py collectstatic --noinput
+(
+  umask 022
+  python manage.py collectstatic --noinput
+)
 python manage.py check --deploy \
   --settings=bakerydemo.settings.production
 
@@ -1069,6 +1078,8 @@ sudo journalctl -u redis-server -n 100 --no-pager
 - [ ] 三張 Passkey 資料表存在。
 - [ ] Fast-ID 若啟用，`backend.env` 已完整設定，管理 Token 已輪替，且通過第 22.4 節測試。
 - [ ] `collectstatic` 與 `check --deploy` 已完成。
+- [ ] 公開靜態資源收集程序使用 `umask 022`；Nginx 使用者可讀取 `STATIC_ROOT` 內的檔案及 `.gz`／`.br` 壓縮檔，並可進入所有子目錄。
+- [ ] 經公開 HTTPS、Nginx 及 Cloudflare 實際取得 Windows Hello 登入頁引用的 `passkeys.<hash>.js`，確認 HTTP 200 與 JavaScript MIME。只測試 Django 回環連接埠不足以驗證 Nginx 的檔案權限。
 - [ ] `check --deploy` 沒有任何 `account_security` 錯誤。
 - [ ] `npm test`、`npm run typecheck` 與 `npm run build` 已完成。
 - [ ] systemd 前後台服務已設為開機自動啟動。

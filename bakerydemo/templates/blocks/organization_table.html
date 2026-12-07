@@ -1,0 +1,48 @@
+<section id="{{ value.anchor_id }}">
+    <h2>{{ value.heading }}</h2>
+    <table>
+        <caption>{{ value.heading }}</caption>
+        <thead>
+            <tr>
+                {% if page.locale.language_code == "en" %}
+                    <th scope="col">TAF Accreditation Number</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">{% if value.kind == "bodies" %}Certification Body Name{% else %}Laboratory Name{% endif %}</th>
+                    <th scope="col">Accreditation Validity Period</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Contact Number</th>
+                    <th scope="col">Email</th>
+                {% else %}
+                    <th scope="col">TAF 認證編號</th>
+                    <th scope="col">機構名稱</th>
+                    <th scope="col">{% if value.kind == "bodies" %}驗證機構名稱{% else %}實驗室名稱{% endif %}</th>
+                    <th scope="col">認證有效期間</th>
+                    <th scope="col">聯絡人</th>
+                    <th scope="col">連絡電話</th>
+                    <th scope="col">電子郵件</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in value.rows %}
+                <tr>
+                    <th scope="row">
+                        {% if row.accreditation_url %}
+                            <a href="{{ row.accreditation_url }}" target="_blank" rel="noopener noreferrer">{{ row.accreditation_number }}</a>
+                        {% else %}
+                            {{ row.accreditation_number }}
+                        {% endif %}
+                    </th>
+                    <td>{{ row.organization }}</td>
+                    <td>{{ row.unit_name }}</td>
+                    <td>{{ row.valid_from|date:"Y/m/d" }} ~ {{ row.valid_until|date:"Y/m/d" }}</td>
+                    <td>{{ row.contact }}</td>
+                    <td>{% for phone in row.phones %}{{ phone }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+                    <td>{{ row.email }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7">{% if page.locale.language_code == "en" %}No entries have been announced yet.{% else %}目前尚無公告資料。{% endif %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>

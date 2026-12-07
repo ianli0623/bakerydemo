@@ -105,6 +105,36 @@ class HomeCarouselPublishingTests(TestCase):
             [image.pk for image in reversed(self.images)],
         )
 
+    def test_carousel_renditions_fit_both_limits_without_enlarging_small_images(self):
+        block = blocks.HeroSlideBlock()
+        for index, (original, expected) in enumerate(
+            [
+                ((4200, 1498), (2100, 749)),
+                ((2100, 1400), (1123, 749)),
+                ((800, 1600), (374, 749)),
+                ((600, 200), (600, 200)),
+            ]
+        ):
+            with self.subTest(original=original):
+                buffer = BytesIO()
+                PILImage.new("RGB", original, "#1f323d").save(buffer, "PNG")
+                image = get_image_model().objects.create(
+                    title=f"Size {index}",
+                    file=ImageFile(
+                        BytesIO(buffer.getvalue()), name=f"size-{index}.png"
+                    ),
+                )
+                original_name = image.file.name
+                result = block.get_api_representation(
+                    {"image": image, "alt_text": "完整圖片內容"}
+                )
+                rendition = result["image"]["meta"]["rendition"]
+                self.assertEqual((rendition["width"], rendition["height"]), expected)
+                self.assertEqual(result["alt_text"], "完整圖片內容")
+                image.refresh_from_db()
+                self.assertEqual((image.width, image.height), original)
+                self.assertEqual(image.file.name, original_name)
+
     def test_missing_image_and_empty_list_do_not_break_the_api(self):
         self.publish(self.images[:1])
         self.images[0].delete()

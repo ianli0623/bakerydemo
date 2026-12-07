@@ -142,6 +142,111 @@ function contrastRatio(foreground: string, background: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+function getInheritedColor(
+  element: Element,
+  property: 'color' | 'background',
+): string {
+  let value = '';
+  let specificity: Specificity = [-1, -1, -1];
+  postcss.parse(css).walkRules((rule) => {
+    if (!mediaMatches(rule, 1200)) return;
+    const declarations = rule.nodes.filter(
+      (node) =>
+        node.type === 'decl' &&
+        (node.prop === property ||
+          (property === 'background' && node.prop === 'background-color')),
+    );
+    if (!declarations.length) return;
+    for (const selector of rule.selectors) {
+      if (/::|:(hover|focus|active|visited|target)\b/.test(selector)) continue;
+      if (!is(element, selector)) continue;
+      const candidate = getSpecificity(selector);
+      if (compareSpecificity(candidate, specificity) < 0) continue;
+      specificity = candidate;
+      for (const declaration of declarations) {
+        if (declaration.type === 'decl') value = declaration.value;
+      }
+    }
+  });
+
+  if (!value || value === 'inherit' || value === 'transparent') {
+    assert.ok(element.parent instanceof Element, 'A color must resolve');
+    return getInheritedColor(element.parent, property);
+  }
+  const variable = value.match(/^var\((--[\w-]+)\)$/);
+  if (variable) return getCustomProperty(variable[1]);
+  assert.match(value, /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i);
+  return value.length === 4
+    ? `#${[...value.slice(1)].map((digit) => digit.repeat(2)).join('')}`
+    : value;
+}
+
+for (const target of ['heading', 'slide']) {
+  test(`homepage ${target} text meets AA against its inherited dark surface`, () => {
+    const heading = new Element('h1', { class: 'visually-hidden' }, []);
+    const slide = new Element('div', { class: 'home-carousel-slide' }, []);
+    const carousel = new Element('section', { class: 'home-carousel' }, [
+      slide,
+    ]);
+    const showcase = new Element('section', { class: 'home-showcase' }, [
+      heading,
+      carousel,
+    ]);
+    const body = new Element('body', {}, [showcase]);
+    const html = new Element('html', {}, [body]);
+    body.parent = html;
+    showcase.parent = body;
+    heading.parent = showcase;
+    carousel.parent = showcase;
+    slide.parent = carousel;
+    const element = target === 'heading' ? heading : slide;
+    const foreground = getInheritedColor(element, 'color');
+    const background = getInheritedColor(element, 'background');
+    const ratio = contrastRatio(foreground, background);
+    assert.ok(
+      ratio >= 4.5,
+      `${foreground} on ${background}: ${ratio.toFixed(2)}:1, expected >= 4.5:1`,
+    );
+  });
+}
+
+test('expanded FAQ question heading meets AA on its blue summary surface', () => {
+  const heading = new Element('h3', {}, []);
+  const summary = new Element('summary', {}, [heading]);
+  const details = new Element(
+    'details',
+    { class: 'faq-groups__item', open: '' },
+    [summary],
+  );
+  const body = new Element('body', {}, [details]);
+  heading.parent = summary;
+  summary.parent = details;
+  details.parent = body;
+  const foreground = getInheritedColor(heading, 'color');
+  const background = getInheritedColor(summary, 'background');
+  assert.ok(
+    contrastRatio(foreground, background) >= 4.5,
+    `${foreground} on ${background} must meet 4.5:1`,
+  );
+});
+
+for (const status of ['none', 'failed']) {
+  test(`registry ${status} status text meets AA on its badge surface`, () => {
+    const badge = new Element(
+      'span',
+      { class: `registry-status registry-status--${status}` },
+      [],
+    );
+    const foreground = getInheritedColor(badge, 'color');
+    const background = getInheritedColor(badge, 'background');
+    const ratio = contrastRatio(foreground, background);
+    assert.ok(
+      ratio >= 4.5,
+      `${foreground} on ${background}: ${ratio.toFixed(2)}:1, expected >= 4.5:1`,
+    );
+  });
+}
+
 test('muted small text meets WCAG AA on every light site surface', () => {
   const muted = getCustomProperty('--color-muted');
   const lightSurfaces = [

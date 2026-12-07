@@ -4,7 +4,6 @@ import { getLanguageLinkLang } from '~/utils/accessibility';
 import {
   getContactLinks,
   getFooterLogoPresentation,
-  getNavigationItemLabel,
   isNavigationItemActive,
   reduceNavigationOpen,
 } from '~/utils/site-presentation';
@@ -32,7 +31,7 @@ const closeNavigation = (event: 'escape' | 'route') => {
 };
 
 watch(
-  () => route.path,
+  () => route.fullPath,
   () => closeNavigation('route'),
 );
 
@@ -113,18 +112,12 @@ const footerLogo = computed(() =>
           :class="{ 'site-nav--open': navigationOpen }"
           :aria-label="t('navigation.label')"
         >
-          <NuxtLink
+          <PrimaryNavigationItem
             v-for="item in settings?.navigation || []"
             :key="item.id"
-            class="nav-link"
-            :to="localePath(item.slug ? `/${item.slug}/` : '/')"
-            :aria-current="
-              isNavigationItemActive(item.path, route.path) ? 'page' : undefined
-            "
-            @click="closeNavigation('route')"
-          >
-            {{ getNavigationItemLabel(item, t('navigation.home')) }}
-          </NuxtLink>
+            :item="item"
+            @navigate="closeNavigation('route')"
+          />
           <a
             class="nav-contact"
             href="#contact"

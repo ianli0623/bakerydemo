@@ -3,6 +3,8 @@ import type { BakeryStreamBlock } from '#shared/types/bakery'
 import CardGrid from '~/components/blocks/CardGrid.vue'
 import CaseStudy from '~/components/blocks/CaseStudy.vue'
 import DocumentTable from '~/components/blocks/DocumentTable.vue'
+import FaqGroups from '~/components/blocks/FaqGroups.vue'
+import OrganizationTable from '~/components/blocks/OrganizationTable.vue'
 import ProcessSteps from '~/components/blocks/ProcessSteps.vue'
 import {
   getEmbedPresentation,
@@ -90,6 +92,17 @@ const { t } = useI18n()
           props.reservedAnchors,
           props.pageSlug
         )"
+        :value="block.value"
+      />
+
+      <OrganizationTable
+        v-else-if="block.type === 'organization_table'"
+        :value="block.value"
+      />
+
+      <FaqGroups
+        v-else-if="block.type === 'faq_groups'"
+        :block-id="block.id"
         :value="block.value"
       />
 

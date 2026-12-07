@@ -1,4 +1,18 @@
 {
+  "news": {
+    "title": "最新消息",
+    "empty": "目前尚無最新消息。",
+    "loadError": "最新消息暫時無法載入，請稍後再試。",
+    "newTab": "（另開新分頁）",
+    "summary": "共 {total} 筆資料，第 {page}／{pages} 頁",
+    "pagination": "最新消息分頁",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "goToPage": "前往第 {page} 頁"
+  },
+  "ecosystem": {
+    "tabsLabel": "案例與生態分類"
+  },
   "carousel": {
     "label": "首頁主視覺",
     "description": "圖片輪播",
@@ -32,7 +46,11 @@
     "home": "首頁",
     "contact": "聯絡我們",
     "siteMap": "網站導覽",
-    "footer": "頁尾導覽"
+    "footer": "頁尾導覽",
+    "toggleSubmenu": "展開或收合「{title}」子選單",
+    "standardBackground": "標準與背景介紹",
+    "standardDomains": "SEMI E187 四大面向",
+    "certificationScheme": "驗證制度說明"
   },
   "siteMap": {
     "eyebrow": "SITEMAP",
@@ -56,7 +74,11 @@
     },
     "browserNote": "使用 Firefox 時，請按 Shift+Alt+快速鍵字母；macOS 請依瀏覽器使用 Control+Option+快速鍵字母。",
     "mainFunctionsHeading": "主要功能列",
-    "complianceRegistry": "線上合規名冊查詢",
+    "certificationTabs": {
+      "bodies": "合格驗證機構",
+      "labs": "合格檢測實驗室",
+      "vendors": "通過驗證廠商清單"
+    },
     "linkDescriptions": {
       "page": "前往「{label}」頁面",
       "section": "前往「{label}」區塊"
@@ -111,7 +133,27 @@
     "phone": "電話",
     "email": "信箱"
   },
+  "organizations": {
+    "tabsLabel": "驗證機構與合規名單分類",
+    "number": "TAF 認證編號",
+    "organization": "機構名稱",
+    "bodyName": "驗證機構名稱",
+    "labName": "實驗室名稱",
+    "period": "認證有效期間",
+    "contact": "聯絡人",
+    "phone": "連絡電話",
+    "email": "電子郵件",
+    "empty": "目前尚無公告資料。"
+  },
+  "resources": {
+    "tabsLabel": "導入資源分類",
+    "processLoading": "送驗流程載入中…",
+    "processLoadError": "目前無法載入送驗流程，請稍後再試。",
+    "processUnavailable": "目前尚無送驗流程內容。",
+    "faqCategoriesLabel": "常見問題類型"
+  },
   "status": {
+    "sectionUnavailable": "目前尚無此區塊內容。",
     "loading": "內容載入中…",
     "error": "內容載入失敗。",
     "retry": "重新載入",

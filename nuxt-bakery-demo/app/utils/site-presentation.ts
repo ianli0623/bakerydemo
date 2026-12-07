@@ -82,7 +82,10 @@ export function getStandardPagePresentation(
   const section: StandardPageSectionPresentation = {
     anchorId: referenceSection?.anchorId || slug,
     headingId: referenceSection?.headingId || `${slug}-heading`,
-    kicker: page.section_kicker || 'SEMI E187',
+    kicker:
+      slug === 'certification-scheme'
+        ? page.section_kicker
+        : page.section_kicker || 'SEMI E187',
     title: page.section_heading || page.title,
     introduction: page.introduction,
     introductionHtml: '',
@@ -126,6 +129,24 @@ export function getStandardPagePresentation(
     const overviewBlock = firstBlock?.type === 'card_grid' ? firstBlock : null;
     const caseStudyBlocks = overviewBlock ? page.body.slice(1) : page.body;
 
+    if (
+      overviewBlock?.value.layout === 'two' &&
+      overviewBlock.value.cards.length === 2
+    ) {
+      return {
+        sections: [
+          {
+            ...section,
+            title:
+              page.section_heading || overviewBlock.value.heading || page.title,
+            introduction: overviewBlock.value.introduction || page.introduction,
+            surface: 'muted',
+            body: [withoutCardGridHeading(overviewBlock), ...caseStudyBlocks],
+          },
+        ],
+      };
+    }
+
     return {
       sections: [
         {
@@ -156,6 +177,73 @@ export function getStandardPagePresentation(
   }
 
   return { sections: [section] };
+}
+
+export function getAboutPagePresentation(
+  page: BakeryStandardPage,
+  selectedSection: unknown,
+): StandardPagePresentation {
+  const overview = getStandardPagePresentation('about', page);
+  if (selectedSection === 'domains') {
+    const domains = page.body.find((block) => block.type === 'card_grid');
+    if (!domains || domains.type !== 'card_grid') return { sections: [] };
+    return {
+      sections: [
+        {
+          ...overview.sections[0]!,
+          layout: 'stacked',
+          title: domains.value.heading,
+          introduction: domains.value.introduction,
+          introductionHtml: '',
+          body: [withoutCardGridHeading(domains)],
+        },
+      ],
+    };
+  }
+  return {
+    sections: overview.sections.map((section) => ({
+      ...section,
+      layout: 'stacked',
+      body: [],
+    })),
+  };
+}
+
+export interface NavigationChildLink {
+  id: string;
+  label: string;
+  path: string;
+}
+
+export function getNavigationChildLinks(
+  slug: string,
+  labels: { domains: string; scheme: string },
+): NavigationChildLink[] {
+  if (slug !== 'about') return [];
+  return [
+    {
+      id: 'standard-domains',
+      label: labels.domains,
+      path: '/about/?section=domains',
+    },
+    {
+      id: 'certification-scheme',
+      label: labels.scheme,
+      path: '/certification-scheme/',
+    },
+  ];
+}
+
+export function isNavigationChildActive(
+  path: string,
+  currentPath: string,
+): boolean {
+  const expected = new URL(path, 'https://navigation.invalid');
+  const current = new URL(currentPath, 'https://navigation.invalid');
+  return (
+    isNavigationItemActive(expected.pathname, current.pathname) &&
+    expected.searchParams.get('section') === current.searchParams.get('section')
+  );
 }
 
 export function partitionHomeBlocks(
@@ -220,8 +308,12 @@ export function getSiteMapItems(
   homeLabel: string,
   contactLabel: string,
   siteMapLabel = '',
-  complianceRegistryLabel = '',
+  certificationTabLabels: Record<
+    'bodies' | 'labs' | 'vendors',
+    string
+  > | null = null,
   describeLink: SiteMapDescriptionFormatter = (label) => label,
+  aboutChildren: NavigationChildLink[] = [],
 ): SiteMapItem[] {
   return [
     ...navigation.map((item) => ({
@@ -232,16 +324,29 @@ export function getSiteMapItems(
         getNavigationItemLabel(item, homeLabel),
         'page',
       ),
-      ...(item.slug === 'certification' && complianceRegistryLabel
+      ...(item.slug === 'about' && aboutChildren.length
         ? {
-            children: [
-              {
-                id: 'compliance-registry',
-                label: complianceRegistryLabel,
-                path: '/compliance-registry/',
-                description: describeLink(complianceRegistryLabel, 'page'),
-              },
-            ],
+            children: aboutChildren.map((child) => ({
+              ...child,
+              description: describeLink(
+                child.label,
+                child.path.startsWith('/about/') ? 'section' : 'page',
+              ),
+            })),
+          }
+        : {}),
+      ...(item.slug === 'certification' && certificationTabLabels
+        ? {
+            children: (['bodies', 'labs', 'vendors'] as const).map((key) => ({
+              id: `certification-${key}`,
+              label: certificationTabLabels[key],
+              path: `/certification/?tab=${key}#${
+                key === 'vendors'
+                  ? 'certified-list'
+                  : `certification-panel-${key}`
+              }`,
+              description: describeLink(certificationTabLabels[key], 'section'),
+            })),
           }
         : {}),
     })),

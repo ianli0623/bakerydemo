@@ -1,0 +1,16 @@
+{% load wagtailcore_tags %}
+<section>
+    <h2>{{ value.heading }}</h2>
+    {% for category in value.categories %}
+        <section>
+            <h3>{{ category.title }}</h3>
+            {% for item in category.items %}
+                <details{% if forloop.first %} open{% endif %}>
+                    <summary>{{ item.question }}</summary>
+                    {{ item.answer|richtext }}
+                    {% if item.source %}<p>{{ item.source }}</p>{% endif %}
+                </details>
+            {% endfor %}
+        </section>
+    {% endfor %}
+</section>

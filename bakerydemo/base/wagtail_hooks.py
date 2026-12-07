@@ -24,7 +24,12 @@ from bakerydemo.base.forms import (
     ResettableAvatarPreferencesForm,
     SimplifiedThemePreferencesForm,
 )
-from bakerydemo.base.models import FooterText, LocalizedSiteContent, Person
+from bakerydemo.base.models import (
+    BilingualNews,
+    FooterText,
+    LocalizedSiteContent,
+    Person,
+)
 
 # Use the same display alias field on the account page as the user editor.
 NameEmailSettingsPanel.form_class = AccountAliasForm
@@ -189,11 +194,30 @@ class LocalizedSiteContentViewSet(SnippetViewSet):
     filterset_class = LocalizedSiteContentFilterSet
 
 
+class BilingualNewsViewSet(SnippetViewSet):
+    model = BilingualNews
+    menu_label = "最新消息"
+    menu_name = "bilingual-news"
+    icon = "doc-full"
+    list_display = ("title_zh", "title_en", "date", "site", "publication_status")
+    list_filter = ("site", "live")
+    search_fields = ("title_zh", "title_en", "category_zh", "category_en")
+    inspect_view_enabled = True
+
+
 class SemiSiteContentViewSetGroup(SnippetViewSetGroup):
     menu_label = "SEMI E187 網站設定"
     menu_icon = "globe"
     menu_order = 200
-    items = (LocalizedSiteContentViewSet,)
+    items = (LocalizedSiteContentViewSet, BilingualNewsViewSet)
+
+    def get_submenu_items(self):
+        # Keep editor URLs registered while hiding this sidebar shortcut.
+        return [
+            item
+            for item in super().get_submenu_items()
+            if item.name != "bilingual-news"
+        ]
 
 
 register_snippet(SemiSiteContentViewSetGroup)

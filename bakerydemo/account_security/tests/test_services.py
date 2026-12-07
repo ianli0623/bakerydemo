@@ -54,6 +54,67 @@ class PasswordServiceTests(TestCase):
 
         self.assertTrue(password_is_expired(self.user, at=now))
 
+    @override_settings(
+        ACCOUNT_SECURITY_PASSWORD_MAX_AGE_BY_EMAIL={"admin@example.com": 365}
+    )
+    def test_account_override_extends_expiry_without_rewriting_password_history(self):
+        self.user.email = "Admin@Example.com"
+        changed_at = timezone.now() - timedelta(days=100)
+        state = self.user.account_security_state
+        state.password_changed_at = changed_at
+        state.must_change_password = False
+        state.save()
+        original_hash = self.user.password
+        original_history = list(self.user.password_history.values_list("pk", flat=True))
+        original_updated_at = state.updated_at
+
+        status = get_password_expiry_status(
+            self.user, at=changed_at + timedelta(days=100)
+        )
+
+        self.assertEqual(status.expires_at, changed_at + timedelta(days=365))
+        self.assertEqual(status.remaining_days, 265)
+        self.assertFalse(
+            password_is_expired(self.user, at=changed_at + timedelta(days=364))
+        )
+        self.assertTrue(
+            password_is_expired(self.user, at=changed_at + timedelta(days=365))
+        )
+        self.user.refresh_from_db()
+        state.refresh_from_db()
+        self.assertEqual(self.user.password, original_hash)
+        self.assertEqual(state.password_changed_at, changed_at)
+        self.assertEqual(state.updated_at, original_updated_at)
+        self.assertFalse(state.must_change_password)
+        self.assertEqual(
+            list(self.user.password_history.values_list("pk", flat=True)),
+            original_history,
+        )
+
+    @override_settings(
+        ACCOUNT_SECURITY_PASSWORD_MAX_AGE_BY_EMAIL={"admin@example.com": 365}
+    )
+    def test_account_override_does_not_extend_another_users_password(self):
+        self.user.email = "editor@example.com"
+        changed_at = self.user.account_security_state.password_changed_at
+        status = get_password_expiry_status(self.user, at=changed_at)
+        self.assertEqual(status.expires_at, changed_at + timedelta(days=90))
+
+    def test_invalid_account_overrides_fall_back_to_the_system_policy(self):
+        self.user.email = "admin@example.com"
+        changed_at = self.user.account_security_state.password_changed_at
+        for value in (None, 0, -1, True, "365"):
+            with (
+                self.subTest(value=value),
+                override_settings(
+                    ACCOUNT_SECURITY_PASSWORD_MAX_AGE_BY_EMAIL={
+                        "admin@example.com": value
+                    }
+                ),
+            ):
+                status = get_password_expiry_status(self.user, at=changed_at)
+                self.assertEqual(status.expires_at, changed_at + timedelta(days=90))
+
     def test_password_expiry_warning_starts_with_30_days_remaining(self):
         now = timezone.now()
         state = self.user.account_security_state

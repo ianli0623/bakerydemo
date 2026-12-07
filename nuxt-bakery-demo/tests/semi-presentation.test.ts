@@ -76,7 +76,11 @@ test('site map exposes the configured hierarchy and accessibility destinations',
       '首頁',
       '聯絡我們',
       '網站導覽',
-      '線上合規名冊查詢',
+      {
+        bodies: '合格驗證機構',
+        labs: '合格檢測實驗室',
+        vendors: '通過驗證廠商清單',
+      },
       (label: string, destination: 'page' | 'section') =>
         destination === 'section'
           ? `前往「${label}」區塊`
@@ -102,10 +106,22 @@ test('site map exposes the configured hierarchy and accessibility destinations',
         description: '前往「驗證與合規」頁面',
         children: [
           {
-            id: 'compliance-registry',
-            label: '線上合規名冊查詢',
-            path: '/compliance-registry/',
-            description: '前往「線上合規名冊查詢」頁面',
+            id: 'certification-bodies',
+            label: '合格驗證機構',
+            path: '/certification/?tab=bodies#certification-panel-bodies',
+            description: '前往「合格驗證機構」區塊',
+          },
+          {
+            id: 'certification-labs',
+            label: '合格檢測實驗室',
+            path: '/certification/?tab=labs#certification-panel-labs',
+            description: '前往「合格檢測實驗室」區塊',
+          },
+          {
+            id: 'certification-vendors',
+            label: '通過驗證廠商清單',
+            path: '/certification/?tab=vendors#certified-list',
+            description: '前往「通過驗證廠商清單」區塊',
           },
         ],
       },

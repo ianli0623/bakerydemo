@@ -7,7 +7,6 @@ from modelcluster.models import ClusterableModel
 from wagtail.admin.panels import (
     FieldPanel,
     FieldRowPanel,
-    HelpPanel,
     InlinePanel,
     MultiFieldPanel,
     PublishingPanel,
@@ -38,7 +37,8 @@ from wagtail.models import (
 )
 from wagtail.search import index
 
-from .blocks import BaseStreamBlock, HeroSlideBlock
+from .blocks import BaseStreamBlock, HeroSlideBlock, StandardPageStreamBlock
+from .news_models import BilingualNews  # noqa: F401
 
 # Allow filtering by collection
 Image.api_fields = [APIField("collection")]
@@ -275,7 +275,10 @@ class StandardPage(Page):
         help_text="Landscape mode only; horizontal width between 1000px and 3000px.",
     )
     body = StreamField(
-        BaseStreamBlock(), verbose_name="Page body", blank=True, use_json_field=True
+        StandardPageStreamBlock(),
+        verbose_name="Page body",
+        blank=True,
+        use_json_field=True,
     )
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
@@ -334,22 +337,29 @@ class HomePage(Page):
         verbose_name="首頁輪播圖片",
         help_text="新增圖片後可拖曳排序；請填寫替代文字，並發布頁面使修改生效。",
     )
-    hero_badge = models.CharField(max_length=255, blank=True, default="")
+    hero_badge = models.CharField(
+        verbose_name="主視覺標示", max_length=255, blank=True, default=""
+    )
     image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="Homepage image",
+        verbose_name="主視覺圖片",
+        help_text="首頁主視覺使用的圖片。",
     )
     hero_text = models.CharField(
-        max_length=255, help_text="Write an introduction for the bakery"
+        verbose_name="主視覺介紹",
+        max_length=255,
+        blank=True,
+        help_text="請填寫首頁主視覺的介紹文字。",
     )
     hero_cta = models.CharField(
-        verbose_name="Hero CTA",
+        verbose_name="主要按鈕文字",
         max_length=255,
-        help_text="Text to display on Call to Action",
+        blank=True,
+        help_text="主視覺主要按鈕上顯示的文字。",
     )
     hero_cta_link = models.ForeignKey(
         "wagtailcore.Page",
@@ -357,11 +367,11 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        verbose_name="Hero CTA link",
-        help_text="Choose a page to link to for the Call to Action",
+        verbose_name="主要按鈕連結",
+        help_text="選擇主要按鈕要連到的站內頁面。",
     )
     secondary_hero_cta = models.CharField(
-        verbose_name="Secondary hero CTA",
+        verbose_name="次要按鈕文字",
         max_length=255,
         blank=True,
         default="",
@@ -372,19 +382,20 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        verbose_name="Secondary hero CTA link",
+        verbose_name="次要按鈕連結",
     )
     secondary_hero_cta_fragment = models.CharField(
+        verbose_name="次要按鈕頁面錨點",
         max_length=100,
         blank=True,
         default="",
-        help_text="Optional anchor ID without the leading #.",
+        help_text="選填；填寫目標頁面的區塊識別碼，不需加 #。",
     )
 
     # Body section of the HomePage
     body = StreamField(
         BaseStreamBlock(),
-        verbose_name="Home content block",
+        verbose_name="首頁內容區塊",
         blank=True,
         use_json_field=True,
     )
@@ -396,13 +407,21 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="Promo image",
+        verbose_name="推廣圖片",
+        help_text="推廣區塊使用的圖片。",
     )
     lead_title = models.CharField(
-        blank=True, max_length=255, help_text="Title to display above the promo copy"
+        verbose_name="推廣標題",
+        blank=True,
+        max_length=255,
+        help_text="顯示於推廣內容上方的標題。",
     )
     lead_text = RichTextField(
-        null=True, blank=True, max_length=1000, help_text="Write some promotional copy"
+        verbose_name="推廣內容",
+        null=True,
+        blank=True,
+        max_length=1000,
+        help_text="請填寫推廣內容。",
     )
 
     # Featured sections on the HomePage
@@ -411,9 +430,10 @@ class HomePage(Page):
     # Each list their children items that we access via the children function
     # that we define on the individual Page models e.g. BlogIndexPage
     featured_section_1_title = models.CharField(
+        verbose_name="精選區塊一標題",
         blank=True,
         max_length=255,
-        help_text="Heading for the first featured section",
+        help_text="第一個精選區塊顯示的標題。",
     )
     featured_section_1 = models.ForeignKey(
         "wagtailcore.Page",
@@ -421,15 +441,15 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="First featured section for the homepage. Will display up to "
-        "three child items.",
-        verbose_name="Featured section 1",
+        help_text="首頁第一個精選區塊的頁面，最多顯示三筆子項目。",
+        verbose_name="精選區塊一頁面",
     )
 
     featured_section_2_title = models.CharField(
+        verbose_name="精選區塊二標題",
         blank=True,
         max_length=255,
-        help_text="Heading for the second featured section",
+        help_text="第二個精選區塊顯示的標題。",
     )
     featured_section_2 = models.ForeignKey(
         "wagtailcore.Page",
@@ -437,15 +457,15 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="Second featured section for the homepage. Will display up to "
-        "three child items.",
-        verbose_name="Featured section 2",
+        help_text="首頁第二個精選區塊的頁面，最多顯示三筆子項目。",
+        verbose_name="精選區塊二頁面",
     )
 
     featured_section_3_title = models.CharField(
+        verbose_name="精選區塊三標題",
         blank=True,
         max_length=255,
-        help_text="Heading for the third featured section",
+        help_text="第三個精選區塊顯示的標題。",
     )
     featured_section_3 = models.ForeignKey(
         "wagtailcore.Page",
@@ -453,71 +473,13 @@ class HomePage(Page):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="Third featured section for the homepage. Will display up to "
-        "six child items.",
-        verbose_name="Featured section 3",
+        help_text="首頁第三個精選區塊的頁面，最多顯示六筆子項目。",
+        verbose_name="精選區塊三頁面",
     )
 
     content_panels = Page.content_panels + [
         FieldPanel("hero_slides"),
-        MultiFieldPanel(
-            [
-                FieldPanel("image"),
-                FieldPanel("hero_badge"),
-                FieldPanel("hero_text", required_on_save=True),
-                MultiFieldPanel(
-                    [
-                        FieldPanel("hero_cta"),
-                        FieldPanel("hero_cta_link"),
-                    ]
-                ),
-                MultiFieldPanel(
-                    [
-                        FieldPanel("secondary_hero_cta"),
-                        FieldPanel("secondary_hero_cta_link"),
-                        FieldPanel("secondary_hero_cta_fragment"),
-                    ]
-                ),
-            ],
-            heading="Hero section",
-        ),
-        HelpPanel(
-            "Use the sections below to configure "
-            "the homepage hero, promo, and featured sections."
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("lead_image"),
-                FieldPanel("lead_title"),
-                FieldPanel("lead_text"),
-            ],
-            heading="Promo section",
-            help_text="Configure the lead image, title and text for the promotional section.",
-        ),
         FieldPanel("body"),
-        MultiFieldPanel(
-            [
-                MultiFieldPanel(
-                    [
-                        FieldPanel("featured_section_1_title"),
-                        FieldPanel("featured_section_1"),
-                    ]
-                ),
-                MultiFieldPanel(
-                    [
-                        FieldPanel("featured_section_2_title"),
-                        FieldPanel("featured_section_2"),
-                    ]
-                ),
-                MultiFieldPanel(
-                    [
-                        FieldPanel("featured_section_3_title"),
-                        FieldPanel("featured_section_3"),
-                    ]
-                ),
-            ],
-            heading="Featured homepage sections",
-        ),
     ]
     promote_panels = _search_engine_promote_panels()
 
@@ -691,6 +653,12 @@ class GenericSettings(ClusterableModel, PreviewableMixin, BaseGenericSetting):
 
 @register_setting(icon="site")
 class SiteSettings(BaseSiteSetting):
+    unified_news_enabled = models.BooleanField(
+        "啟用統一雙語消息",
+        default=False,
+        help_text="先核對最新消息中的雙語資料。啟用後兩個語系只顯示已發布的統一消息；舊首頁內容會保留。",
+    )
+
     class Meta:
         verbose_name = "SEMI E187 導覽設定"
         verbose_name_plural = "SEMI E187 導覽設定"
@@ -711,6 +679,7 @@ class SiteSettings(BaseSiteSetting):
     panels = [
         FieldPanel("footer_logo"),
         FieldPanel("primary_navigation"),
+        FieldPanel("unified_news_enabled"),
     ]
 
 

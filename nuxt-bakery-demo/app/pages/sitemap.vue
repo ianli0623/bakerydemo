@@ -2,7 +2,10 @@
 import type { BakerySiteSettings } from '#shared/types/bakery';
 import { normalizeBakeryLocale } from '#shared/utils/locale';
 import { getLocalizedSeoLinks } from '#shared/utils/localized-seo';
-import { getSiteMapItems } from '~/utils/site-presentation';
+import {
+  getNavigationChildLinks,
+  getSiteMapItems,
+} from '~/utils/site-presentation';
 
 const { locale, t } = useI18n();
 const localePath = useLocalePath();
@@ -23,9 +26,17 @@ const siteMapItems = computed(() =>
         t('navigation.home'),
         t('navigation.contact'),
         t('navigation.siteMap'),
-        t('siteMap.complianceRegistry'),
+        {
+          bodies: t('siteMap.certificationTabs.bodies'),
+          labs: t('siteMap.certificationTabs.labs'),
+          vendors: t('siteMap.certificationTabs.vendors'),
+        },
         (label, destination) =>
           t(`siteMap.linkDescriptions.${destination}`, { label }),
+        getNavigationChildLinks('about', {
+          domains: t('navigation.standardDomains'),
+          scheme: t('navigation.certificationScheme'),
+        }),
       )
     : [],
 );

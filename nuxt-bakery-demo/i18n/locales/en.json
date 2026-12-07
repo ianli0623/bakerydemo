@@ -1,4 +1,18 @@
 {
+  "news": {
+    "title": "Latest News",
+    "empty": "There is no news to display.",
+    "loadError": "News could not be loaded. Please try again later.",
+    "newTab": " (opens in a new tab)",
+    "summary": "{total} items, page {page} of {pages}",
+    "pagination": "News pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "goToPage": "Go to page {page}"
+  },
+  "ecosystem": {
+    "tabsLabel": "Case studies and ecosystem categories"
+  },
   "carousel": {
     "label": "Homepage highlights",
     "description": "carousel",
@@ -32,7 +46,11 @@
     "home": "Home",
     "contact": "Contact us",
     "siteMap": "Site map",
-    "footer": "Footer navigation"
+    "footer": "Footer navigation",
+    "toggleSubmenu": "Expand or collapse {title} submenu",
+    "standardBackground": "Standard and Background",
+    "standardDomains": "Four Key Areas of SEMI E187",
+    "certificationScheme": "Certification Scheme"
   },
   "siteMap": {
     "eyebrow": "SITE MAP",
@@ -56,7 +74,11 @@
     },
     "browserNote": "In Firefox, use Shift+Alt+the access key. On macOS, use Control+Option+the access key, depending on the browser.",
     "mainFunctionsHeading": "Main features",
-    "complianceRegistry": "Online Compliance Registry",
+    "certificationTabs": {
+      "bodies": "Approved Certification Bodies",
+      "labs": "Approved Testing Laboratories",
+      "vendors": "Certified Vendor List"
+    },
     "linkDescriptions": {
       "page": "Go to the {label} page",
       "section": "Go to the {label} section"
@@ -111,7 +133,27 @@
     "phone": "Phone",
     "email": "Email"
   },
+  "organizations": {
+    "tabsLabel": "Certification bodies and compliance lists",
+    "number": "TAF Accreditation Number",
+    "organization": "Organization",
+    "bodyName": "Certification Body Name",
+    "labName": "Laboratory Name",
+    "period": "Accreditation Validity Period",
+    "contact": "Contact",
+    "phone": "Contact Number",
+    "email": "Email",
+    "empty": "No entries have been announced yet."
+  },
+  "resources": {
+    "tabsLabel": "Implementation resource categories",
+    "processLoading": "Loading the certification process…",
+    "processLoadError": "The certification process is temporarily unavailable. Please try again.",
+    "processUnavailable": "No certification process has been published yet.",
+    "faqCategoriesLabel": "FAQ categories"
+  },
   "status": {
+    "sectionUnavailable": "This section has no published content yet.",
     "loading": "Loading content…",
     "error": "Unable to load the content.",
     "retry": "Try again",
