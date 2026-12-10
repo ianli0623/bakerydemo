@@ -1,6 +1,23 @@
 import type { BakeryNewsItem } from '../../shared/types/bakery.ts';
 import { getLinkPresentation } from './stream-field.ts';
 
+type NewsSummaryId = BakeryNewsItem['id'] | null;
+
+export function getVisibleNewsSummary(state: {
+  hovered: NewsSummaryId;
+  focused: NewsSummaryId;
+  expanded: NewsSummaryId;
+  dismissed: NewsSummaryId;
+  pointerActive: boolean;
+}): NewsSummaryId {
+  const id =
+    state.expanded ??
+    (state.pointerActive
+      ? (state.hovered ?? state.focused)
+      : (state.focused ?? state.hovered));
+  return id === state.dismissed ? null : id;
+}
+
 export function getNewsPage(value: unknown): number {
   return typeof value === 'string' && /^[1-9][0-9]{0,8}$/.test(value)
     ? Number(value)

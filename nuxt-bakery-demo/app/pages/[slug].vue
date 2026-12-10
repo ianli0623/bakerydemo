@@ -8,7 +8,6 @@ import {
   isValidStandardPageSlug,
 } from '#shared/utils/bakery';
 import { normalizeBakeryLocale } from '#shared/utils/locale';
-import { needsSharedResourceProcess } from '~/utils/resource-tabs';
 import {
   getLocalizedSeoLinks,
   getPageSeoPresentation,
@@ -57,24 +56,6 @@ const { data: settings } = await useFetch<BakerySiteSettings>(
   {
     query: localeQuery,
   },
-);
-
-const {
-  data: resourceProcess,
-  status: resourceProcessStatus,
-  refresh: refreshResourceProcess,
-} = await useAsyncData<Pick<BakeryStandardPage, 'body'>>(
-  () => `resource-process-${locale.value}-${slug.value}`,
-  async () => {
-    if (!page.value || !needsSharedResourceProcess(slug.value, page.value.body))
-      return { body: [] };
-    return await $fetch<BakeryStandardPage>('/api/bakery/pages/certification', {
-      query: localeQuery.value,
-      timeout: 10_000,
-      retry: 0,
-    });
-  },
-  { server: false, lazy: true, watch: [page] },
 );
 
 const presentation = computed(() =>
@@ -207,13 +188,7 @@ useHead(() => ({
           </header>
 
           <div v-if="section.body.length" class="standard-section__body">
-            <ResourceTabs
-              v-if="slug === 'resources'"
-              :blocks="section.body"
-              :process-blocks="resourceProcess?.body || []"
-              :process-status="resourceProcessStatus"
-              @retry="refreshResourceProcess()"
-            />
+            <ResourceTabs v-if="slug === 'resources'" :blocks="section.body" />
             <CertificationTabs
               v-else-if="slug === 'certification'"
               :blocks="section.body"

@@ -3,22 +3,13 @@ import type {
   BakeryProcessStepsBlock,
   BakeryStreamBlock,
 } from '../../shared/types/bakery.ts';
+import { isFaqCategoryHash } from './faq-navigation.ts';
 
 export type ResourceTabKey = 'documents' | 'technical' | 'faq';
 export interface ResourceTab {
   key: ResourceTabKey;
   card: BakeryCard;
   blocks: BakeryStreamBlock[];
-}
-
-export function needsSharedResourceProcess(
-  slug: string,
-  blocks: BakeryStreamBlock[],
-): boolean {
-  return (
-    slug === 'resources' &&
-    !blocks.some((block) => block.type === 'process_steps')
-  );
 }
 
 const tabKeys: ResourceTabKey[] = ['documents', 'technical', 'faq'];
@@ -66,10 +57,7 @@ function cleanProcess(block: BakeryProcessStepsBlock): BakeryProcessStepsBlock {
   };
 }
 
-export function getResourceTabs(
-  blocks: BakeryStreamBlock[],
-  sharedBlocks: BakeryStreamBlock[] = [],
-): ResourceTab[] {
+export function getResourceTabs(blocks: BakeryStreamBlock[]): ResourceTab[] {
   const grid = blocks[0];
   if (
     grid?.type !== 'card_grid' ||
@@ -77,26 +65,33 @@ export function getResourceTabs(
     grid.value.cards.length !== 3
   )
     return [];
-  const ownProcess = blocks.filter(
-    (block): block is BakeryProcessStepsBlock => block.type === 'process_steps',
-  );
-  const process = ownProcess.length
-    ? ownProcess
-    : sharedBlocks.filter(
-        (block): block is BakeryProcessStepsBlock =>
-          block.type === 'process_steps',
-      );
+  const isTechnicalCard = (block: BakeryStreamBlock) =>
+    block.type === 'card_grid' && block.value.resource_section === 'technical';
+  const technical = blocks
+    .slice(1)
+    .filter(
+      (block) => block.type === 'process_steps' || isTechnicalCard(block),
+    );
   const documents = blocks
     .slice(1)
     .filter(
-      (block) => block.type !== 'process_steps' && block.type !== 'faq_groups',
+      (block) =>
+        block.type !== 'process_steps' &&
+        block.type !== 'faq_groups' &&
+        !isTechnicalCard(block),
     );
   const faq = blocks.filter((block) => block.type === 'faq_groups');
   return grid.value.cards.map((card, index) => ({
     key: tabKeys[index]!,
     card,
     blocks:
-      index === 0 ? documents : index === 1 ? process.map(cleanProcess) : faq,
+      index === 0
+        ? documents
+        : index === 1
+          ? technical.map((block) =>
+              block.type === 'process_steps' ? cleanProcess(block) : block,
+            )
+          : faq,
   }));
 }
 
@@ -113,8 +108,9 @@ export function getResourceTabKey(
   }
   if (anchor === '#vendor-process' || anchor === '#resource-panel-technical')
     return 'technical';
-  if (anchor === '#resource-panel-faq') return 'faq';
+  if (anchor === '#resource-panel-faq' || isFaqCategoryHash(hash)) return 'faq';
   if (
+    anchor === '#documents-table' ||
     anchor === '#resource-panel-documents' ||
     /^#doc-\d+$/.test(anchor) ||
     tabs.some(

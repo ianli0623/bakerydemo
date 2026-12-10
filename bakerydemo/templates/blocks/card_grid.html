@@ -2,17 +2,35 @@
     {% if value.eyebrow %}<p>{{ value.eyebrow }}</p>{% endif %}
     <h2>{{ value.heading }}</h2>
     {% if value.introduction %}<p>{{ value.introduction }}</p>{% endif %}
-    <div data-layout="{{ value.layout }}">
-        {% for card in value.cards %}
-            <article>
-                {% if card.number %}<p>{{ card.number }}</p>{% endif %}
-                {% if card.eyebrow %}<p>{{ card.eyebrow }}</p>{% endif %}
-                <h3>{{ card.title }}</h3>
-                <p>{{ card.summary }}</p>
-                {% if card.link %}
-                    {% include "blocks/_content_link.html" with link=card.link only %}
-                {% endif %}
-            </article>
-        {% endfor %}
-    </div>
+    {% if value.display_mode == "news_list" %}
+        <ul class="message-list">
+            {% for card in message_cards %}
+                <li>
+                    <h3>
+                        {% if card.link.kind == "internal" or card.link.kind == "external" %}
+                            <a href="{{ card.link.href }}"{% if card.link.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ card.title }}</a>
+                        {% else %}
+                            {{ card.title }}
+                        {% endif %}
+                    </h3>
+                    {% if card.number %}<p>{{ card.number }}</p>{% endif %}
+                    {% if card.summary %}<details><summary>摘要</summary><p>{{ card.summary }}</p></details>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div data-layout="{{ value.layout }}">
+            {% for card in value.cards %}
+                <article>
+                    {% if card.number %}<p>{{ card.number }}</p>{% endif %}
+                    {% if card.eyebrow %}<p>{{ card.eyebrow }}</p>{% endif %}
+                    <h3>{{ card.title }}</h3>
+                    <p>{{ card.summary }}</p>
+                    {% if card.link %}
+                        {% include "blocks/_content_link.html" with link=card.link only %}
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
 </section>

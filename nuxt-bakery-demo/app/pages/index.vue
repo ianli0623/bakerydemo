@@ -1,30 +1,17 @@
 <script setup lang="ts">
 import type {
   BakeryHomeViewModel,
-  BakeryNewsList,
   BakerySiteSettings,
 } from '#shared/types/bakery';
 import { normalizeBakeryLocale } from '#shared/utils/locale';
-import { getNewsPage } from '~/utils/news';
 import {
   getLocalizedSeoLinks,
   getPageSeoPresentation,
 } from '#shared/utils/localized-seo';
-import { partitionHomeBlocks } from '~/utils/site-presentation';
 import { toHomeSlides } from '~/utils/home-carousel';
 
 const { locale, t } = useI18n();
 const localeQuery = computed(() => ({ locale: locale.value }));
-const route = useRoute();
-const newsQuery = computed(() => ({
-  locale: locale.value,
-  page: String(getNewsPage(route.query.news_page)),
-}));
-const {
-  data: news,
-  error: newsError,
-  refresh: refreshNews,
-} = await useFetch<BakeryNewsList>('/api/bakery/news', { query: newsQuery });
 const {
   data: home,
   status,
@@ -40,9 +27,6 @@ const { data: settings } = await useFetch<BakerySiteSettings>(
   },
 );
 
-const homePresentation = computed(() =>
-  partitionHomeBlocks(home.value?.body ?? []),
-);
 const heroSlides = computed(() => toHomeSlides(home.value?.hero_slides));
 
 const errorMessage = computed(() =>
@@ -121,25 +105,8 @@ useHead(() => ({
         <HomeCarousel :slides="heroSlides" />
       </section>
 
-      <section class="home-news home-news-below" :aria-label="t('news.title')">
-        <div v-if="newsError" class="state-panel state-error" role="alert">
-          <div>
-            <h2 class="section-title">{{ t('news.title') }}</h2>
-            <p>{{ t('news.loadError') }}</p>
-          </div>
-          <button
-            class="button button-secondary"
-            type="button"
-            @click="refreshNews()"
-          >
-            {{ t('status.retry') }}
-          </button>
-        </div>
-        <NewsList v-else-if="news" :news="news" />
-      </section>
-
-      <div v-if="homePresentation.remainingBlocks.length" class="home-body">
-        <StreamField :blocks="homePresentation.remainingBlocks" />
+      <div v-if="home.body?.length" class="home-body">
+        <StreamField :blocks="home.body" />
       </div>
     </template>
   </main>

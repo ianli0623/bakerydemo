@@ -679,7 +679,6 @@ class SiteSettings(BaseSiteSetting):
     panels = [
         FieldPanel("footer_logo"),
         FieldPanel("primary_navigation"),
-        FieldPanel("unified_news_enabled"),
     ]
 
 

@@ -4,6 +4,8 @@
     "empty": "目前尚無最新消息。",
     "loadError": "最新消息暫時無法載入，請稍後再試。",
     "newTab": "（另開新分頁）",
+    "showExcerpt": "顯示摘要",
+    "hideExcerpt": "收合摘要",
     "summary": "共 {total} 筆資料，第 {page}／{pages} 頁",
     "pagination": "最新消息分頁",
     "previous": "上一頁",
@@ -11,7 +13,10 @@
     "goToPage": "前往第 {page} 頁"
   },
   "ecosystem": {
-    "tabsLabel": "案例與生態分類"
+    "sectionTitles": {
+      "cases": "設備廠商導入應用案例",
+      "solutions": "解決方案供應商生態鏈結"
+    }
   },
   "carousel": {
     "label": "首頁主視覺",
@@ -77,7 +82,7 @@
     "certificationTabs": {
       "bodies": "合格驗證機構",
       "labs": "合格檢測實驗室",
-      "vendors": "通過驗證廠商清單"
+      "vendors": "通過驗證設備清單"
     },
     "linkDescriptions": {
       "page": "前往「{label}」頁面",
@@ -143,14 +148,24 @@
     "contact": "聯絡人",
     "phone": "連絡電話",
     "email": "電子郵件",
-    "empty": "目前尚無公告資料。"
+    "empty": "目前尚無公告資料。",
+    "sectionTitles": {
+      "bodies": "合格驗證機構",
+      "labs": "合格檢測實驗室",
+      "vendors": "通過驗證設備清單"
+    }
   },
   "resources": {
     "tabsLabel": "導入資源分類",
     "processLoading": "送驗流程載入中…",
     "processLoadError": "目前無法載入送驗流程，請稍後再試。",
     "processUnavailable": "目前尚無送驗流程內容。",
-    "faqCategoriesLabel": "常見問題類型"
+    "faqCategoriesLabel": "常見問題類型",
+    "sectionTitles": {
+      "documents": "制度文件",
+      "technical": "驗證流程與技術指南",
+      "faq": "常見問題FAQ"
+    }
   },
   "status": {
     "sectionUnavailable": "目前尚無此區塊內容。",

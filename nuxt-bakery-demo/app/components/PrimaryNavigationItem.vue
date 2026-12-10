@@ -3,6 +3,7 @@ import type { BakeryNavigationItem } from '#shared/types/bakery';
 import { NavigationDisclosureController } from '~/utils/navigation-disclosure';
 import {
   getNavigationChildLinks,
+  getNavigationLabels,
   getNavigationItemLabel,
   isNavigationChildActive,
   isNavigationItemActive,
@@ -16,20 +17,25 @@ const localePath = useLocalePath();
 const root = ref<HTMLElement | null>(null);
 const trigger = ref<HTMLButtonElement | null>(null);
 const disclosure = reactive(new NavigationDisclosureController());
+// Match SSR before applying browser-only hashes to avoid stale hydrated aria-current.
+const hashReady = ref(false);
+const currentNavigationPath = computed(
+  () => route.fullPath.split('#', 1)[0] + (hashReady.value ? route.hash : ''),
+);
 const label = computed(() =>
   getNavigationItemLabel(props.item, t('navigation.home')),
 );
 const children = computed(() =>
-  getNavigationChildLinks(props.item.slug, {
-    domains: t('navigation.standardDomains'),
-    scheme: t('navigation.certificationScheme'),
-  }),
+  getNavigationChildLinks(props.item.slug, getNavigationLabels(t)),
 );
 const active = computed(
   () =>
     isNavigationItemActive(props.item.path, route.path) ||
     children.value.some((child) =>
-      isNavigationChildActive(localePath(child.path), route.fullPath),
+      isNavigationChildActive(
+        localePath(child.path),
+        currentNavigationPath.value,
+      ),
     ),
 );
 const submenuId = computed(() => `navigation-submenu-${props.item.id}`);
@@ -68,9 +74,19 @@ function onPointerdown(event: PointerEvent) {
   if (!root.value?.contains(event.target as Node | null)) disclosure.close();
 }
 
-function navigate() {
+function navigate(event: MouseEvent) {
   disclosure.close();
   emit('navigate');
+  // Same-page submenu queries otherwise retain the previous section's scroll.
+  if (
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    event.button === 0
+  ) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
 }
 
 watch(
@@ -80,6 +96,7 @@ watch(
   },
 );
 onMounted(() => {
+  hashReady.value = true;
   document.addEventListener('pointerdown', onPointerdown);
   document.addEventListener('keydown', onEscape);
 });
@@ -93,7 +110,10 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="nav-item"
-    :class="{ 'nav-item--active': active }"
+    :class="{
+      'nav-item--active': active,
+      'nav-item--ecosystem': item.slug === 'ecosystem',
+    }"
     @focusout="onFocusout"
     @pointerenter="onPointerEnter"
     @pointerleave="onPointerLeave"
@@ -132,7 +152,10 @@ onBeforeUnmount(() => {
         <NuxtLink
           :to="localePath(child.path)"
           :aria-current="
-            isNavigationChildActive(localePath(child.path), route.fullPath)
+            isNavigationChildActive(
+              localePath(child.path),
+              currentNavigationPath,
+            )
               ? 'page'
               : undefined
           "

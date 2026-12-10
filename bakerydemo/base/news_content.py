@@ -43,18 +43,19 @@ def public_page_link(page, site, locale, fragment=""):
 
 def legacy_news_entries(site, locale):
     home = translated_page(site.root_page.specific, locale)
-    block = next(
-        (
-            block
-            for block in getattr(home, "body", [])
-            if block.block_type == "card_grid"
-        ),
-        None,
-    )
-    if block is None:
-        return []
     items = []
-    raw_block = next(item for item in home.body.raw_data if item["type"] == "card_grid")
+    for block, raw_block in zip(home.body, home.body.raw_data, strict=True):
+        if (
+            block.block_type != "card_grid"
+            or block.value.get("display_mode") != "news_list"
+        ):
+            continue
+        items.extend(_legacy_card_entries(home, block, raw_block, site, locale))
+    return items
+
+
+def _legacy_card_entries(home, block, raw_block, site, locale):
+    items = []
     raw_cards = raw_block["value"]["cards"]
     fallback_occurrences = Counter()
     for index, card in enumerate(block.value["cards"]):
@@ -97,9 +98,10 @@ def legacy_news_entries(site, locale):
         kind = "internal" if page and href else "external" if href else "disabled"
         items.append(
             {
-                "id": f"legacy-{home.pk}-{index}",
+                "id": f"legacy-{home.pk}-{block_key}-{index}",
                 "date": item_date,
                 "title": title,
+                "summary": (card.get("summary") or "").strip(),
                 "category": category,
                 "link": {
                     "label": title,

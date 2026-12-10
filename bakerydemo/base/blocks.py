@@ -2,7 +2,6 @@ import re
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ValidationError
-from django.utils.functional import cached_property
 from wagtail.blocks import (
     CharBlock,
     ChoiceBlock,
@@ -18,9 +17,9 @@ from wagtail.blocks import (
     TextBlock,
 )
 from wagtail.embeds.blocks import EmbedBlock
-from wagtail.images import get_image_model
 from wagtail.images.blocks import ImageChooserBlock
 
+from .block_preview import BlockStylePreviewMixin
 from .link_validation import HTTP_SCHEMES, validate_external_url
 
 
@@ -51,7 +50,9 @@ def get_image_api_representation(image, filter_spec=None):
     return representation
 
 
-class HeroSlideBlock(StructBlock):
+class HeroSlideBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "hero"
+
     image = ImageChooserBlock(label="輪播圖片", required=True)
     alt_text = CharBlock(
         label="圖片替代文字",
@@ -73,6 +74,7 @@ class HeroSlideBlock(StructBlock):
         icon = "image"
         label = "輪播圖片"
         label_format = "{alt_text}"
+        description = "首頁輪播圖片及供輔助工具讀取的圖片替代文字。"
 
 
 class ContentLinkBlock(StructBlock):
@@ -184,10 +186,25 @@ class CardBlock(StructBlock):
         label = "卡片項目"
 
 
-class CardGridBlock(StructBlock):
+class CardGridBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "cards"
+
     eyebrow = CharBlock(label="分類標示", required=False)
     heading = CharBlock(label="區塊標題", required=True)
     introduction = TextBlock(label="區塊說明", required=False)
+    display_mode = ChoiceBlock(
+        label="顯示方式",
+        choices=[("cards", "卡片排列"), ("news_list", "消息列表")],
+        default="cards",
+        help_text="消息列表顯示日期、標題及浮動摘要；欄數只適用於卡片排列。",
+    )
+    content_source = ChoiceBlock(
+        label="消息列表內容來源",
+        choices=[("local", "本區塊卡片項目"), ("site_news", "網站雙語消息來源")],
+        default="local",
+        form_attrs={"hidden": True},
+        help_text="一般請使用本區塊卡片項目。網站雙語消息來源僅供已啟用統一雙語消息的網站使用。",
+    )
     layout = ChoiceBlock(
         label="欄數",
         choices=[
@@ -199,55 +216,137 @@ class CardGridBlock(StructBlock):
     )
     cards = ListBlock(CardBlock(), label="卡片項目", min_num=1)
 
+    # Keep the stored field compatible while temporarily fixing the source to
+    # this block's cards, including pages saved with the older website source.
+    def get_form_state(self, value):
+        state = super().get_form_state(value)
+        state["content_source"] = self.child_blocks["content_source"].get_form_state(
+            "local"
+        )
+        return state
+
+    def clean(self, value):
+        return super().clean({**value, "content_source": "local"})
+
+    def get_api_representation(self, value, context=None):
+        result = super().get_api_representation(value, context=context)
+        result["content_source"] = "local"
+        if value.get("display_mode") != "news_list":
+            return result
+        from wagtail.models import Site
+
+        from .news_content import public_page_link
+
+        request = (context or {}).get("request")
+        site = Site.find_for_request(request) if request else None
+        for card, serialized in zip(value["cards"], result["cards"], strict=True):
+            raw_link = card.get("link")
+            link = serialized.get("link")
+            if not raw_link or not link:
+                continue
+            page = raw_link.get("internal_page")
+            if page:
+                href = (
+                    public_page_link(
+                        page,
+                        site,
+                        page.locale.language_code,
+                        raw_link.get("fragment", "").strip(),
+                    )
+                    if site
+                    else None
+                )
+                link.update(
+                    kind="internal" if href else "disabled", href=href, new_tab=False
+                )
+            elif (
+                link["kind"] == "external"
+                and urlsplit(link["href"]).scheme.lower() not in HTTP_SCHEMES
+            ):
+                link.update(kind="disabled", href=None, new_tab=False)
+        return result
+
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        if value.get("display_mode") == "news_list":
+            context["message_cards"] = self.get_api_representation(
+                value, context=parent_context
+            )["cards"]
+        return context
+
     class Meta:
         icon = "grip"
         label = "卡片列表"
         template = "blocks/card_grid.html"
+        form_template = "base/blocks/card_grid_form.html"
         description = "含標題的卡片列表，可設定各項目的連結與排列順序。"
 
 
+class StandardPageCardGridBlock(CardGridBlock):
+    resource_section = ChoiceBlock(
+        label="導入資源顯示位置",
+        choices=[("documents", "制度文件"), ("technical", "驗證流程與技術指南")],
+        default="documents",
+        help_text="僅適用於導入資源頁的附加卡片列表；其他頁面不受影響。",
+    )
+
+
 class DocumentRowBlock(StructBlock):
-    number = CharBlock(required=True)
-    title = CharBlock(required=True)
-    summary = TextBlock(required=True)
-    status = CharBlock(required=True)
+    number = CharBlock(label="編號", required=True)
+    title = CharBlock(label="文件名稱", required=True)
+    summary = TextBlock(label="規範重點", required=True)
+    status = CharBlock(label="文件狀態", required=True)
     link = ContentLinkBlock(required=False)
 
+    class Meta:
+        label = "文件資料列"
 
-class DocumentTableBlock(StructBlock):
-    heading = CharBlock(required=True)
-    caption = CharBlock(required=False)
+
+class DocumentTableBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "documents"
+
+    heading = CharBlock(label="區塊標題", required=True)
+    caption = CharBlock(label="表格說明", required=False)
     anchor_id = RegexBlock(
         r"[A-Za-z][A-Za-z0-9_-]*\Z",
+        label="頁面錨點",
+        help_text="以英文字母開頭，僅含英文字母、數字、連字號或底線，不需加 #。",
         error_messages={
-            "invalid": "Use letters, numbers, hyphens, and underscores only."
+            "invalid": "頁面錨點須以英文字母開頭，且只能包含英文字母、數字、連字號或底線。"
         },
     )
-    rows = ListBlock(DocumentRowBlock(), min_num=1)
+    rows = ListBlock(DocumentRowBlock(), label="文件資料列", min_num=1)
 
     class Meta:
+        label = "文件表格"
         icon = "list-ul"
         template = "blocks/document_table.html"
-        description = "A titled table of documents and optional links"
+        description = "以表格顯示文件名稱、規範重點、狀態與選填連結。"
 
 
 class ProcessStepBlock(StructBlock):
-    number = CharBlock(required=True)
-    title = CharBlock(required=True)
-    summary = TextBlock(required=True)
-    checklist = ListBlock(CharBlock(), required=False)
-    resource_links = ListBlock(ContentLinkBlock(), required=False)
-
-
-class ProcessStepsBlock(StructBlock):
-    heading = CharBlock(required=True)
-    introduction = TextBlock(required=False)
-    steps = ListBlock(ProcessStepBlock(), min_num=1)
+    number = CharBlock(label="步驟編號", required=True)
+    title = CharBlock(label="步驟標題", required=True)
+    summary = TextBlock(label="步驟說明", required=True)
+    checklist = ListBlock(CharBlock(label="檢查項目"), label="檢查清單", required=False)
+    resource_links = ListBlock(ContentLinkBlock(), label="相關資源連結", required=False)
 
     class Meta:
+        label = "流程步驟項目"
+
+
+class ProcessStepsBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "process"
+
+    heading = CharBlock(label="區塊標題", required=True)
+    introduction = TextBlock(label="流程簡介", required=False)
+    steps = ListBlock(ProcessStepBlock(), label="步驟列表", min_num=1)
+
+    class Meta:
+        label = "流程步驟"
         icon = "list-ol"
         template = "blocks/process_steps.html"
-        description = "An ordered process with checklists and resource links"
+        description = "依序顯示流程步驟、檢查清單及相關資源連結。"
 
 
 class OrganizationRowBlock(StructBlock):
@@ -286,7 +385,9 @@ class OrganizationRowBlock(StructBlock):
         label_format = "{accreditation_number}：{organization}"
 
 
-class OrganizationTableBlock(StructBlock):
+class OrganizationTableBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "organizations"
+
     kind = ChoiceBlock(
         choices=[("bodies", "合格驗證機構"), ("labs", "合格檢測實驗室")],
         label="表格類型",
@@ -301,6 +402,7 @@ class OrganizationTableBlock(StructBlock):
         label = "驗證機構／實驗室名單表格"
         icon = "table"
         template = "blocks/organization_table.html"
+        description = "顯示驗證機構或實驗室的認證資料與聯絡資訊。"
 
 
 class FaqItemBlock(StructBlock):
@@ -331,7 +433,9 @@ class FaqCategoryBlock(StructBlock):
         label_format = "{title}"
 
 
-class FaqGroupsBlock(StructBlock):
+class FaqGroupsBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "faq"
+
     heading = CharBlock(label="區塊標題", required=True)
     categories = ListBlock(FaqCategoryBlock(), label="分類列表", min_num=1)
 
@@ -339,35 +443,46 @@ class FaqGroupsBlock(StructBlock):
         label = "常見問答"
         icon = "help"
         template = "blocks/faq_groups.html"
+        description = "依分類顯示可展開的問題、答案及規範出處。"
 
 
 class MetadataPairBlock(StructBlock):
-    label = CharBlock(required=True)
-    value = CharBlock(required=True)
+    label = CharBlock(label="資訊名稱", required=True)
+    value = CharBlock(label="資訊內容", required=True)
+
+    class Meta:
+        label = "案例資訊"
 
 
 class SecurityControlBlock(StructBlock):
-    title = CharBlock(required=True)
-    summary = TextBlock(required=True)
+    title = CharBlock(label="措施標題", required=True)
+    summary = TextBlock(label="措施說明", required=True)
+
+    class Meta:
+        label = "資安措施"
 
 
-class CaseStudyBlock(StructBlock):
-    case_label = CharBlock(required=True)
-    company = CharBlock(required=True)
-    product = CharBlock(required=True)
-    certification_status = CharBlock(required=True)
-    summary = TextBlock(required=True)
-    metadata = ListBlock(MetadataPairBlock(), min_num=1)
-    equipment_image = ImageChooserBlock(required=True)
-    equipment_caption = CharBlock(required=False)
-    challenge_heading = CharBlock(required=True)
-    challenge = RichTextBlock(required=True)
-    solution_heading = CharBlock(required=True)
-    solution = RichTextBlock(required=True)
-    security_controls_heading = CharBlock(required=True)
-    security_controls = ListBlock(SecurityControlBlock(), min_num=1)
-    outcome_image = ImageChooserBlock(required=True)
-    outcome_caption = CharBlock(required=False)
+class CaseStudyBlock(BlockStylePreviewMixin, StructBlock):
+    preview_kind = "case"
+
+    case_label = CharBlock(label="案例分類", required=True)
+    company = CharBlock(label="廠商名稱", required=True)
+    product = CharBlock(label="產品名稱", required=True)
+    certification_status = CharBlock(label="驗證狀態", required=True)
+    summary = TextBlock(label="案例摘要", required=True)
+    metadata = ListBlock(MetadataPairBlock(), label="案例資訊", min_num=1)
+    equipment_image = ImageChooserBlock(label="設備圖片", required=True)
+    equipment_caption = CharBlock(label="設備圖片說明", required=False)
+    challenge_heading = CharBlock(label="挑戰標題", required=True)
+    challenge = RichTextBlock(label="挑戰內容", required=True)
+    solution_heading = CharBlock(label="解決方案標題", required=True)
+    solution = RichTextBlock(label="解決方案內容", required=True)
+    security_controls_heading = CharBlock(label="資安措施標題", required=True)
+    security_controls = ListBlock(
+        SecurityControlBlock(), label="資安措施列表", min_num=1
+    )
+    outcome_image = ImageChooserBlock(label="成果圖片", required=True)
+    outcome_caption = CharBlock(label="成果圖片說明", required=False)
 
     def get_api_representation(self, value, context=None):
         data = super().get_api_representation(value, context)
@@ -380,32 +495,23 @@ class CaseStudyBlock(StructBlock):
         return data
 
     class Meta:
+        label = "應用案例"
         icon = "doc-full"
         template = "blocks/case_study.html"
-        description = "A detailed implementation and certification case study"
+        description = "展示設備導入與驗證案例、挑戰、解決方案及資安措施。"
 
 
-class CaptionedImageBlock(StructBlock):
+class CaptionedImageBlock(BlockStylePreviewMixin, StructBlock):
     """
     Custom `StructBlock` for utilizing images with associated caption and
     attribution data
     """
 
-    image = ImageChooserBlock(required=True)
-    caption = CharBlock(required=False)
-    attribution = CharBlock(required=False)
+    preview_kind = "image"
 
-    @cached_property
-    def preview_image(self):
-        # Cache the image object for previews to avoid repeated queries
-        return get_image_model().objects.last()
-
-    def get_preview_value(self):
-        return {
-            **self.meta.preview_value,
-            "image": self.preview_image,
-            "caption": self.preview_image.description,
-        }
+    image = ImageChooserBlock(label="圖片", required=True)
+    caption = CharBlock(label="圖片說明", required=False)
+    attribution = CharBlock(label="圖片來源", required=False)
 
     def get_api_representation(self, value, context=None):
         data = super().get_api_representation(value, context)
@@ -413,78 +519,108 @@ class CaptionedImageBlock(StructBlock):
         return data
 
     class Meta:
+        label = "圖片區塊"
         icon = "image"
         template = "blocks/captioned_image_block.html"
-        preview_value = {"attribution": "The Wagtail Bakery"}
-        description = "An image with optional caption and attribution"
+        description = "顯示圖片，並可加上圖片說明及來源。"
 
 
-class HeadingBlock(StructBlock):
+class HeadingBlock(BlockStylePreviewMixin, StructBlock):
     """
     Custom `StructBlock` that allows the user to select h2 - h4 sizes for headings
     """
 
-    heading_text = CharBlock(classname="title", required=True)
+    preview_kind = "heading"
+
+    heading_text = CharBlock(label="標題文字", classname="title", required=True)
     size = ChoiceBlock(
+        label="標題層級",
         choices=[
-            ("h2", "H2"),
-            ("h3", "H3"),
-            ("h4", "H4"),
+            ("h2", "第二層標題（H2）"),
+            ("h3", "第三層標題（H3）"),
+            ("h4", "第四層標題（H4）"),
         ],
         blank=True,
         required=False,
     )
 
     class Meta:
+        label = "標題區塊"
         icon = "title"
         template = "blocks/heading_block.html"
-        preview_value = {"heading_text": "Healthy bread types", "size": "h2"}
-        description = "A heading with level two, three, or four"
+        preview_value = {"heading_text": "標準導入資源專區", "size": "h2"}
+        description = "依內容層級設定第二、第三或第四層標題。"
 
 
 class ThemeSettingsBlock(StructBlock):
     theme = ChoiceBlock(
+        label="配色樣式",
         choices=[
-            ("default", "Default"),
-            ("highlight", "Highlight"),
+            ("default", "預設"),
+            ("highlight", "強調"),
         ],
         required=False,
         default="default",
     )
     text_size = ChoiceBlock(
+        label="文字大小",
         choices=[
-            ("default", "Default"),
-            ("large", "Large"),
+            ("default", "預設"),
+            ("large", "大字"),
         ],
         required=False,
         default="default",
     )
 
     class Meta:
+        label = "引用樣式"
         icon = "cog"
-        label_format = "Theme: {theme}, Text size: {text_size}"
 
 
-class BlockQuote(StructBlock):
+class BlockQuote(BlockStylePreviewMixin, StructBlock):
     """
     Custom `StructBlock` that allows the user to attribute a quote to the author
     """
 
-    text = TextBlock()
-    attribute_name = CharBlock(blank=True, required=False, label="e.g. Mary Berry")
-    settings = ThemeSettingsBlock(collapsed=True)
+    preview_kind = "quote"
+
+    text = TextBlock(label="引用內容")
+    attribute_name = CharBlock(blank=True, required=False, label="出處或作者")
+    settings = ThemeSettingsBlock(label="引用樣式", collapsed=True)
 
     class Meta:
+        label = "引用文字"
         icon = "openquote"
         template = "blocks/blockquote.html"
         preview_value = {
-            "text": (
-                "If you read a lot you're well read / "
-                "If you eat a lot you're well bread."
-            ),
-            "attribute_name": "Willie Wagtail",
+            "text": "以一致的資安標準，建立半導體供應鏈的信任基礎。",
+            "attribute_name": "引言出處示範",
         }
-        description = "A quote with an optional attribution"
+        description = "顯示引言，並可註明出處或作者與調整樣式。"
+
+
+class ParagraphBlock(BlockStylePreviewMixin, RichTextBlock):
+    preview_kind = "paragraph"
+
+    class Meta:
+        label = "段落區塊"
+        icon = "pilcrow"
+        template = "blocks/paragraph_block.html"
+        description = "編輯可包含粗體、清單及連結的段落內容。"
+
+
+class MediaEmbedBlock(BlockStylePreviewMixin, EmbedBlock):
+    preview_kind = "embed"
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("help_text", "請輸入影片或其他支援嵌入服務的完整網址。")
+        super().__init__(*args, **kwargs)
+
+    class Meta:
+        label = "嵌入媒體"
+        icon = "media"
+        template = "blocks/embed_block.html"
+        description = "以網址嵌入影片或其他媒體；預覽僅顯示樣式示意。"
 
 
 # StreamBlocks
@@ -494,37 +630,17 @@ class BaseStreamBlock(StreamBlock):
     """
 
     heading_block = HeadingBlock()
-    paragraph_block = RichTextBlock(
-        icon="pilcrow",
-        template="blocks/paragraph_block.html",
-        preview_value=(
-            """
-            <h2>Our bread pledge</h2>
-            <p>As a bakery, <b>breads</b> have <i>always</i> been in our hearts.
-            <a href="https://en.wikipedia.org/wiki/Staple_food">Staple foods</a>
-            are essential for society, and – bread is the tastiest of all.
-            We love to transform batters and doughs into baked goods with a firm
-            dry crust and fluffy center.</p>
-            """
-        ),
-        description="A rich text paragraph",
-    )
+    paragraph_block = ParagraphBlock()
     image_block = CaptionedImageBlock()
     block_quote = BlockQuote()
     card_grid = CardGridBlock()
     document_table = DocumentTableBlock()
     process_steps = ProcessStepsBlock()
     case_study = CaseStudyBlock()
-    embed_block = EmbedBlock(
-        help_text="Insert an embed URL e.g https://www.youtube.com/watch?v=SGJFWirQ3ks",
-        icon="media",
-        template="blocks/embed_block.html",
-        preview_template="base/preview/static_embed_block.html",
-        preview_value="https://www.youtube.com/watch?v=mwrGSfiB1Mg",
-        description="An embedded video or other media",
-    )
+    embed_block = MediaEmbedBlock()
 
 
 class StandardPageStreamBlock(BaseStreamBlock):
+    card_grid = StandardPageCardGridBlock()
     faq_groups = FaqGroupsBlock()
     organization_table = OrganizationTableBlock()

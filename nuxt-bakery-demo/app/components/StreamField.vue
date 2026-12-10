@@ -1,26 +1,27 @@
 <script setup lang="ts">
-import type { BakeryStreamBlock } from '#shared/types/bakery'
-import CardGrid from '~/components/blocks/CardGrid.vue'
-import CaseStudy from '~/components/blocks/CaseStudy.vue'
-import DocumentTable from '~/components/blocks/DocumentTable.vue'
-import FaqGroups from '~/components/blocks/FaqGroups.vue'
-import OrganizationTable from '~/components/blocks/OrganizationTable.vue'
-import ProcessSteps from '~/components/blocks/ProcessSteps.vue'
+import type { BakeryStreamBlock } from '#shared/types/bakery';
+import CardGrid from '~/components/blocks/CardGrid.vue';
+import MessageListBlock from '~/components/blocks/MessageListBlock.vue';
+import CaseStudy from '~/components/blocks/CaseStudy.vue';
+import DocumentTable from '~/components/blocks/DocumentTable.vue';
+import FaqGroups from '~/components/blocks/FaqGroups.vue';
+import OrganizationTable from '~/components/blocks/OrganizationTable.vue';
+import ProcessSteps from '~/components/blocks/ProcessSteps.vue';
 import {
   getEmbedPresentation,
   getHeadingTag,
   getImageRendition,
   getRenditionSource,
-  getStructuredBlockAnchor
-} from '~/utils/stream-field'
+  getStructuredBlockAnchor,
+} from '~/utils/stream-field';
 
 const props = defineProps<{
-  blocks: BakeryStreamBlock[]
-  reservedAnchors?: string[]
-  pageSlug?: string
-}>()
+  blocks: BakeryStreamBlock[];
+  reservedAnchors?: string[];
+  pageSlug?: string;
+}>();
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>
@@ -49,7 +50,7 @@ const { t } = useI18n()
           :height="getImageRendition(block)?.height"
           :alt="getImageRendition(block)?.alt || block.value.image.title"
           loading="lazy"
-        >
+        />
         <figcaption v-if="block.value.caption || block.value.attribution">
           <span>{{ block.value.caption }}</span>
           <cite v-if="block.value.attribution">
@@ -58,24 +59,30 @@ const { t } = useI18n()
         </figcaption>
       </figure>
 
-      <blockquote
-        v-else-if="block.type === 'block_quote'"
-        class="stream-quote"
-      >
+      <blockquote v-else-if="block.type === 'block_quote'" class="stream-quote">
         <p>{{ block.value.text }}</p>
         <cite v-if="block.value.attribute_name">
           {{ block.value.attribute_name }}
         </cite>
       </blockquote>
 
+      <MessageListBlock
+        v-else-if="
+          block.type === 'card_grid' && block.value.display_mode === 'news_list'
+        "
+        :block="block"
+      />
+
       <CardGrid
         v-else-if="block.type === 'card_grid'"
-        :id="getStructuredBlockAnchor(
-          block,
-          props.blocks,
-          props.reservedAnchors,
-          props.pageSlug
-        )"
+        :id="
+          getStructuredBlockAnchor(
+            block,
+            props.blocks,
+            props.reservedAnchors,
+            props.pageSlug,
+          )
+        "
         :value="block.value"
       />
 
@@ -86,12 +93,14 @@ const { t } = useI18n()
 
       <ProcessSteps
         v-else-if="block.type === 'process_steps'"
-        :id="getStructuredBlockAnchor(
-          block,
-          props.blocks,
-          props.reservedAnchors,
-          props.pageSlug
-        )"
+        :id="
+          getStructuredBlockAnchor(
+            block,
+            props.blocks,
+            props.reservedAnchors,
+            props.pageSlug,
+          )
+        "
         :value="block.value"
       />
 
@@ -108,17 +117,21 @@ const { t } = useI18n()
 
       <CaseStudy
         v-else-if="block.type === 'case_study'"
-        :id="getStructuredBlockAnchor(
-          block,
-          props.blocks,
-          props.reservedAnchors,
-          props.pageSlug
-        )"
+        :id="
+          getStructuredBlockAnchor(
+            block,
+            props.blocks,
+            props.reservedAnchors,
+            props.pageSlug,
+          )
+        "
         :value="block.value"
       />
 
       <div
-        v-else-if="block.type === 'embed_block' && getEmbedPresentation(block.value)"
+        v-else-if="
+          block.type === 'embed_block' && getEmbedPresentation(block.value)
+        "
         class="stream-embed"
       >
         <iframe

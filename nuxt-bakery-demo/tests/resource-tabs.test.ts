@@ -11,7 +11,6 @@ import {
   getResourceTabs,
   getResourceTabKey,
   getNextResourceTabIndex,
-  needsSharedResourceProcess,
 } from '../app/utils/resource-tabs.ts';
 
 const link = (label: string): BakeryContentLink => ({
@@ -71,20 +70,17 @@ const process: BakeryProcessStepsBlock = {
   },
 };
 
-test('resources request the shared process only when the local page has none', () => {
-  assert.equal(
-    needsSharedResourceProcess('resources', [cards, documents]),
-    true,
-  );
-  assert.equal(
-    needsSharedResourceProcess('resources', [cards, process]),
-    false,
-  );
-  assert.equal(needsSharedResourceProcess('certification', [cards]), false);
+test('a missing resource process never falls back to another page', () => {
+  // Old callers must not reintroduce a certification-page process at runtime.
+  const tabs = Reflect.apply(getResourceTabs, undefined, [
+    [cards, documents],
+    [process],
+  ]);
+  assert.deepEqual(tabs[1].blocks, []);
 });
 
-test('resource tabs separate documents, the shared process and FAQ with the original card content', () => {
-  const tabs = getResourceTabs([cards, documents], [process]);
+test('resource tabs separate their own documents, process and FAQ with the original card content', () => {
+  const tabs = getResourceTabs([cards, documents, process]);
   assert.deepEqual(
     tabs.map((tab) => tab.key),
     ['documents', 'technical', 'faq'],
@@ -101,7 +97,7 @@ test('resource tabs separate documents, the shared process and FAQ with the orig
 
 test('only the eight marked process links are removed and source CMS data remains unchanged', () => {
   const before = JSON.stringify(process);
-  const tabs = getResourceTabs([cards, documents], [process]);
+  const tabs = getResourceTabs([cards, documents, process]);
   const cleaned = tabs[1].blocks[0] as BakeryProcessStepsBlock;
   assert.deepEqual(
     cleaned.value.steps.map((step) =>
@@ -134,7 +130,7 @@ test('English equivalents are removed while contact and newly edited links are p
   english.value.steps[4].resource_links = [
     link('Permitted Uses of the Certification Mark →'),
   ];
-  const cleaned = getResourceTabs([cards, documents], [english])[1]
+  const cleaned = getResourceTabs([cards, documents, english])[1]
     .blocks[0] as BakeryProcessStepsBlock;
   assert.deepEqual(
     cleaned.value.steps.map((step) => step.resource_links.length),
@@ -153,21 +149,42 @@ test('resource-owned process content takes precedence and unrelated resource blo
     type: 'paragraph_block',
     value: '<p>新增資源</p>',
   };
-  const tabs = getResourceTabs(
-    [cards, documents, ownProcess, extra],
-    [process],
-  );
+  const tabs = getResourceTabs([cards, documents, ownProcess, extra]);
   assert.deepEqual(tabs[0].blocks, [documents, extra]);
   assert.equal(tabs[1].blocks.length, 1);
   assert.equal(tabs[1].blocks[0].id, 'own-process');
 });
 
 test('unsupported card layouts fall back without losing page content', () => {
-  assert.deepEqual(getResourceTabs([documents], []), []);
+  assert.deepEqual(getResourceTabs([documents]), []);
   assert.deepEqual(
-    getResourceTabs([{ ...cards, value: { ...cards.value, cards: [] } }], []),
+    getResourceTabs([{ ...cards, value: { ...cards.value, cards: [] } }]),
     [],
   );
+});
+
+test('explicit technical cards stay before the process and never leak into documents or FAQ', () => {
+  const guides = structuredClone(cards);
+  guides.id = 'guides';
+  Object.assign(guides.value, {
+    resource_section: 'technical',
+    heading: 'Editable renamed heading',
+  });
+  const ordinary = { ...cards, id: 'ordinary' };
+  const source = [cards, documents, ordinary, guides, process];
+  const before = JSON.stringify(source);
+  const tabs = getResourceTabs(source);
+  assert.deepEqual(
+    tabs[0].blocks.map((item) => item.id),
+    ['documents', 'ordinary'],
+  );
+  assert.deepEqual(
+    tabs[1].blocks.map((item) => item.id),
+    ['guides', 'process'],
+  );
+  assert.deepEqual(tabs[2].blocks, []);
+  assert.equal(JSON.stringify(source), before);
+  assert.deepEqual(getResourceTabs([cards, guides])[1].blocks, [guides]);
 });
 
 test('CMS question groups belong only to FAQ and leave documents and process unchanged', () => {
@@ -176,14 +193,14 @@ test('CMS question groups belong only to FAQ and leave documents and process unc
     type: 'faq_groups',
     value: { heading: '常見問題', categories: [] },
   } as BakeryStreamBlock;
-  const tabs = getResourceTabs([cards, documents, faq], [process]);
+  const tabs = getResourceTabs([cards, documents, process, faq]);
   assert.deepEqual(tabs[0].blocks, [documents]);
   assert.equal(tabs[1].blocks[0].type, 'process_steps');
   assert.deepEqual(tabs[2].blocks, [faq]);
 });
 
 test('selection respects query, legacy document and process anchors, and invalid values', () => {
-  const tabs = getResourceTabs([cards, documents], [process]);
+  const tabs = getResourceTabs([cards, documents, process]);
   assert.equal(getResourceTabKey('technical', '', tabs), 'technical');
   assert.equal(getResourceTabKey('faq', '', tabs), 'faq');
   assert.equal(getResourceTabKey('technical', '#doc-02', tabs), 'documents');

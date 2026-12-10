@@ -4,6 +4,8 @@
     "empty": "There is no news to display.",
     "loadError": "News could not be loaded. Please try again later.",
     "newTab": " (opens in a new tab)",
+    "showExcerpt": "Show summary",
+    "hideExcerpt": "Hide summary",
     "summary": "{total} items, page {page} of {pages}",
     "pagination": "News pagination",
     "previous": "Previous",
@@ -11,7 +13,10 @@
     "goToPage": "Go to page {page}"
   },
   "ecosystem": {
-    "tabsLabel": "Case studies and ecosystem categories"
+    "sectionTitles": {
+      "cases": "Equipment Vendor Implementation Cases",
+      "solutions": "Solution Provider Ecosystem Connections"
+    }
   },
   "carousel": {
     "label": "Homepage highlights",
@@ -77,7 +82,7 @@
     "certificationTabs": {
       "bodies": "Approved Certification Bodies",
       "labs": "Approved Testing Laboratories",
-      "vendors": "Certified Vendor List"
+      "vendors": "Certified Equipment List"
     },
     "linkDescriptions": {
       "page": "Go to the {label} page",
@@ -143,14 +148,24 @@
     "contact": "Contact",
     "phone": "Contact Number",
     "email": "Email",
-    "empty": "No entries have been announced yet."
+    "empty": "No entries have been announced yet.",
+    "sectionTitles": {
+      "bodies": "Qualified Certification Bodies",
+      "labs": "Qualified Testing Laboratories",
+      "vendors": "Certified Equipment List"
+    }
   },
   "resources": {
     "tabsLabel": "Implementation resource categories",
     "processLoading": "Loading the certification process…",
     "processLoadError": "The certification process is temporarily unavailable. Please try again.",
     "processUnavailable": "No certification process has been published yet.",
-    "faqCategoriesLabel": "FAQ categories"
+    "faqCategoriesLabel": "FAQ categories",
+    "sectionTitles": {
+      "documents": "Scheme Documents",
+      "technical": "Certification Process and Technical Guidance",
+      "faq": "Frequently Asked Questions (FAQ)"
+    }
   },
   "status": {
     "sectionUnavailable": "This section has no published content yet.",

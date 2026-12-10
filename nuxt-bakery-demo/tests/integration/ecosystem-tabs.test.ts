@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import test from 'node:test';
 
-test('ecosystem renders overview tabs but leaves secondary card grids in the fallback untouched', async () => {
+test('ecosystem renders one submenu destination and leaves secondary card grids in the fallback untouched', async () => {
   let fallback = false;
   const grid = (id: string, titles: string[]) => ({
     id,
@@ -19,7 +19,15 @@ test('ecosystem renders overview tabs but leaves secondary card grids in the fal
         summary: `${title} summary`,
         number: '2026',
         eyebrow: 'Card metadata',
-        link: null,
+        link:
+          title === 'Solution providers'
+            ? {
+                label: 'Find solutions',
+                href: 'https://example.com/solutions',
+                kind: 'external',
+                new_tab: true,
+              }
+            : null,
       })),
     },
   });
@@ -38,7 +46,14 @@ test('ecosystem renders overview tabs but leaves secondary card grids in the fal
           footer_introduction: '',
           organisation_text: '',
           footer_logo: null,
-          navigation: [],
+          navigation: [
+            {
+              id: 5,
+              title: 'Ecosystem',
+              slug: 'ecosystem',
+              path: '/en/ecosystem/',
+            },
+          ],
           contact: {
             heading: '',
             name: '',
@@ -106,30 +121,66 @@ test('ecosystem renders overview tabs but leaves secondary card grids in the fal
         signal: AbortSignal.timeout(5_000),
       });
       assert.equal(response.status, 200);
-      const html = await response.text();
-      assert.equal(
-        /<section\b[^>]*id="ecosystem-panel-[^"]+"[^>]*role="tabpanel"/.test(
-          html,
-        ),
-        false,
-        'Tab panels must use non-landmark containers',
+      const html = (await response.text()).replace(
+        /<script\b[^>]*>[\s\S]*?<\/script>/g,
+        '',
       );
+      assert.doesNotMatch(html, /role="(?:tablist|tab|tabpanel)"/);
+      assert.match(html, /href="\/en\/ecosystem\/?\?tab=cases"/);
+      assert.match(html, /href="\/en\/ecosystem\/?\?tab=solutions"/);
+      const submenu = html.match(
+        /<ul\b[^>]*id="navigation-submenu-5"[^>]*>[\s\S]*?<\/ul>/,
+      )?.[0];
+      assert(submenu, 'Ecosystem submenu should be rendered');
+      const currentSubmenuLinks = (submenu.match(/<a\b[^>]*>/g) || []).filter(
+        (link) =>
+          /href="\/en\/ecosystem\/?\?tab=/.test(link) &&
+          /aria-current="page"/.test(link),
+      );
+      assert.equal(currentSubmenuLinks.length, 1);
+      assert.match(
+        currentSubmenuLinks[0],
+        new RegExp(`href="/en/ecosystem/?\\?tab=${tab}"`),
+      );
+      assert.equal((html.match(/id="ecosystem-panel-/g) || []).length, 1);
+      assert.match(html, new RegExp(`id="ecosystem-panel-${tab}"`));
       assert.equal(
         /<section\b[^>]*id="case-studies"/.test(html),
         false,
         'Case content must not introduce a duplicate named region',
       );
-      assert.match(
-        html,
-        new RegExp(`id="ecosystem-tab-${tab}"[^>]*aria-selected="true"`),
-      );
+      assert.doesNotMatch(html, /id="ecosystem-tab-/);
       assert.match(html, /class="section-eyebrow"[^>]*>Overview metadata/);
       assert.match(
         html,
         /class="section-eyebrow"[^>]*>[^<]*2026[^<]*Card metadata/,
       );
-      assert.equal((html.match(/id="case-studies"/g) || []).length, 1);
-      assert.equal((html.match(/id="cases-heading"/g) || []).length, 1);
+      assert.equal(
+        (html.match(/id="case-studies"/g) || []).length,
+        tab === 'cases' ? 1 : 0,
+      );
+      assert.equal(
+        (html.match(/id="cases-heading"/g) || []).length,
+        tab === 'cases' ? 1 : 0,
+      );
+      assert.match(
+        html,
+        tab === 'cases'
+          ? /Equipment cases summary/
+          : /Solution providers summary/,
+      );
+      assert.doesNotMatch(
+        html,
+        tab === 'cases'
+          ? /Solution providers summary/
+          : /Equipment cases summary/,
+      );
+      if (tab === 'solutions') {
+        assert.match(
+          html,
+          /href="https:\/\/example.com\/solutions"[^>]*target="_blank"/,
+        );
+      }
       assert.equal((html.match(/<main\b/g) || []).length, 1);
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
     }

@@ -1,21 +1,79 @@
 <script setup lang="ts">
 import type { BakeryFaqGroupsBlock } from '#shared/types/bakery';
 import { getNextResourceTabIndex } from '~/utils/resource-tabs';
+import {
+  getFaqCategoryAnchor,
+  getFaqCategoryIndex,
+  isFaqCategoryHash,
+} from '~/utils/faq-navigation';
 
 const props = defineProps<{
   blockId: string;
   value: BakeryFaqGroupsBlock['value'];
 }>();
 const { t } = useI18n();
+const route = useRoute();
+const router = useRouter();
+const supportsDeepLinks = computed(() => route.params.slug === 'resources');
 const activeCategory = ref(0);
 const root = ref<HTMLElement | null>(null);
 const prefix = computed(() => `faq-${props.blockId}`);
+
+async function syncFromRoute() {
+  if (!supportsDeepLinks.value) return;
+  let index = getFaqCategoryIndex(route.hash, props.value.categories);
+  const panelPrefix = `#${prefix.value}-panel-`;
+  if (index === null && route.hash.startsWith(panelPrefix)) {
+    const suffix = route.hash.slice(panelPrefix.length);
+    const candidate = /^\d+$/.test(suffix) ? Number(suffix) : -1;
+    if (candidate >= 0 && candidate < props.value.categories.length)
+      index = candidate;
+  }
+  if (index === null) {
+    if (
+      !route.hash ||
+      route.hash === '#resource-panel-faq' ||
+      isFaqCategoryHash(route.hash)
+    )
+      activeCategory.value = 0;
+    return;
+  }
+  activeCategory.value = index;
+  await nextTick();
+  root.value
+    ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+    [index]?.focus({ preventScroll: true });
+  root.value?.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 watch(
   () => props.value,
   () => {
     activeCategory.value = 0;
+    void syncFromRoute();
   },
+  { flush: 'post' },
 );
+watch(() => route.hash, syncFromRoute, { flush: 'post' });
+onMounted(syncFromRoute);
+
+async function selectCategory(index: number, focus = false) {
+  if (index < 0 || index >= props.value.categories.length) return;
+  activeCategory.value = index;
+  if (focus) {
+    await nextTick();
+    root.value
+      ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+      [index]?.focus({ preventScroll: true });
+  }
+  if (!supportsDeepLinks.value) return;
+  const anchor = getFaqCategoryAnchor(props.value.categories[index]!.title);
+  await router.push({
+    path: route.path,
+    query: { ...route.query, tab: 'faq' },
+    hash: anchor ? `#${anchor}` : `#${prefix.value}-panel-${index}`,
+  });
+}
 
 async function onCategoryKeydown(event: KeyboardEvent, index: number) {
   const next = getNextResourceTabIndex(
@@ -25,11 +83,7 @@ async function onCategoryKeydown(event: KeyboardEvent, index: number) {
   );
   if (next === null) return;
   event.preventDefault();
-  activeCategory.value = next;
-  await nextTick();
-  root.value
-    ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-    [next]?.focus({ preventScroll: true });
+  await selectCategory(next, true);
 }
 </script>
 
@@ -59,7 +113,7 @@ async function onCategoryKeydown(event: KeyboardEvent, index: number) {
         :aria-selected="activeCategory === index"
         :aria-controls="`${prefix}-panel-${index}`"
         :tabindex="activeCategory === index ? 0 : -1"
-        @click="activeCategory = index"
+        @click="selectCategory(index)"
         @keydown="onCategoryKeydown($event, index)"
       >
         {{ category.title }}

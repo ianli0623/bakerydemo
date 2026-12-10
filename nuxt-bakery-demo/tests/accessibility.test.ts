@@ -78,9 +78,9 @@ test('language links declare only a language different from the current page', (
   assert.equal(getLanguageLinkLang('zh-tw', 'en'), 'en');
 });
 
-test('homepage news stays in main content without a complementary landmark', () => {
+test('message lists use content sections without a complementary landmark', () => {
   const source = readFileSync(
-    new URL('../app/pages/index.vue', import.meta.url),
+    new URL('../app/components/blocks/MessageListBlock.vue', import.meta.url),
     'utf8',
   );
   const { descriptor, errors } = parse(source);

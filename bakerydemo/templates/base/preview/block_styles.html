@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ block_def.label }}樣式預覽</title>
+        <link rel="stylesheet" href="{% static 'css/block-editor-preview.css' %}">
+    </head>
+    <body>
+        <main class="block-preview" aria-label="{{ block_def.label }}樣式預覽">
+            <p class="preview-note">樣式示範，內容僅供預覽</p>
+            {% include style_preview_template %}
+        </main>
+    </body>
+</html>

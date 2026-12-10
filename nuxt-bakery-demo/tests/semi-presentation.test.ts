@@ -267,68 +267,6 @@ test('footer logo presentation uses its rendition and title fallback', () => {
   );
 });
 
-test('homepage presentation promotes the news grid without duplicating it', () => {
-  const partitionHomeBlocks = Reflect.get(
-    sitePresentation,
-    'partitionHomeBlocks',
-  );
-  assert.equal(typeof partitionHomeBlocks, 'function');
-
-  const introduction = {
-    id: 'intro',
-    type: 'paragraph_block',
-    value: '<p>首頁介紹</p>',
-  } satisfies BakeryStreamBlock;
-  const news = {
-    id: 'news',
-    type: 'card_grid',
-    value: {
-      eyebrow: '',
-      heading: 'Latest News',
-      introduction: '',
-      layout: 'two',
-      cards: [],
-    },
-  } satisfies BakeryStreamBlock;
-  const topics = {
-    id: 'topics',
-    type: 'card_grid',
-    value: {
-      eyebrow: 'EXPLORE THE SITE',
-      heading: '網站主題專區',
-      introduction: '',
-      layout: 'four',
-      cards: [],
-    },
-  } satisfies BakeryStreamBlock;
-
-  assert.deepEqual(partitionHomeBlocks([introduction, news, topics]), {
-    newsBlock: news,
-    remainingBlocks: [introduction, topics],
-  });
-});
-
-test('homepage presentation leaves content intact when no news grid exists', () => {
-  const partitionHomeBlocks = Reflect.get(
-    sitePresentation,
-    'partitionHomeBlocks',
-  );
-  assert.equal(typeof partitionHomeBlocks, 'function');
-
-  const body = [
-    {
-      id: 'intro',
-      type: 'paragraph_block',
-      value: '<p>首頁介紹</p>',
-    },
-  ] satisfies BakeryStreamBlock[];
-
-  assert.deepEqual(partitionHomeBlocks(body), {
-    newsBlock: null,
-    remainingBlocks: body,
-  });
-});
-
 function standardPage(
   slug: string,
   title: string,

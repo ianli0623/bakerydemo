@@ -1,0 +1,16 @@
+<div class="{{ classname }}">
+    {% for name, child in children.items %}
+        {% if name == "content_source" %}
+            <div hidden>{{ child.render_form }}</div>
+        {% else %}
+            <div class="w-field__wrapper" data-field data-contentpath="{{ name }}">
+                {% if child.block.label %}
+                    <label class="w-field__label" {% if child.id_for_label %}for="{{ child.id_for_label }}"{% endif %}>
+                        {{ child.block.label }}{% if child.block.required %}<span class="w-required-mark">*</span>{% endif %}
+                    </label>
+                {% endif %}
+                {{ child.render_form }}
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>

@@ -283,7 +283,15 @@ class StructuredContentBlockTests(TestCase):
         )
         self.assertEqual(
             set(block.child_blocks["card_grid"].child_blocks),
-            {"eyebrow", "heading", "introduction", "layout", "cards"},
+            {
+                "eyebrow",
+                "heading",
+                "introduction",
+                "display_mode",
+                "content_source",
+                "layout",
+                "cards",
+            },
         )
         self.assertEqual(
             set(block.child_blocks["document_table"].child_blocks),

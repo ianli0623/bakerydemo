@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import test from 'node:test';
 
 test('built homepage reads bilingual news and pagination without repeating old card content', async () => {
+  let emptyNews = false;
+  let failNews = false;
   const requests: Array<{ locale: string | null; page: string | null }> = [];
   const cms = createServer((request, response) => {
     const url = new URL(request.url!, 'http://cms.test');
@@ -37,6 +39,11 @@ test('built homepage reads bilingual news and pagination without repeating old c
       return;
     }
     if (url.pathname === '/api/v2/news/') {
+      if (failNews) {
+        response.statusCode = 503;
+        response.end(JSON.stringify({ error: 'Unavailable' }));
+        return;
+      }
       const locale = url.searchParams.get('locale');
       const page = Number(url.searchParams.get('page') || 1);
       requests.push({ locale, page: url.searchParams.get('page') });
@@ -45,24 +52,31 @@ test('built homepage reads bilingual news and pagination without repeating old c
       response.end(
         JSON.stringify({
           source: 'unified',
-          total_count: 16,
+          total_count: emptyNews ? 0 : 16,
           page,
           page_size: 15,
-          total_pages: 2,
-          items: [
-            {
-              id: page,
-              date: '2026-12-03',
-              title,
-              category: locale === 'en' ? 'Official announcement' : '官方公告',
-              link: {
-                label: title,
-                kind: 'external',
-                href: 'https://example.com/news',
-                new_tab: true,
-              },
-            },
-          ],
+          total_pages: emptyNews ? 1 : 2,
+          items: emptyNews
+            ? []
+            : [
+                {
+                  id: page,
+                  date: '2026-12-03',
+                  title,
+                  summary:
+                    locale === 'en'
+                      ? 'English summary <em>as plain text</em>'
+                      : '中文摘要 <em>純文字</em>',
+                  category:
+                    locale === 'en' ? 'Official announcement' : '官方公告',
+                  link: {
+                    label: title,
+                    kind: 'external',
+                    href: 'https://example.com/news',
+                    new_tab: true,
+                  },
+                },
+              ],
         }),
       );
       return;
@@ -79,6 +93,8 @@ test('built homepage reads bilingual news and pagination without repeating old c
             type: 'card_grid',
             value: {
               heading: 'Old news',
+              display_mode: 'news_list',
+              content_source: 'site_news',
               layout: 'three',
               cards: [
                 {
@@ -123,7 +139,11 @@ test('built homepage reads bilingual news and pagination without repeating old c
     assert(origin, output);
     for (const [path, title, newTab] of [
       ['/zh-tw/', '唯一中文公告', '另開新分頁'],
-      ['/en/?news_page=2', 'Single English announcement', 'opens in a new tab'],
+      [
+        '/en/?messages_old-news_page=2',
+        'Single English announcement',
+        'opens in a new tab',
+      ],
     ]) {
       const response = await fetch(origin + path, {
         signal: AbortSignal.timeout(10_000),
@@ -136,6 +156,15 @@ test('built homepage reads bilingual news and pagination without repeating old c
       assert(news);
       assert.equal(news.split(title).length - 1, 1);
       assert(news.includes(newTab));
+      assert.match(news, /class="news-list__tooltip"/);
+      assert.match(news, /role="tooltip"/);
+      assert.doesNotMatch(news, /news-list__excerpt/);
+      assert.match(news, /aria-expanded="false"/);
+      assert(
+        news.includes(path.startsWith('/en/') ? 'English summary' : '中文摘要'),
+      );
+      assert(news.includes('&lt;em&gt;'));
+      assert.doesNotMatch(news, /<em>/);
       assert.match(news, /<time[^>]*datetime="2026-12-03"/);
       assert.doesNotMatch(news, /RETIRED_CARD_CONTENT/);
       assert.match(html, /aria-current="page"/);
@@ -145,6 +174,24 @@ test('built homepage reads bilingual news and pagination without repeating old c
     assert(
       requests.some((item) => item.locale === 'zh-hant' && item.page === '1'),
     );
+    emptyNews = true;
+    const emptyResponse = await fetch(origin + '/en/');
+    const emptyHtml = await emptyResponse.text();
+    const emptyBody = emptyHtml
+      .slice(emptyHtml.indexOf('<body'))
+      .split('<script')[0];
+    assert.match(emptyBody, /news-list__empty/);
+    assert.doesNotMatch(emptyBody, /RETIRED_CARD_CONTENT/);
+    failNews = true;
+    const failedResponse = await fetch(
+      origin + '/en/?messages_old-news_page=3',
+    );
+    const failedHtml = await failedResponse.text();
+    const failedBody = failedHtml
+      .slice(failedHtml.indexOf('<body'))
+      .split('<script')[0];
+    assert.match(failedBody, /state-error/);
+    assert.doesNotMatch(failedBody, /RETIRED_CARD_CONTENT/);
   } finally {
     server.kill();
     if (server.exitCode === null) await once(server, 'exit');

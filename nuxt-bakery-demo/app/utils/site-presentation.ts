@@ -5,17 +5,15 @@ import type {
   BakeryStandardPage,
   BakeryStreamBlock,
 } from '../../shared/types/bakery.ts';
+import { getResourceTabKey } from './resource-tabs.ts';
+import { getCertificationTabKey } from './certification-tabs.ts';
+import { getEcosystemTabKey } from './ecosystem-tabs.ts';
 
 export interface FooterLogoPresentation {
   src: string;
   alt: string;
   width: number;
   height: number;
-}
-
-export interface HomeBlockPartition {
-  newsBlock: BakeryCardGridBlock | null;
-  remainingBlocks: BakeryStreamBlock[];
 }
 
 export interface StandardPageSectionPresentation {
@@ -215,10 +213,62 @@ export interface NavigationChildLink {
   path: string;
 }
 
+export interface NavigationChildLabels {
+  domains: string;
+  scheme: string;
+  resources?: Record<'documents' | 'technical' | 'faq', string>;
+  certification?: Record<'bodies' | 'labs' | 'vendors', string>;
+  ecosystem?: Record<'cases' | 'solutions', string>;
+}
+
+export function getNavigationLabels(
+  t: (key: string) => string,
+): NavigationChildLabels {
+  return {
+    domains: t('navigation.standardDomains'),
+    scheme: t('navigation.certificationScheme'),
+    resources: {
+      documents: t('resources.sectionTitles.documents'),
+      technical: t('resources.sectionTitles.technical'),
+      faq: t('resources.sectionTitles.faq'),
+    },
+    certification: {
+      bodies: t('organizations.sectionTitles.bodies'),
+      labs: t('organizations.sectionTitles.labs'),
+      vendors: t('organizations.sectionTitles.vendors'),
+    },
+    ecosystem: {
+      cases: t('ecosystem.sectionTitles.cases'),
+      solutions: t('ecosystem.sectionTitles.solutions'),
+    },
+  };
+}
+
 export function getNavigationChildLinks(
   slug: string,
-  labels: { domains: string; scheme: string },
+  labels: NavigationChildLabels,
 ): NavigationChildLink[] {
+  if (slug === 'resources' && labels.resources) {
+    return (['documents', 'technical', 'faq'] as const).map((key) => ({
+      id: `resources-${key}`,
+      label: labels.resources![key],
+      path: `/resources/?tab=${key}`,
+    }));
+  }
+  if (slug === 'certification' && labels.certification) {
+    return (['bodies', 'labs', 'vendors'] as const).map((key) => ({
+      id: `certification-${key}`,
+      label: labels.certification![key],
+      path: `/certification/?tab=${key}`,
+    }));
+  }
+  if (slug === 'ecosystem' && labels.ecosystem) {
+    return (['cases', 'solutions'] as const).map((key) => ({
+      id: `ecosystem-${key}`,
+      label: labels.ecosystem![key],
+      path: `/ecosystem/?tab=${key}`,
+    }));
+  }
   if (slug !== 'about') return [];
   return [
     {
@@ -240,25 +290,22 @@ export function isNavigationChildActive(
 ): boolean {
   const expected = new URL(path, 'https://navigation.invalid');
   const current = new URL(currentPath, 'https://navigation.invalid');
+  if (!isNavigationItemActive(expected.pathname, current.pathname))
+    return false;
+  const expectedTab = expected.searchParams.get('tab');
+  if (expectedTab) {
+    const query = current.searchParams.get('tab');
+    const selected = /\/resources\/?$/.test(current.pathname)
+      ? getResourceTabKey(query, current.hash, [])
+      : /\/ecosystem\/?$/.test(current.pathname)
+        ? getEcosystemTabKey(query, current.hash)
+        : getCertificationTabKey(query, current.hash, []);
+    return selected === expectedTab;
+  }
   return (
     isNavigationItemActive(expected.pathname, current.pathname) &&
     expected.searchParams.get('section') === current.searchParams.get('section')
   );
-}
-
-export function partitionHomeBlocks(
-  blocks: BakeryStreamBlock[],
-): HomeBlockPartition {
-  const newsIndex = blocks.findIndex((block) => block.type === 'card_grid');
-
-  if (newsIndex < 0) {
-    return { newsBlock: null, remainingBlocks: blocks };
-  }
-
-  return {
-    newsBlock: blocks[newsIndex] as BakeryCardGridBlock,
-    remainingBlocks: blocks.filter((_, index) => index !== newsIndex),
-  };
 }
 
 function normalizePath(value: string): string {
@@ -314,6 +361,7 @@ export function getSiteMapItems(
   > | null = null,
   describeLink: SiteMapDescriptionFormatter = (label) => label,
   aboutChildren: NavigationChildLink[] = [],
+  sectionChildren: Record<string, NavigationChildLink[]> = {},
 ): SiteMapItem[] {
   return [
     ...navigation.map((item) => ({
@@ -346,6 +394,14 @@ export function getSiteMapItems(
                   : `certification-panel-${key}`
               }`,
               description: describeLink(certificationTabLabels[key], 'section'),
+            })),
+          }
+        : {}),
+      ...(sectionChildren[item.slug]?.length
+        ? {
+            children: sectionChildren[item.slug]!.map((child) => ({
+              ...child,
+              description: describeLink(child.label, 'section'),
             })),
           }
         : {}),

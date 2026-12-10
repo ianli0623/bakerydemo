@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SEMI E187\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Search options…"
+msgstr "搜尋區塊…"
+
+msgid "Insert a block"
+msgstr "插入區塊"
+
+msgid "Blocks"
+msgstr "區塊"
+
+msgid "Split block"
+msgstr "分割區塊"
+
+msgid "Write something or type ‘/’ to insert a block"
+msgstr "輸入內容，或輸入「/」插入區塊"
+
+msgid "Error while sending preview data."
+msgstr "傳送預覽資料時發生錯誤。"

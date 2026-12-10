@@ -1,10 +1,31 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import * as newsUtils from '../app/utils/news.ts';
 import {
   getNewsPage,
   getNewsPagination,
   toNewsRows,
 } from '../app/utils/news.ts';
+
+test('summary selection follows keyboard or pointer input and respects manual dismissal', () => {
+  const selectSummary = Reflect.get(newsUtils, 'getVisibleNewsSummary');
+  assert.equal(typeof selectSummary, 'function');
+  const state = {
+    hovered: 'hovered-row',
+    focused: 'focused-row',
+    expanded: null,
+    dismissed: null,
+    pointerActive: false,
+  };
+  assert.equal(selectSummary(state), 'focused-row');
+  assert.equal(selectSummary({ ...state, pointerActive: true }), 'hovered-row');
+  assert.equal(
+    selectSummary({ ...state, expanded: 'expanded-row' }),
+    'expanded-row',
+  );
+  assert.equal(selectSummary({ ...state, dismissed: 'focused-row' }), null);
+  assert.equal(selectSummary({ ...state, hovered: null, focused: null }), null);
+});
 
 test('news page accepts only a bounded positive integer', () => {
   assert.equal(getNewsPage('2'), 2);

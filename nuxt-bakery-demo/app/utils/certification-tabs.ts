@@ -42,17 +42,15 @@ export function getCertificationPresentation(blocks: BakeryStreamBlock[]) {
     introduction: grid.value.introduction,
     before: other(blocks.slice(0, gridIndex)),
     after: other(blocks.slice(gridIndex + 1)),
-    tabs: grid.value.cards.map(
-      (card, index): CertificationTab => ({
-        key: keys[index]!,
-        card,
-        blocks: blocks.filter(
-          (block) =>
-            block.type === 'organization_table' &&
-            block.value.kind === keys[index],
-        ),
-      }),
-    ),
+    tabs: grid.value.cards.map((card, index): CertificationTab => ({
+      key: keys[index]!,
+      card,
+      blocks: blocks.filter(
+        (block) =>
+          block.type === 'organization_table' &&
+          block.value.kind === keys[index],
+      ),
+    })),
   };
 }
 
@@ -69,6 +67,13 @@ export function getCertificationTabKey(
   }
   if (anchor === '#certified-list' || anchor === '#certification-panel-vendors')
     return 'vendors';
+  if (anchor === '#qualified-labs' || anchor === '#certification-panel-labs')
+    return 'labs';
+  if (
+    anchor === '#qualified-bodies' ||
+    anchor === '#certification-panel-bodies'
+  )
+    return 'bodies';
   for (const tab of tabs) {
     if (
       anchor === `#certification-panel-${tab.key}` ||

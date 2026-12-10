@@ -88,6 +88,7 @@ class NewsImportTests(NewsFixtureMixin, TestCase):
                 "id": "52b8e9f2-2b50-4ed7-b131-9959c2b5d573",
                 "value": {
                     "heading": "最新消息",
+                    "display_mode": "news_list",
                     "layout": "three",
                     "cards": [legacy_card(), legacy_card()],
                 },

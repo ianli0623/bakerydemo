@@ -8,7 +8,17 @@ from bakerydemo.base.tests.test_bilingual_news import NewsFixtureMixin
 
 
 def legacy_block(cards):
-    return [("card_grid", {"heading": "最新消息", "layout": "three", "cards": cards})]
+    return [
+        (
+            "card_grid",
+            {
+                "heading": "最新消息",
+                "display_mode": "news_list",
+                "layout": "three",
+                "cards": cards,
+            },
+        )
+    ]
 
 
 def legacy_card(title="舊消息", number="2026-12-01", url="https://example.com/old"):
@@ -30,14 +40,34 @@ class NewsApiTests(NewsFixtureMixin, TestCase):
         return self.client.get("/api/v2/news/", {"locale": locale, **query})
 
     def test_legacy_source_preserves_content_with_one_title_and_category(self):
-        self.home.body = legacy_block([legacy_card()])
+        card = legacy_card()
+        card["summary"] = "說明制度發布內容，與標題不同。"
+        self.home.body = legacy_block([card])
         self.home.save_revision().publish()
         response = self.get_news()
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["source"], "legacy")
         self.assertEqual(data["items"][0]["title"], "舊消息")
-        self.assertNotIn("summary", data["items"][0])
+        self.assertEqual(data["items"][0]["summary"], "說明制度發布內容，與標題不同。")
+
+    def test_legacy_summary_uses_the_requested_language(self):
+        card = legacy_card(title="English news")
+        card["summary"] = "English summary <em>as plain text</em>"
+        self.en_home.body = legacy_block([card])
+        self.en_home.save_revision().publish()
+
+        item = self.get_news("en").json()["items"][0]
+
+        self.assertEqual(item["summary"], "English summary <em>as plain text</em>")
+
+    def test_blank_legacy_summary_stays_blank(self):
+        card = legacy_card()
+        card["summary"] = "   "
+        self.home.body = legacy_block([card])
+        self.home.save_revision().publish()
+
+        self.assertEqual(self.get_news().json()["items"][0]["summary"], "")
 
     def test_unified_both_languages_have_same_ids_dates_and_order(self):
         self.enable_unified()

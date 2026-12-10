@@ -26,7 +26,20 @@ test('certification embeds registry controls without blocking any tab on the cer
           footer_introduction: '',
           organisation_text: '',
           footer_logo: null,
-          navigation: [],
+          navigation: [
+            {
+              id: 2,
+              title: 'Resources',
+              slug: 'resources',
+              path: '/en/resources/',
+            },
+            {
+              id: 3,
+              title: 'Certification',
+              slug: 'certification',
+              path: '/en/certification/',
+            },
+          ],
           contact: {
             heading: '',
             name: '',
@@ -153,10 +166,18 @@ test('certification embeds registry controls without blocking any tab on the cer
       });
       assert.equal(response.status, 200);
       const html = await response.text();
+      const markup = html.slice(html.indexOf('<body')).split('<script')[0];
+      assert.doesNotMatch(markup, /id="certification-tab-/);
+      assert.doesNotMatch(markup, /role="tabpanel"/);
       assert.match(
-        html,
-        new RegExp(`id="certification-tab-${tab}"[^>]*aria-selected="true"`),
+        markup,
+        new RegExp(
+          `id="${tab === 'vendors' ? 'certified-list' : `certification-panel-${tab}`}"`,
+        ),
       );
+      assert.match(markup, /Certified Equipment List/);
+      assert.equal(markup.includes('Bodies table'), tab === 'bodies');
+      assert.equal(markup.includes('Labs table'), tab === 'labs');
       assert.equal([...html.matchAll(/<main(?:\s|>)/g)].length, 1);
       assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1);
       if (tab === 'vendors') {

@@ -55,13 +55,15 @@ export interface BakeryCard {
 export interface BakeryNewsItem {
   id: number | string;
   date: string;
+  date_label?: string;
   title: string;
+  summary?: string;
   category: string;
   link: BakeryContentLink;
 }
 
 export interface BakeryNewsList {
-  source: 'legacy' | 'unified';
+  source: 'local' | 'legacy' | 'unified';
   items: BakeryNewsItem[];
   total_count: number;
   page: number;
@@ -76,6 +78,9 @@ export interface BakeryCardGridBlock {
     eyebrow: string;
     heading: string;
     introduction: string;
+    display_mode?: 'cards' | 'news_list';
+    content_source?: 'local' | 'site_news';
+    resource_section?: 'documents' | 'technical';
     layout: 'two' | 'three' | 'four';
     cards: BakeryCard[];
   };

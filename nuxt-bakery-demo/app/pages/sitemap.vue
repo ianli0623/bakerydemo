@@ -4,6 +4,7 @@ import { normalizeBakeryLocale } from '#shared/utils/locale';
 import { getLocalizedSeoLinks } from '#shared/utils/localized-seo';
 import {
   getNavigationChildLinks,
+  getNavigationLabels,
   getSiteMapItems,
 } from '~/utils/site-presentation';
 
@@ -33,10 +34,21 @@ const siteMapItems = computed(() =>
         },
         (label, destination) =>
           t(`siteMap.linkDescriptions.${destination}`, { label }),
-        getNavigationChildLinks('about', {
-          domains: t('navigation.standardDomains'),
-          scheme: t('navigation.certificationScheme'),
-        }),
+        getNavigationChildLinks('about', getNavigationLabels(t)),
+        {
+          resources: getNavigationChildLinks(
+            'resources',
+            getNavigationLabels(t),
+          ),
+          certification: getNavigationChildLinks(
+            'certification',
+            getNavigationLabels(t),
+          ),
+          ecosystem: getNavigationChildLinks(
+            'ecosystem',
+            getNavigationLabels(t),
+          ),
+        },
       )
     : [],
 );

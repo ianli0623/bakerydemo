@@ -225,6 +225,8 @@ WAGTAILADMIN_USER_LOGIN_FORM = (
 
 LANGUAGE_CODE = "zh-hant"
 
+LOCALE_PATHS = [os.path.join(BASE_DIR, "locale")]
+
 TIME_ZONE = "UTC"
 
 USE_I18N = True
