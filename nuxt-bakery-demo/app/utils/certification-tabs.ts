@@ -42,15 +42,17 @@ export function getCertificationPresentation(blocks: BakeryStreamBlock[]) {
     introduction: grid.value.introduction,
     before: other(blocks.slice(0, gridIndex)),
     after: other(blocks.slice(gridIndex + 1)),
-    tabs: grid.value.cards.map((card, index): CertificationTab => ({
-      key: keys[index]!,
-      card,
-      blocks: blocks.filter(
-        (block) =>
-          block.type === 'organization_table' &&
-          block.value.kind === keys[index],
-      ),
-    })),
+    tabs: grid.value.cards.map(
+      (card, index): CertificationTab => ({
+        key: keys[index]!,
+        card,
+        blocks: blocks.filter(
+          (block) =>
+            block.type === 'organization_table' &&
+            block.value.kind === keys[index],
+        ),
+      }),
+    ),
   };
 }
 
