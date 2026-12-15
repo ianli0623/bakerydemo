@@ -14,7 +14,6 @@ from wagtail.admin.forms.auth import LoginForm as WagtailLoginForm
 from wagtail.users.forms import UserCreationForm, UserEditForm
 
 from .authentication import normalize_account_email
-from .content_roles import CONTENT_ROLES, SUPERVISOR
 from .services import set_user_password
 
 GENERIC_LOGIN_ERROR = _(
@@ -73,18 +72,6 @@ def generate_temporary_password(user):
         return password
 
 
-class SingleRoleSelect(forms.Select):
-    """A single-choice UI that retains forged repeated values for validation."""
-
-    def value_from_datadict(self, data, files, name):
-        if hasattr(data, "getlist"):
-            values = data.getlist(name)
-        else:
-            value = data.get(name, [])
-            values = value if isinstance(value, (list, tuple)) else [value]
-        return [value for value in values if value not in ("", None)]
-
-
 class AccountIdentityFormMixin:
     duplicate_email_message = _("A user with this email address already exists.")
 
@@ -100,15 +87,6 @@ class AccountIdentityFormMixin:
         )
         self.fields.pop("first_name", None)
         self.fields.pop("last_name", None)
-        self.fields["groups"].widget = SingleRoleSelect(
-            choices=[("", "請選擇工作角色"), *self.fields["groups"].choices]
-        )
-        self.fields["groups"].label = "工作角色"
-        self.fields[
-            "groups"
-        ].help_text = (
-            "Developer：可編輯全部頁面；Supervisor：僅可查看及預覽。請擇一指派。"
-        )
 
     def clean_email(self):
         email = normalize_account_email(self.cleaned_data["email"])
@@ -121,44 +99,6 @@ class AccountIdentityFormMixin:
                 code="duplicate_email",
             )
         return email
-
-    def clean(self):
-        cleaned_data = super().clean()
-        groups = cleaned_data.get("groups")
-        role_names = (
-            set(groups.values_list("name", flat=True)) if groups is not None else set()
-        )
-        if len(role_names.intersection(CONTENT_ROLES)) > 1:
-            self.add_error(
-                "groups",
-                ValidationError(
-                    "Developer 與 Supervisor 只能擇一，請選擇此帳號的工作角色。",
-                    code="conflicting_content_roles",
-                ),
-            )
-        elif SUPERVISOR in role_names and cleaned_data.get(
-            "is_superuser", self.instance.is_superuser
-        ):
-            self.add_error(
-                "groups",
-                ValidationError(
-                    "Supervisor 為唯讀角色，不能同時啟用管理員權限。",
-                    code="supervisor_administrator",
-                ),
-            )
-        elif (
-            groups is not None
-            and not groups
-            and not cleaned_data.get("is_superuser", self.instance.is_superuser)
-        ):
-            self.add_error(
-                "groups",
-                ValidationError(
-                    _("Select at least one group or grant administrator access."),
-                    code="required_role",
-                ),
-            )
-        return cleaned_data
 
 
 class TemporaryPasswordUserCreationForm(AccountIdentityFormMixin, UserCreationForm):
@@ -211,6 +151,18 @@ class TemporaryPasswordUserCreationForm(AccountIdentityFormMixin, UserCreationFo
             user.save()
             self.save_m2m()
         return user
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not cleaned_data.get("is_superuser") and not cleaned_data.get("groups"):
+            self.add_error(
+                "groups",
+                ValidationError(
+                    _("Select at least one group or grant administrator access."),
+                    code="required_role",
+                ),
+            )
+        return cleaned_data
 
 
 class SecureUserEditForm(AccountIdentityFormMixin, UserEditForm):
