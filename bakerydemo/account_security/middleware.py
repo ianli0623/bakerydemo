@@ -1,10 +1,12 @@
 from django.conf import settings
+from django.http import HttpResponseForbidden
 from django.shortcuts import redirect
 from django.urls import Resolver404, resolve, reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from wagtail.admin import messages
 
+from .content_roles import is_supervisor
 from .models import FastIdUserLink
 from .services import (
     get_password_expiry_status,
@@ -23,6 +25,44 @@ LEGACY_PASSWORD_CHANGE_URL_NAMES = {
     "admin:password_change",
 }
 PASSWORD_EXPIRY_NOTICE_SESSION_KEY = "account_security_password_expiry_notice"
+
+
+class SupervisorReadOnlyMiddleware:
+    """Fail closed on every admin route except the dedicated read-only views."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        match = request.resolver_match
+        if not is_supervisor(request.user) or not match:
+            return None
+        is_wagtail_admin = getattr(view_func, "_wagtail_admin_view", False)
+        # Resolve URL names rather than trusting a caller-controlled path prefix.
+        admin_prefix = reverse("wagtailadmin_home")
+        django_admin_prefix = reverse("admin:index")
+        protected = is_wagtail_admin or request.path_info.startswith(
+            (admin_prefix, django_admin_prefix)
+        )
+        if not protected:
+            return None
+        name = match.view_name
+        if name == "wagtailadmin_home" and request.method in ("GET", "HEAD"):
+            return redirect("content_review_index")
+        if name == "wagtailadmin_logout" and request.method in ("GET", "POST"):
+            return None
+        if request.method in ("GET", "HEAD") and name in {
+            "content_review_index",
+            "content_review_detail",
+            "content_review_preview",
+            "wagtailadmin_javascript_catalog",
+            "wagtailadmin_sprite",
+        }:
+            return None
+        return HttpResponseForbidden("Supervisor 為唯讀角色，無法執行此操作。")
+
+    def __call__(self, request):
+        return self.get_response(request)
 
 
 def is_passkey_only_user(user):

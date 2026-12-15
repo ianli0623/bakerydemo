@@ -1,0 +1,22 @@
+{% extends "wagtailadmin/base.html" %}
+{% block titletag %}角色權限：{{ role.name }}{% endblock %}
+{% block content %}
+    {% include "wagtailadmin/shared/header.html" with title=role.name subtitle="固定角色權限說明" icon="group" %}
+    <div class="nice-padding">
+        <p>目前使用 Developer、Supervisor 兩種內容角色。每個帳號只能選擇其中一種，於「使用者」設定指派。</p>
+        <table class="listing">
+            <caption>{{ role.name }} 的維護範圍：全部中英文頁面</caption>
+            <thead><tr><th scope="col">操作</th><th scope="col">此角色的權限</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">查看全部頁面、預覽已發布版本及最新草稿</th><td>可以，使用「頁面唯讀預覽」</td></tr>
+                <tr><th scope="row">修改頁面、卡片、文件表格及流程</th><td>{% if is_developer %}可以{% else %}不可以{% endif %}</td></tr>
+                <tr><th scope="row">儲存草稿</th><td>{% if is_developer %}可以{% else %}不可以{% endif %}</td></tr>
+                <tr><th scope="row">在頁面中選取既有圖片與文件</th><td>{% if is_developer %}可以；本次不新增媒體上傳、編輯或刪除權限{% else %}不可以使用媒體選擇器，僅可在預覽中查看內容{% endif %}</td></tr>
+                <tr><th scope="row">發布、取消發布、新增或刪除頁面</th><td>{% if is_developer %}依既有另外授予的權限；本次不新增授權。Wagtail 的編輯權限包含部分草稿刪除能力。{% else %}不可以{% endif %}</td></tr>
+                <tr><th scope="row">帳號、群組及全站設定管理</th><td>{% if is_developer %}依既有另外授予的權限，本次不新增授權{% else %}不可以{% endif %}</td></tr>
+            </tbody>
+        </table>
+        <p>此為固定角色，不能在這裡更名、刪除或逐項調整權限。Supervisor 的唯讀限制優先於其他群組授權。</p>
+        <p><a href="{% url 'wagtailusers_users:index' %}?group={{ role.pk }}">查看此角色的使用者</a> · <a href="{% url 'wagtailusers_groups:index' %}">返回群組清單</a></p>
+    </div>
+{% endblock %}
