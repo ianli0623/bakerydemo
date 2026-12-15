@@ -5,8 +5,6 @@ VISIBLE_GROUP_PERMISSION_MODELS = {
     ("auth", "group"),
     ("base", "localizedsitecontent"),
     ("base", "sitesettings"),
-    ("simple_translation", "simpletranslation"),
-    ("wagtailadmin", "admin"),
 }
 
 

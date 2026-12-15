@@ -13,6 +13,30 @@ msgstr ""
 msgid "localized site content"
 msgstr "多語系網站內容"
 
+msgid "user"
+msgstr "使用者"
+
+msgid "User"
+msgstr "使用者"
+
+msgid "users"
+msgstr "使用者"
+
+msgid "Users"
+msgstr "使用者"
+
+msgid "Collection management permissions"
+msgstr "集合管理權限"
+
+msgid "Add a collection permission"
+msgstr "新增集合權限"
+
+msgid "Can access Wagtail admin"
+msgstr "可存取 Wagtail 後台"
+
+msgid "%(model)s permissions"
+msgstr "%(model)s權限"
+
 msgid "simple translation"
 msgstr "簡易翻譯"
 
