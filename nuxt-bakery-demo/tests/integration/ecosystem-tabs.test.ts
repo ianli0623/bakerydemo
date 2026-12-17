@@ -18,6 +18,7 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
         title,
         summary: `${title} summary`,
         number: '2026',
+        date: '2026-12-14',
         eyebrow: 'Card metadata',
         link:
           title === 'Solution providers'
@@ -151,10 +152,9 @@ test('ecosystem renders one submenu destination and leaves secondary card grids 
       );
       assert.doesNotMatch(html, /id="ecosystem-tab-/);
       assert.match(html, /class="section-eyebrow"[^>]*>Overview metadata/);
-      assert.match(
-        html,
-        /class="section-eyebrow"[^>]*>[^<]*2026[^<]*Card metadata/,
-      );
+      assert.match(html, /class="section-eyebrow"[^>]*>\s*2026\s*<\/p>/);
+      assert.match(html, /<time datetime="2026-12-14">2026-12-14<\/time>/);
+      assert.doesNotMatch(html, /Card metadata/);
       assert.equal(
         (html.match(/id="case-studies"/g) || []).length,
         tab === 'cases' ? 1 : 0,
