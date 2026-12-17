@@ -92,11 +92,7 @@
     "oom_killed": false
   },
   "dependency_check": "uv pip check: 79 installed packages compatible",
-  "format_checks": [
-    "Ruff check",
-    "Ruff format --check",
-    "git diff --check"
-  ],
+  "format_checks": ["Ruff check", "Ruff format --check", "git diff --check"],
   "temporary_containers_removed": true,
   "test_data": "container-local SQLite and temporary accounts, no existing database mounted",
   "runtime_smoke_settings": "production middleware/static storage; localhost HTTP cookie and redirect overrides only",

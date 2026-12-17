@@ -48,20 +48,8 @@
   "maintenanceRemoved": true,
   "isolatedDatabaseRemoved": true,
   "retiredMetadataCleanup": {
-    "retired_revisions_by_type": [
-      [
-        "breads",
-        "breadingredient",
-        10
-      ]
-    ],
-    "retired_workflow_links_by_type": [
-      [
-        "recipes",
-        "recipepage",
-        1
-      ]
-    ],
+    "retired_revisions_by_type": [["breads", "breadingredient", 10]],
+    "retired_workflow_links_by_type": [["recipes", "recipepage", 1]],
     "historical_log_rows_preserved": 163,
     "historical_log_type_references_cleared": 47,
     "log_other_fields_unchanged": true
