@@ -12,7 +12,7 @@ python,dj-database-url,3.1.0,<4,BSD-3-Clause | OSI Approved/BSD License
 python,webauthn,3.0,<3.1,BSD-3-Clause
 python,httpx,0.28,<0.29,BSD-3-Clause | OSI Approved/BSD License
 python,elasticsearch,5.5.3,Apache-2.0 | OSI Approved/Apache Software License
-python,uwsgi,2.0.17,<2.1,GPL2
+python,gunicorn,">=27.0.1,<28",MIT
 python,psycopg,3.3.3,<3.4,LGPL-3.0-only
 python,whitenoise,6.11.0,<7,MIT
 python,boto3,1.42,<1.43,Apache-2.0

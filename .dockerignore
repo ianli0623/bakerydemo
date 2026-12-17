@@ -30,3 +30,4 @@ bakerydemo/settings/local.py
 bakerydemo/media
 bakerydemo/collect_static
 nuxt-bakery-demo
+tmp

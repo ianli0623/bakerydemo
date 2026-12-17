@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-17",
+  "scope": "local source checkouts and isolated Linux Docker only",
+  "source_checkouts": [
+    "D:\\Ian\\github\\bakerydemo",
+    "C:\\Users\\eerr0\\.codex\\worktrees\\lularm-strict-csp\\bakerydemo"
+  ],
+  "removed_config": "etc/uwsgi.ini",
+  "runtime_dependencies_and_startup_references_clean": true,
+  "windows_virtualenv_uwsgi_installed": false,
+  "gunicorn_version": "27.0.1",
+  "executed_process_integration_tests": 10,
+  "http_validation": [
+    {
+      "checkout": "main",
+      "image": "semi-e187-gunicorn-cleanup:main-20261217",
+      "image_id": "sha256:20b7b09be8d3ab381bbb21635c2275aea488ca902bffef4d618e44e84c747ce4",
+      "gunicorn_version": "27.0.1",
+      "uwsgi_installed": false,
+      "process_integration_tests": 5,
+      "host_login_status": 200,
+      "http_checks": [
+        {
+          "check": "login-and-csrf",
+          "passed": true
+        },
+        {
+          "route": "/admin/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/pages/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/images/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/documents/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/v2/pages/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/v2/news/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/site-settings/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/account/security/windows-hello/enrol/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "production-manifest-assets",
+          "count": 266,
+          "passed": true
+        }
+      ],
+      "reload": "passed",
+      "shutdown_exit_code": 0,
+      "shutdown_seconds": 1.61,
+      "remote_deployment": false
+    },
+    {
+      "checkout": "worktree",
+      "image": "semi-e187-gunicorn-cleanup:worktree-20261217",
+      "image_id": "sha256:911f43665ab56a18b318bdf2b764f1e7bb1e07d3aec9c44a6dd041e378b85188",
+      "gunicorn_version": "27.0.1",
+      "uwsgi_installed": false,
+      "process_integration_tests": 5,
+      "host_login_status": 200,
+      "http_checks": [
+        {
+          "check": "login-and-csrf",
+          "passed": true
+        },
+        {
+          "route": "/admin/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/pages/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/images/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/admin/documents/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/v2/pages/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/v2/news/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/api/site-settings/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "route": "/account/security/windows-hello/enrol/",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "check": "production-manifest-assets",
+          "count": 265,
+          "passed": true
+        }
+      ],
+      "reload": "passed",
+      "shutdown_exit_code": 0,
+      "shutdown_seconds": 1.8,
+      "remote_deployment": false
+    }
+  ],
+  "compose_cache_cleanup": {
+    "old_image": "sha256:144a5225a99ca1058a1b1d6c931bc723bcc46b152383a1d88776a6a4d4fa201a",
+    "old_image_removed": true,
+    "new_compose_image": "sha256:20b7b09be8d3ab381bbb21635c2275aea488ca902bffef4d618e44e84c747ce4",
+    "new_command": "[\"gunicorn\",\"--config\",\"/code/etc/gunicorn.conf.py\"]",
+    "remote_deployment": false
+  },
+  "task_test_containers_removed": true,
+  "historic_deployment_and_license_evidence_retained": true,
+  "historic_work_files_excluded_from_images": true,
+  "full_django_suite_rerun": false,
+  "remote_systemd_execution": false,
+  "test_environment_deployed": false,
+  "production_environment_deployed": false,
+  "logs": ".codex-tmp/uwsgi-cleanup-20261217/"
+}

@@ -1,5 +1,7 @@
 # 第三方套件授權風險分析(bakerydemo / SEMI E187)
 
+> 歷史分析：本機程式目前已使用 Gunicorn；本文保留先前評估內容，不作為現行套件或啟動設定清單。現行設定請參考 `requirements/server.txt` 與 `etc/gunicorn.conf.py`。
+
 > 分析日期:2026-12-16
 > 範圍:uWSGI(GPL-2.0)、djhtml(GPLv3+)、psycopg(LGPL-3.0)
 

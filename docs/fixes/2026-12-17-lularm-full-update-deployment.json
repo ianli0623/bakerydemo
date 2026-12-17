@@ -1,0 +1,165 @@
+{
+  "status": "complete",
+  "candidate": "/srv/semi-e187/releases/20261217-full-fda64ce",
+  "previous": "/srv/semi-e187/releases/20261216-demo-retirement-4fb17d4665",
+  "commit": "b3fe8c33d4902759622624fcfedf5a5ed6c7a053",
+  "deployedAt": "2026-12-17T02:06:39Z",
+  "backendTests": 534,
+  "backendSkipped": 0,
+  "frontendTests": 159,
+  "frontendIntegrationTests": 9,
+  "runtimeVersions": {
+    "gunicorn": "27.0.1",
+    "python": "3.14.4",
+    "uwsgiInstalled": false,
+    "node": "v24.22.2"
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "protectedLiveDataUnchangedAfterFinalVerification": true,
+  "originalConfigurationFilesVerified": 13,
+  "backupFiles": {
+    "before-cutover.dump": {
+      "bytes": 523781,
+      "sha256": "f4405f8be91fdfe2387b0408c7c31cf4343da6400a63a08db687f91c4b850222",
+      "rootPrivate": true
+    },
+    "media-before.tar.gz": {
+      "bytes": 16296898,
+      "sha256": "dfa31d2cf82cef777cf37b8dcd0b8020b30fc1525491d58837d00c1e62c27855",
+      "rootPrivate": true
+    }
+  },
+  "temporaryVerificationArtifactsRemoved": true,
+  "isolatedDatabaseRemoved": true,
+  "publicVerificationPassed": true,
+  "publicFrontendAssetsVerified": 20,
+  "browserVerification": {
+    "method": "Codex in-app browser",
+    "pages": ["/zh-tw/", "/en/", "/zh-tw/resources/", "/admin/login/"],
+    "contentImagesAndStylesObservedNormal": true,
+    "adminStaticReferencesVersioned": true,
+    "credentialChangesPerformed": false,
+    "observedConsoleMessages": [
+      "Nuxt hydration mismatch was logged on the public homepage. Cloudflare also rewrites contact mail links; causality was not isolated. No CSS/JS 403 or MIME failure observed."
+    ]
+  },
+  "productionUpdated": false,
+  "unversionedCdnCacheDiagnosis": {
+    "count": 16,
+    "sourceFilesCurrent": true,
+    "versionedPublicAssetsCurrent": true,
+    "referencedByAuditedPages": false,
+    "cdnPurged": false
+  },
+  "adminPages": 85,
+  "staticVerification": {
+    "passed": true,
+    "release": "/srv/semi-e187/releases/20261217-full-fda64ce",
+    "staticFiles": 1025,
+    "staticDirectories": 57,
+    "httpChecked": 266,
+    "reader": "www-data",
+    "failures": [],
+    "originHttpChecked": 1025,
+    "publicVersionedAssetsChecked": 266,
+    "unversionedCdnCacheCount": 16,
+    "unversionedCdnCacheReferencedByAuditedPages": false
+  },
+  "date": "2026-12-17",
+  "host": "lularm.com",
+  "baseCommit": "fda64ce273638d9ae215ccc6b2a5b90487cb6fa4",
+  "sourcePackageSHA256": "ceeb4508e74e025de6cd55ba9305eb9a151b40943a78616bf29fa2445f9c5e5b",
+  "sourceFilesVerified": 555,
+  "backupDirectory": "/srv/semi-e187/backups/20261217-full-fda64ce",
+  "candidateHttpChecks": 15,
+  "publicPageChecks": [
+    {
+      "path": "/zh-tw/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/en/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/about/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/resources/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/certification/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/zh-tw/ecosystem/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/en/resources/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/admin/login/",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "path": "/account/security/windows-hello/enrol/",
+      "passed": true,
+      "status": 200
+    }
+  ],
+  "readonlyAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "pageFooterOnlyBack": true,
+    "imageAddLinksAbsent": true,
+    "nativeMutationRejected": true,
+    "completeNativeEditor": true,
+    "nativeImageGalleryAndList": true
+  },
+  "documentAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "nativeDocumentListAndResults": 3,
+    "nativeTitleAndFileLinks": true,
+    "noAddEntry": true,
+    "readonlyDetailsAndBack": true,
+    "nativeMutationsRejected": true
+  },
+  "reportAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "individualReportAccessChecks": 16,
+    "nativeResultsAndExports": true,
+    "windowsHelloReadOnly": true,
+    "nativeMutationRejected": true,
+    "reportPermissions": 4
+  },
+  "sourceTestAdjustment": {
+    "file": "nuxt-bakery-demo/tests/integration/ecosystem-tabs.test.ts",
+    "reason": "Align with hidden card categories; retain number and verify the separate date.",
+    "runtimeProductCodeChangedByAdjustment": false,
+    "localCommit": "b3fe8c33d4902759622624fcfedf5a5ed6c7a053",
+    "pushedToGitHubByThisDeployment": false
+  },
+  "knownObservations": [
+    "16 unversioned static URLs still return Cloudflare cached content. All origin files and public manifest-versioned assets passed; the stale raw URLs were not referenced by audited admin and authentication pages. No CDN purge or cache-rule change was performed.",
+    "One public-homepage hydration mismatch message was observed. Cloudflare also rewrites email links, but causality was not isolated; no claim of a warning fix is made."
+  ]
+}

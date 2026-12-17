@@ -1,0 +1,281 @@
+{
+  "status": "complete",
+  "previous": "/srv/semi-e187/releases/20261217-full-fda64ce",
+  "candidate": "/srv/semi-e187/releases/20261217-hydration-2118bc5",
+  "commit": "e2af557143b373eddcb7c88109f3bb42cbd1e6b2",
+  "baseCommit": "b3fe8c33d4902759622624fcfedf5a5ed6c7a053",
+  "step": "nginx-graceful-reload",
+  "frontendTests": 159,
+  "frontendIntegrationTests": 9,
+  "candidateHttpChecks": [
+    {
+      "path": "/zh-tw/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/about/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/resources/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/certification/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/ecosystem/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/about/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/resources/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/certification/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/ecosystem/",
+      "status": 200,
+      "noTransform": true
+    }
+  ],
+  "liveHttpChecks": [
+    {
+      "path": "/zh-tw/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/about/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/resources/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/certification/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/zh-tw/ecosystem/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/about/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/resources/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/certification/",
+      "status": 200,
+      "noTransform": true
+    },
+    {
+      "path": "/en/ecosystem/",
+      "status": 200,
+      "noTransform": true
+    }
+  ],
+  "deployedAt": "2026-12-17T02:48:21Z",
+  "backendPidUnchanged": true,
+  "protectedDataUnchanged": true,
+  "configurationFilesUnchanged": false,
+  "productionUpdated": false,
+  "nginxResponseTests": 5,
+  "nginxConfigUpdate": {
+    "path": "/etc/nginx/sites-available/semi-e187",
+    "beforeSha256": "ca37d498c0a6ffda6e3d9db99a3a0830ad1815108fec022f01aa4ac4a4049387",
+    "afterSha256": "1a3e2515694fadc723f5be159b3e12abc4fbbacce19646eec4fcd4bc01511057",
+    "sourceCommit": "e2af557143b373eddcb7c88109f3bb42cbd1e6b2",
+    "change": "Preserve no-transform through the existing private/no-store frontend cache policy; all preview access gates retained."
+  },
+  "allowedConfigurationUpdates": {
+    "/etc/nginx/sites-available/semi-e187": "1a3e2515694fadc723f5be159b3e12abc4fbbacce19646eec4fcd4bc01511057"
+  },
+  "configurationFilesUnchangedExceptNginxSsrPolicy": true,
+  "proxySourceSynchronized": true,
+  "frontendBuildCommit": "2118bc59595a59bff5ff0a30760eb35acf66a85e",
+  "sourceManifestFilesVerified": 556,
+  "unchangedConfigurationFiles": 14,
+  "noFrontendServiceErrors": true,
+  "publicVerification": {
+    "passed": true,
+    "commit": "2118bc59595a59bff5ff0a30760eb35acf66a85e",
+    "release": "/srv/semi-e187/releases/20261217-hydration-2118bc5",
+    "publicPages": [
+      {
+        "path": "/zh-tw/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/zh-tw/about/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/zh-tw/certification/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/zh-tw/ecosystem/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/zh-tw/sitemap/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/about/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/resources/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/certification/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/ecosystem/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      },
+      {
+        "path": "/en/sitemap/",
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0, no-transform",
+        "emailDomRewritten": false,
+        "strictCsp": true
+      }
+    ],
+    "frontendAssetsVerified": 20,
+    "backendLoginAndHelloEnrolStyles": true,
+    "jsonCacheUnchanged": true,
+    "productionUpdated": false
+  },
+  "browserVerification": {
+    "method": "Codex in-app browser",
+    "passed": true,
+    "controlExperiment": {
+      "sameApplicationBuild": true,
+      "originHtmlHydrationWarnings": 0,
+      "cloudflareHtmlHydrationWarnings": 1,
+      "sameCloudflareHtmlWithOnlyContactBlockRestoredWarnings": 0
+    },
+    "publicChecks": [
+      {
+        "path": "/zh-tw/",
+        "hydrationWarnings": 0
+      },
+      {
+        "path": "/zh-tw/",
+        "action": "reload",
+        "hydrationWarnings": 0
+      },
+      {
+        "path": "/en/",
+        "hydrationWarnings": 0
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "hydrationWarnings": 0
+      },
+      {
+        "path": "/en/certification/",
+        "hydrationWarnings": 0
+      }
+    ],
+    "consoleWarningsAndErrorsAfterFix": 0,
+    "carouselNextSlideWorked": true,
+    "credentialChangesPerformed": false,
+    "productionUpdated": false
+  },
+  "candidateListenerStopped": true,
+  "date": "2026-12-17",
+  "host": "lularm.com",
+  "nginxConfigurationTests": 4,
+  "typecheckPassed": true,
+  "productionBuildNode": "24.22.2",
+  "rootCause": "Cloudflare email obfuscation changed SSR contact nodes before Vue hydration; Nginx also hid the upstream Cache-Control header.",
+  "regressionChecksObservedFailBeforeFix": true,
+  "sourcePushedToGitHub": false,
+  "backupDirectory": "/srv/semi-e187/backups/20261217-hydration-2118bc5",
+  "officialReference": "https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/",
+  "fullDjangoBusinessSuiteRerun": false,
+  "reasonForDjangoScope": "Django business code and database schema unchanged; all Nginx response tests and config checks executed."
+}
