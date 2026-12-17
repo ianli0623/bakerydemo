@@ -1,0 +1,112 @@
+{
+  "status": "complete",
+  "sourceCommit": "660f32cb687e804027390708081bd8dede07345c",
+  "release": "/srv/semi-e187/releases/20261217-hydration-2118bc5",
+  "removedLegacyPackages": 17,
+  "archivedLegacyStartupFilesRemoved": [
+    "/srv/semi-e187/app-backup-20261012-pre-afdc030/Dockerfile",
+    "/srv/semi-e187/app-backup-20261012-pre-afdc030/Procfile",
+    "/srv/semi-e187/app-backup-20261012-pre-afdc030/docker-entrypoint.sh",
+    "/srv/semi-e187/app-backup-20261012-pre-afdc030/etc/uwsgi.ini",
+    "/srv/semi-e187/releases/20261012-afdc030/Dockerfile",
+    "/srv/semi-e187/releases/20261012-afdc030/Procfile",
+    "/srv/semi-e187/releases/20261012-afdc030/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/20261012-afdc030/etc/uwsgi.ini",
+    "/srv/semi-e187/releases/20261029T060618Z-895e10d-security/Dockerfile",
+    "/srv/semi-e187/releases/20261029T060618Z-895e10d-security/Procfile",
+    "/srv/semi-e187/releases/20261029T060618Z-895e10d-security/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/20261029T060618Z-895e10d-security/etc/uwsgi.ini"
+  ],
+  "cleanedLegacyRequirements": [
+    "/srv/semi-e187/app-backup-20261012-pre-afdc030/requirements/production.txt",
+    "/srv/semi-e187/releases/20261012-afdc030/requirements/production.txt",
+    "/srv/semi-e187/releases/20261029T060618Z-895e10d-security/requirements/production.txt",
+    "/srv/semi-e187/releases/20261203-62dde52-local-f02d0c56/requirements/production.txt",
+    "/srv/semi-e187/releases/20261203-news-dates-89484d1a/requirements/production.txt",
+    "/srv/semi-e187/releases/20261204-local-c59b4df5d9/requirements/production.txt",
+    "/srv/semi-e187/releases/20261209-local-02484ee7eb/requirements/production.txt",
+    "/srv/semi-e187/releases/20261210-about-width-f4c2a270fb25/requirements/production.txt",
+    "/srv/semi-e187/releases/20261215-group-permissions-240a61a/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-browse-card-dates-9b1da532d8/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-demo-retirement-4fb17d4665/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-document-list-preview-fe7df84923/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-native-readonly-layout-d2c559cd3c/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-readonly-actions-c47534552c/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-report-permissions-a9a730868e/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-static-guard-1eeafdc7ac/requirements/production.txt",
+    "/srv/semi-e187/releases/20261216-static-guard-b3470cc636/requirements/production.txt"
+  ],
+  "archiveSha256": "59d7a3fc9fa1ab5d7412e35d60325032d54c4e09bc977d09b2ddeab26d856c1c",
+  "archiveFiles": 201,
+  "archiveBytes": 9746734,
+  "gunicornVersion": "27.0.1",
+  "gunicornProcessTests": 5,
+  "coldStartVerified": true,
+  "gracefulReloadVerified": true,
+  "activeDependenciesUnchanged": true,
+  "sourceFilesVerified": 556,
+  "currentRuntimeStartupReferences": 0,
+  "unchangedConfigurationFiles": 13,
+  "redundantGunicornOverrideRemoved": true,
+  "publicVerification": {
+    "passed": true,
+    "commit": "660f32cb687e804027390708081bd8dede07345c",
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/en/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/en/certification/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/admin/login/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/account/security/windows-hello/enrol/",
+        "status": 200,
+        "securityHeadersPresent": true
+      }
+    ],
+    "referencedStyleAndScriptAssetsVerified": 31,
+    "htmlIntegrityHeaderRetained": true,
+    "productionUpdated": false
+  },
+  "protectedDataUnchanged": true,
+  "completedAt": "2026-12-17T03:31:29Z",
+  "productionUpdated": false,
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "backupDirectory": "/srv/semi-e187/backups/20261217-uwsgi-retirement-660f32c",
+  "date": "2026-12-17",
+  "host": "lularm.com",
+  "removedUwsgiVersion": "2.0.31",
+  "uwsgiPackagesRemaining": 0,
+  "uwsgiConfigFilesRemaining": 0,
+  "uwsgiProcessesRemaining": 0,
+  "scope": "staging only; active environment, retired project environments and startup definitions; private historical archives preserved",
+  "fullBusinessSuiteRerun": false,
+  "frontendRebuilt": false,
+  "localBusinessCodeChanged": false,
+  "historicPrivateBackupsPreserved": true,
+  "priorGunicornReleasePreserved": true
+}

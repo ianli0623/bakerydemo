@@ -1,0 +1,222 @@
+{
+  "status": "complete",
+  "previous": "/srv/semi-e187/releases/20261214-http-assets-556925b5a6ef",
+  "candidate": "/srv/semi-e187/releases/20261217-production-660f32c",
+  "commit": "660f32cb687e804027390708081bd8dede07345c",
+  "backendTests": 535,
+  "backendSkipped": 0,
+  "frontendTests": 159,
+  "frontendIntegrationTests": 9,
+  "schemaTables": 72,
+  "isolatedProtectedDataUnchanged": true,
+  "protectedLiveDataUnchanged": true,
+  "coldStartVerified": true,
+  "gracefulReloadVerified": true,
+  "noPrivateValueLeak": true,
+  "certificateStatus": 200,
+  "nodePublicSoftwarePermissionCorrections": 1086,
+  "removedLegacyPackages": 7,
+  "removedStartupFiles": [
+    "/srv/semi-e187/releases/20261013-052919-afdc030/Dockerfile",
+    "/srv/semi-e187/releases/20261013-052919-afdc030/Procfile",
+    "/srv/semi-e187/releases/20261013-052919-afdc030/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/20261013-052919-afdc030/etc/uwsgi.ini",
+    "/srv/semi-e187/releases/20261020-062235-3e2f8ee/Dockerfile",
+    "/srv/semi-e187/releases/20261020-062235-3e2f8ee/Procfile",
+    "/srv/semi-e187/releases/20261020-062235-3e2f8ee/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/20261020-062235-3e2f8ee/etc/uwsgi.ini",
+    "/srv/semi-e187/releases/20261028-010142-d115ed2/Dockerfile",
+    "/srv/semi-e187/releases/20261028-010142-d115ed2/Procfile",
+    "/srv/semi-e187/releases/20261028-010142-d115ed2/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/20261028-010142-d115ed2/etc/uwsgi.ini",
+    "/srv/semi-e187/releases/8cf2e5f82bf6dc1deb7558ce7f948115190eb8c3-20261019-065205/Dockerfile",
+    "/srv/semi-e187/releases/8cf2e5f82bf6dc1deb7558ce7f948115190eb8c3-20261019-065205/Procfile",
+    "/srv/semi-e187/releases/8cf2e5f82bf6dc1deb7558ce7f948115190eb8c3-20261019-065205/docker-entrypoint.sh",
+    "/srv/semi-e187/releases/8cf2e5f82bf6dc1deb7558ce7f948115190eb8c3-20261019-065205/etc/uwsgi.ini"
+  ],
+  "cleanedRequirements": [
+    "/srv/semi-e187/releases/20261013-052919-afdc030/requirements/production.txt",
+    "/srv/semi-e187/releases/20261020-062235-3e2f8ee/requirements/production.txt",
+    "/srv/semi-e187/releases/20261028-010142-d115ed2/requirements/production.txt",
+    "/srv/semi-e187/releases/20261207-verified-c59b4df5d9-dependency-check-attempt1/requirements/production.txt",
+    "/srv/semi-e187/releases/20261207-verified-c59b4df5d9/requirements/production.txt",
+    "/srv/semi-e187/releases/20261210-about-width-f4c2a270fb25/requirements/production.txt",
+    "/srv/semi-e187/releases/20261210-verified-02484ee7eb/requirements/production.txt",
+    "/srv/semi-e187/releases/20261214-http-assets-556925b5a6ef/requirements/production.txt",
+    "/srv/semi-e187/releases/8cf2e5f82bf6dc1deb7558ce7f948115190eb8c3-20261019-065205/requirements/production.txt"
+  ],
+  "uwsgiArchiveSha256": "999545f746204050ad375ae541e676cc28d68f2f3046e5bc4a2f38a5d4d76876",
+  "uwsgiArchiveFiles": 95,
+  "isolatedDatabaseRemoved": true,
+  "deployedAt": "2026-12-17T04:40:40Z",
+  "host": "sem187-portal",
+  "productionUpdated": true,
+  "stagingUpdated": false,
+  "completedAt": "2026-12-17T04:51:54Z",
+  "backupDirectory": "/srv/semi-e187/backups/20261217-production-660f32c",
+  "runtime": {
+    "python": "3.14.4",
+    "gunicorn": "27.0.1",
+    "uwsgiInstalled": false
+  },
+  "node": "24.22.2",
+  "sourceFilesVerified": 556,
+  "protectedTablesVerified": 67,
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active"
+  },
+  "adminPages": 92,
+  "readonlyAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "pageFooterOnlyBack": true,
+    "imageAddLinksAbsent": true,
+    "nativeMutationRejected": true,
+    "completeNativeEditor": true,
+    "nativeImageGalleryAndList": true
+  },
+  "documentAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "nativeDocumentListAndResults": 3,
+    "nativeTitleAndFileLinks": true,
+    "noAddEntry": true,
+    "readonlyDetailsAndBack": true,
+    "nativeMutationsRejected": true
+  },
+  "reportAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "individualReportAccessChecks": 16,
+    "nativeResultsAndExports": true,
+    "windowsHelloReadOnly": true,
+    "nativeMutationRejected": true,
+    "reportPermissions": 4
+  },
+  "originHttpChecks": 20,
+  "publicVerification": {
+    "passed": true,
+    "commit": "660f32cb687e804027390708081bd8dede07345c",
+    "release": "/srv/semi-e187/releases/20261217-production-660f32c",
+    "versionedAssetsChecked": 286,
+    "currentPageAssetsChecked": 28,
+    "allFreshStaticChecked": 1025,
+    "pagesChecked": 16,
+    "imagesChecked": 4,
+    "certificateApiStatus": 200,
+    "certificateRows": 5,
+    "verificationSource": "authorized workstation",
+    "failures": [],
+    "verificationAmendment": "Verified the Django generated JavaScript translation catalog separately; static file hashes, page checks, and image checks from the first pass remain valid."
+  },
+  "changedConfigurationFiles": [
+    "/etc/systemd/system/multi-user.target.wants/semi-e187-backend.service",
+    "/etc/nginx/sites-enabled/semi-e187",
+    "/etc/systemd/system/semi-e187-backend.service"
+  ],
+  "unchangedConfigurationFiles": 21,
+  "backups": {
+    "before-cutover.dump": {
+      "bytes": 702028,
+      "sha256": "829953277eef802dc9690867886ad3da6ecf6343c2cf17b97c9102ed011fba62"
+    },
+    "media-before.tar.gz": {
+      "bytes": 19082297,
+      "sha256": "a190b7486ed70cf21ee343f96d9b4154852c9ba152a662f58a00d5aab5cc19b1"
+    },
+    "uwsgi-retired-before.tar.gz": {
+      "bytes": 4013677,
+      "sha256": "999545f746204050ad375ae541e676cc28d68f2f3046e5bc4a2f38a5d4d76876"
+    }
+  },
+  "uwsgiInventory": {
+    "environments": [
+      {
+        "path": "/srv/semi-e187/releases/20261013-052919-afdc030/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261020-062235-3e2f8ee/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261028-010142-d115ed2/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261207-verified-c59b4df5d9/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261210-about-width-f4c2a270fb25/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261210-verified-02484ee7eb/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261214-http-assets-556925b5a6ef/.venv",
+        "active": false,
+        "artifacts": []
+      },
+      {
+        "path": "/srv/semi-e187/releases/20261217-production-660f32c/.venv",
+        "active": true,
+        "artifacts": []
+      }
+    ],
+    "uwsgiConfigurationFiles": [],
+    "systemdReferences": [],
+    "uwsgiProcesses": [],
+    "osPackageMatches": ["uwsgi-plugin-pypy3  not-installed"],
+    "globalConfigurationPaths": [],
+    "globalExecutables": [],
+    "systemUnitNames": []
+  },
+  "serviceErrorsAfterDeployment": 0,
+  "recoveredFirstAttempt": {
+    "dataRestoredAndVerified": true,
+    "originalServicesActive": true,
+    "cause": "systemd enablement symlink hash needed to follow the changed backend service; live Nginx regular file needed its own backup path",
+    "recordedAt": "2026-12-17T04:40:00Z"
+  },
+  "browserVerification": {
+    "passed": true,
+    "builtinBrowser": true,
+    "authenticatedProductionAdmin": true,
+    "chineseHomeInitialAndReload": true,
+    "englishLanguageSwitch": true,
+    "carouselNextChangedSlide": true,
+    "faqScheduleDirectLinkSelectedCorrectTab": true,
+    "faqParticipationDirectLinkSelectedCorrectTab": true,
+    "certificateListRows": 5,
+    "nativeDashboardImagesAndDocuments": true,
+    "consoleWarnings": 0,
+    "consoleErrors": 0,
+    "cloudflareEmailRewriteAbsent": true,
+    "brokenLoadedHomeImages": 0,
+    "temporaryTabClosed": true,
+    "privilegedSessionClosed": true
+  },
+  "sourcePackageSha256": "11f33a7a5fba7b4b9af1fd3b5523ec4f75adaa708c78932f1f2d262b7ca297a7",
+  "retiredDemoTables": 24,
+  "retiredDemoDictionaryRows": 75,
+  "notes": {
+    "historicalBackupsPreserved": true,
+    "oldUwsgiReleasesRetired": true,
+    "databaseAndMediaImportedFromLocalOrStaging": false,
+    "nginxWhitelistPreserved": true,
+    "productionApiProviderAndCredentialsPreserved": true,
+    "fullStaticChecksUsedReleaseQueryToAvoidStaleUnversionedCdnCache": true,
+    "versionedAndActivePageAssetsCheckedWithoutCacheBusting": true
+  }
+}

@@ -1,0 +1,1846 @@
+{
+  "source": "D:\\Ian\\SEMI E187\\文件\\SEMI_E187_安裝與設定手冊_20261217.docx",
+  "sha256": "f01f1cc5e3a15095a2f94a84901bc9350b8f15be080045c48402ac0c04e31090",
+  "blocks": [
+    {
+      "index": 0,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 1,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 2,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 3,
+      "type": "p",
+      "text": "SEMI E187 網站"
+    },
+    {
+      "index": 4,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 5,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 6,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 7,
+      "type": "p",
+      "text": "安裝與設定手冊"
+    },
+    {
+      "index": 8,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 9,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 10,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 11,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 12,
+      "type": "p",
+      "text": "中華民國 115 年 12 月 17 日"
+    },
+    {
+      "index": 13,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 14,
+      "type": "p",
+      "text": "目 錄"
+    },
+    {
+      "index": 15,
+      "type": "p",
+      "text": "1  版本範圍與安裝路徑4"
+    },
+    {
+      "index": 16,
+      "type": "p",
+      "text": "2  系統架構、網址及連接埠4"
+    },
+    {
+      "index": 17,
+      "type": "p",
+      "text": "3  環境需求與安裝前準備5"
+    },
+    {
+      "index": 18,
+      "type": "p",
+      "text": "3.1  硬體、作業系統與容量規劃5"
+    },
+    {
+      "index": 19,
+      "type": "p",
+      "text": "3.2  軟體版本與相依套件6"
+    },
+    {
+      "index": 20,
+      "type": "p",
+      "text": "3.3  安裝前盤點與網路需求7"
+    },
+    {
+      "index": 21,
+      "type": "p",
+      "text": "4  Windows 本機安裝7"
+    },
+    {
+      "index": 22,
+      "type": "p",
+      "text": "4.1  取得專案與安裝 Python 套件7"
+    },
+    {
+      "index": 23,
+      "type": "p",
+      "text": "4.2  設定後端 .env 與資料庫8"
+    },
+    {
+      "index": 24,
+      "type": "p",
+      "text": "4.3  安裝並啟動 Nuxt9"
+    },
+    {
+      "index": 25,
+      "type": "p",
+      "text": "5  網站內容及雙語初始化9"
+    },
+    {
+      "index": 26,
+      "type": "p",
+      "text": "5.1  選擇內容來源9"
+    },
+    {
+      "index": 27,
+      "type": "p",
+      "text": "5.2  空白網站的必要設定9"
+    },
+    {
+      "index": 28,
+      "type": "p",
+      "text": "5.3  使用原始 HTML 匯入的替代路徑10"
+    },
+    {
+      "index": 29,
+      "type": "p",
+      "text": "6  設定參數對照11"
+    },
+    {
+      "index": 30,
+      "type": "p",
+      "text": "6.1  Django 參數與設定檔位置11"
+    },
+    {
+      "index": 31,
+      "type": "p",
+      "text": "6.2  Nuxt 參數12"
+    },
+    {
+      "index": 32,
+      "type": "p",
+      "text": "7  Ubuntu 伺服器基礎安裝12"
+    },
+    {
+      "index": 33,
+      "type": "p",
+      "text": "7.1  安裝系統元件與建立目錄12"
+    },
+    {
+      "index": 34,
+      "type": "p",
+      "text": "7.2  PostgreSQL 與 Redis13"
+    },
+    {
+      "index": 35,
+      "type": "p",
+      "text": "8  建立第一個發布版本14"
+    },
+    {
+      "index": 36,
+      "type": "p",
+      "text": "8.1  環境檔範例14"
+    },
+    {
+      "index": 37,
+      "type": "p",
+      "text": "8.2  準備指定版本與建置15"
+    },
+    {
+      "index": 38,
+      "type": "p",
+      "text": "8.3  資料庫、靜態檔案與首次管理員16"
+    },
+    {
+      "index": 39,
+      "type": "p",
+      "text": "9  systemd 前後台服務17"
+    },
+    {
+      "index": 40,
+      "type": "p",
+      "text": "9.1  後端 service17"
+    },
+    {
+      "index": 41,
+      "type": "p",
+      "text": "9.2  前端 service17"
+    },
+    {
+      "index": 42,
+      "type": "p",
+      "text": "10  Nginx、HTTPS 與網路規則19"
+    },
+    {
+      "index": 43,
+      "type": "p",
+      "text": "10.1  路由及 TLS 終止方式19"
+    },
+    {
+      "index": 44,
+      "type": "p",
+      "text": "10.2  IP 白名單與內網 HTTP20"
+    },
+    {
+      "index": 45,
+      "type": "p",
+      "text": "11  帳號、群組及 Windows Hello20"
+    },
+    {
+      "index": 46,
+      "type": "p",
+      "text": "11.1  第一個管理員與後續帳號20"
+    },
+    {
+      "index": 47,
+      "type": "p",
+      "text": "11.2  Windows Hello 初始化與驗證21"
+    },
+    {
+      "index": 48,
+      "type": "p",
+      "text": "11.3  選配 Fast-ID21"
+    },
+    {
+      "index": 49,
+      "type": "p",
+      "text": "12  電子證書 API 設定22"
+    },
+    {
+      "index": 50,
+      "type": "p",
+      "text": "12.1  正式 API 與防火牆22"
+    },
+    {
+      "index": 51,
+      "type": "p",
+      "text": "12.2  本機 Mock 驗證22"
+    },
+    {
+      "index": 52,
+      "type": "p",
+      "text": "13  驗證與交接檢查23"
+    },
+    {
+      "index": 53,
+      "type": "p",
+      "text": "13.1  命令檢查23"
+    },
+    {
+      "index": 54,
+      "type": "p",
+      "text": "13.2  瀏覽器驗收23"
+    },
+    {
+      "index": 55,
+      "type": "p",
+      "text": "13.3  程式與測試24"
+    },
+    {
+      "index": 56,
+      "type": "p",
+      "text": "14  備份、移轉與還原24"
+    },
+    {
+      "index": 57,
+      "type": "p",
+      "text": "14.1  PostgreSQL 完整備份24"
+    },
+    {
+      "index": 58,
+      "type": "p",
+      "text": "14.2  PostgreSQL 還原至新主機28"
+    },
+    {
+      "index": 59,
+      "type": "p",
+      "text": "14.3  Windows SQLite 備份與還原33"
+    },
+    {
+      "index": 60,
+      "type": "p",
+      "text": "14.4  還原驗收與演練紀錄37"
+    },
+    {
+      "index": 61,
+      "type": "p",
+      "text": "15  日常更新與程式回復38"
+    },
+    {
+      "index": 62,
+      "type": "p",
+      "text": "15.1  判斷更新類型38"
+    },
+    {
+      "index": 63,
+      "type": "p",
+      "text": "15.2  受控切換及回復範例39"
+    },
+    {
+      "index": 64,
+      "type": "p",
+      "text": "15.3  來源索引與版本限制40"
+    },
+    {
+      "index": 65,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 66,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 67,
+      "type": "p",
+      "text": "1  版本範圍與安裝路徑"
+    },
+    {
+      "index": 68,
+      "type": "p",
+      "text": "本版依 2026-12-17 本機程式及最近測試站紀錄修訂。新安裝的 Linux 後端採 Gunicorn；Windows 仍以 runserver 驗證。既有測試／正式環境必須先核對實際 release、服務單元與補丁，不代表已同步採用本機所有修改。"
+    },
+    {
+      "index": 69,
+      "type": "p",
+      "text": "安裝請使用已核准的固定交付包及逐檔 SHA-256／commit 紀錄。僅 checkout main 可能缺少尚未提交的核准修訂。套件版本、服務設定與資料庫 migration 必須屬於同一個交付版本，不能任意拼接。"
+    },
+    {
+      "index": 70,
+      "type": "tbl",
+      "text": "情境\n使用章節\n資料處理方式\n全新本機驗證\n第 4～6、11～13 章\n新建測試資料庫；不覆寫現有 .env 或資料庫。\n空白 Ubuntu 主機\n第 7～13 章\n建立新資料庫、媒體共用目錄與第一個 release。\n移轉既有網站\n第 3、7 章準備新主機，再第 14 章還原及第 9～13 章驗證\n沿用備份的程式、資料與設定版本；跳過空白 migrate／fixture／另建帳號。\n已運行網站更新\n第 15 章\n先比較版本差異，再選前台限定或完整部署。"
+    },
+    {
+      "index": 71,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 72,
+      "type": "p",
+      "text": "本版已更新群組瀏覽／報表權限、卡片日期、靜態資源防護與示範模組清理說明。正式站、測試站及本機仍須分別記錄版本；網域、帳號密碼、API Key 與資料庫內容不隨文件範例自動套用。"
+    },
+    {
+      "index": 73,
+      "type": "p",
+      "text": "修訂依據：目前 requirements、deploy/systemd、base/management/commands/load_initial_data.py，以及 2026-12-17 測試機部署紀錄。本次為文件修訂，並非遠端 WSGI 服務切換紀錄。"
+    },
+    {
+      "index": 74,
+      "type": "p",
+      "text": "2  系統架構、網址及連接埠"
+    },
+    {
+      "index": 75,
+      "type": "p",
+      "text": "前台採 Nuxt 4，後台及內容 API 採 Django 6／Wagtail 7.4。瀏覽器呼叫 Nuxt 同源 API，由 Nuxt 伺服器讀取 Wagtail 已發布資料；電子證書由 Nuxt 伺服器使用 X-API-Key 向外部 API 查詢。"
+    },
+    {
+      "index": 76,
+      "type": "tbl",
+      "text": "入口／路徑\n處理服務\n用途\n/zh-tw/、/en/、/api/bakery/*、/api/esign/*\nNuxt，127.0.0.1:3100\n公開網站、語系路由、內容與證書彙整 API。\n/admin/、/django-admin/、/account/security/\nDjango，127.0.0.1:8000\n內容管理、維運及登入安全流程。\n/api/v2/、/api/site-settings/\nDjango\n已發布頁面與多語系網站設定。\n/static/、/media/\nNginx 靜態目錄\n後台 CSS／JS、使用者上傳媒體。"
+    },
+    {
+      "index": 77,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 78,
+      "type": "tbl",
+      "text": "環境\n前台\n後台\n本機\nhttp://localhost:3100/\nhttp://localhost:8000/admin/\n測試\nhttps://lularm.com/\nhttps://lularm.com/admin/\n正式\nhttps://e187.tw/\nhttps://e187.tw/admin/"
+    },
+    {
+      "index": 79,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 80,
+      "type": "p",
+      "text": "8000 埠提供 Wagtail 原生頁面與管理介面，3100 埠才是本系統 Nuxt 前台。localhost 與 127.0.0.1 的登入 Cookie、WebAuthn Origin 不相同；測試 Windows Hello 時統一使用 localhost。"
+    },
+    {
+      "index": 81,
+      "type": "p",
+      "text": "伺服器對外開放核准的 80／443 與管理管道；8000、3100、5432、6379 只供本機或受控內部服務使用。本機既有 PostgreSQL 若使用 5434，須在 DATABASE_URL 指定，不能直接套用伺服器的 5432。"
+    },
+    {
+      "index": 82,
+      "type": "p",
+      "text": "程式依據：bakerydemo/urls.py；nuxt-bakery-demo/nuxt.config.ts；deploy/nginx/semi-e187.conf。"
+    },
+    {
+      "index": 83,
+      "type": "p",
+      "text": "3  環境需求與安裝前準備"
+    },
+    {
+      "index": 84,
+      "type": "p",
+      "text": "3.1  硬體、作業系統與容量規劃"
+    },
+    {
+      "index": 85,
+      "type": "tbl",
+      "text": "項目\n安裝驗證起始配置\n正式環境規劃建議\nCPU／記憶體\n2 vCPU、4 GB RAM\n2 vCPU、4 GB RAM (依後續網站使用情況另估) \n磁碟\n40 GB SSD，加上網站資料與備份空間\n40 GB SSD 起；(依媒體、資料庫與多版 release另估) \n備份暫存\n當次資料、媒體與來源包另預留空間\n打包／加密期間預留至少 3 倍當次備份量；離機副本另計\n伺服器 OS\nUbuntu Server 24.04 LTS 64 位元為本章範例\n使用組織核准且仍受安全維護的 LTS；不直接降級既有主機\nWindows\n具備 Python 3.12+、指定 Node.js 與 PowerShell\n供開發／資料還原驗證；原生 Windows 不啟動 Gunicorn"
+    },
+    {
+      "index": 86,
+      "type": "p",
+      "text": "硬體數值為安裝與維運規劃起點，並非經負載測試證實的最低規格或效能保證。正式容量須依資料成長、備份保留份數、建置峰值與復原時間目標調整；不可只以程式碼大小估算磁碟。"
+    },
+    {
+      "index": 87,
+      "type": "p",
+      "text": "3.2  軟體版本與相依套件"
+    },
+    {
+      "index": 88,
+      "type": "tbl",
+      "text": "元件\n本版依據／範例\n確認方式\nPython\n3.12 以上；新主機範例採 3.12，Docker 基底亦為 3.12\npython3 --version；還原須對照備份紀錄\nDjango／Wagtail\nDjango >=6.0,<6.1；Wagtail >=7.4,<7.5\n按交付 requirements 安裝，保存 pip freeze\nNode.js／Nuxt\n依 .nvmrc：24.22.2；Nuxt 4\nnode --version；npm ci 使用 package-lock.json\nPostgreSQL\n新安裝範例採 18.x；本機結構驗證為 18.6\n不隨 apt 改裝最新主版；來源、目標及 client 版本需核對\nRedis\nUbuntu 24.04 套件庫的 7.x 為範例\nredis-server --version、redis-cli ping\nWSGI／代理\n交付 requirements/server.txt 的 Gunicorn、Nginx 與 headers-more\ngunicorn --version；nginx -t、nginx -V"
+    },
+    {
+      "index": 89,
+      "type": "p",
+      "text": "Django 6.0 的框架相容下限為 PostgreSQL 14，但不等於建議在已停止維護的主版建立新站。本手冊選用 PostgreSQL 18.x；既有站不在一般安裝流程順便升級資料庫主版。Python 套件以實際交付版本為準，不能把 requirements 的版本範圍當成鎖定清單。"
+    },
+    {
+      "index": 90,
+      "type": "p",
+      "text": "3.3  安裝前盤點與網路需求"
+    },
+    {
+      "index": 91,
+      "type": "p",
+      "text": "記錄主機名稱、OS／CPU 架構、時區、磁碟與記憶體；確認此主機是新建環境或已核准的維護目標。"
+    },
+    {
+      "index": 92,
+      "type": "p",
+      "text": "備妥固定來源包、完整資料庫與 media（移轉時）、設定備份、網域／TLS 資料及可用的管理員登入方式。"
+    },
+    {
+      "index": 93,
+      "type": "p",
+      "text": "對外僅開放核准的 80／443 與管理管道；8000、3100、5432、6379 維持本機或受控內網存取。"
+    },
+    {
+      "index": 94,
+      "type": "p",
+      "text": "確認 DNS、系統時間、套件庫及外部證書 API 可達；準備獨立資料庫密碼、固定 Django Secret Key，記錄防火牆與 Proxy 條件。"
+    },
+    {
+      "index": 95,
+      "type": "p",
+      "text": "hostnamectlcat /etc/os-releaseuname -mtimedatectlfree -hdf -hpython3 --versionnode --versionnpm --versionpg_dump --versionredis-server --version"
+    },
+    {
+      "index": 96,
+      "type": "p",
+      "text": "Windows 範例根目錄為 D:\\SEMI187\\bakerydemo；維護工作區可能為 D:\\Ian\\github\\bakerydemo。整個安裝流程必須一致替換路徑。新的主機須先完成第 7 章，之後才檢查尚未安裝的程式版本。"
+    },
+    {
+      "index": 97,
+      "type": "p",
+      "text": "4  Windows 本機安裝"
+    },
+    {
+      "index": 98,
+      "type": "p",
+      "text": "4.1  取得專案與安裝 Python 套件"
+    },
+    {
+      "index": 99,
+      "type": "p",
+      "text": "安裝 Git、Python 3.12 以上與指定版本 Node.js／npm。使用已核准安裝包；安裝後重新開啟 PowerShell，先驗證版本。下例使用 Python 3.12；若安裝其他支援版本，請同步調整 py 的版本參數。"
+    },
+    {
+      "index": 100,
+      "type": "p",
+      "text": "PowerShell，首次安裝"
+    },
+    {
+      "index": 101,
+      "type": "p",
+      "text": "git --versionpy -3.12 --versionnode --versionnpm --version$repoRoot = 'D:\\SEMI187\\bakerydemo'$approvedCommit = Read-Host '核准的完整 commit SHA'git clone https://github.com/ianli0623/bakerydemo.git $repoRootSet-Location $repoRootgit checkout $approvedCommitif ($LASTEXITCODE -ne 0) { throw '無法取得核准版本' }py -3.12 -m venv .venv.\\.venv\\Scripts\\python.exe -m pip install -r requirements\\development.txtif ($LASTEXITCODE -ne 0) { throw '套件安裝失敗' }.\\.venv\\Scripts\\python.exe -m pip check"
+    },
+    {
+      "index": 102,
+      "type": "p",
+      "text": "Windows 使用 development.txt 安裝開發依賴，以 Django runserver 啟動；即使已安裝 Gunicorn 套件，也不能在原生 Windows 執行其服務。SQLite 驗證不需要 PostgreSQL 驅動；使用 PostgreSQL 時才加裝下列驅動。"
+    },
+    {
+      "index": 103,
+      "type": "p",
+      "text": ".\\.venv\\Scripts\\python.exe -m pip install \"psycopg[binary]>=3.3.3,<3.4\""
+    },
+    {
+      "index": 104,
+      "type": "p",
+      "text": "4.2  設定後端 .env 與資料庫"
+    },
+    {
+      "index": 105,
+      "type": "p",
+      "text": "根目錄 .env 由 manage.py 載入；既有環境變數及 settings/local.py 可能覆寫預設。新安裝先使用下例 SQLite；若接續既有環境，先確認資料庫來源，不要改成另一個空白資料庫。"
+    },
+    {
+      "index": 106,
+      "type": "p",
+      "text": "專案根目錄 .env，新安裝 SQLite 範例"
+    },
+    {
+      "index": 107,
+      "type": "p",
+      "text": "DJANGO_SETTINGS_MODULE=bakerydemo.settings.devDATABASE_URL=sqlite:///D:/SEMI187/bakerydemo/bakerydemodbFAST_ID_ENABLED=false"
+    },
+    {
+      "index": 108,
+      "type": "p",
+      "text": "PostgreSQL 路徑改用 postgresql://bakery_user:REPLACE_DB_PASSWORD@127.0.0.1:5434/semie187。先建立帳號與資料庫；密碼含保留字元時須 URL 編碼。不要把此範例連到正式資料庫。"
+    },
+    {
+      "index": 109,
+      "type": "p",
+      "text": "PowerShell 視窗 A，空白資料庫"
+    },
+    {
+      "index": 110,
+      "type": "p",
+      "text": "Set-Location D:\\SEMI187\\bakerydemo.\\.venv\\Scripts\\python.exe manage.py check.\\.venv\\Scripts\\python.exe manage.py migrate --plan.\\.venv\\Scripts\\python.exe manage.py migrateif ($LASTEXITCODE -ne 0) { throw '資料庫初始化失敗' }.\\.venv\\Scripts\\python.exe manage.py load_initial_data.\\.venv\\Scripts\\python.exe manage.py createsuperuser.\\.venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8000"
+    },
+    {
+      "index": 111,
+      "type": "p",
+      "text": "只對全新空白資料庫執行上列初始化。依互動提示填寫管理識別、唯一 Email 與密碼；網站登入使用 Email。移轉既有網站應走第 14 章，不先另建管理員或載入初始化資料。runserver 只用於本機驗證。"
+    },
+    {
+      "index": 112,
+      "type": "p",
+      "text": "4.3  安裝並啟動 Nuxt"
+    },
+    {
+      "index": 113,
+      "type": "p",
+      "text": "PowerShell 視窗 B"
+    },
+    {
+      "index": 114,
+      "type": "p",
+      "text": "cd D:\\SEMI187\\bakerydemo\\nuxt-bakery-demonpm ciif (-not (Test-Path .env)) { Copy-Item .env.example .env }"
+    },
+    {
+      "index": 115,
+      "type": "p",
+      "text": "nuxt-bakery-demo/.env，必要設定"
+    },
+    {
+      "index": 116,
+      "type": "p",
+      "text": "NUXT_BAKERY_BASE_URL=http://127.0.0.1:8000"
+    },
+    {
+      "index": 117,
+      "type": "p",
+      "text": "先確認 .env.example 複製來的證書 API 位址不是正式來源；不測證書時可先清空 ESIGN_API_BASE_URL 與 ESIGN_API_KEY，其餘網站功能仍可驗證。"
+    },
+    {
+      "index": 118,
+      "type": "p",
+      "text": "npm run dev -- --host 127.0.0.1"
+    },
+    {
+      "index": 119,
+      "type": "p",
+      "text": "開啟 http://localhost:3100/ 及 http://localhost:8000/admin/。load_initial_data 只建立空白中英文頁面架構，沒有完整公告、圖片或正式導覽；仍須依第 5 章核對並填入內容。修改 .env 後停止並重新啟動對應服務。"
+    },
+    {
+      "index": 120,
+      "type": "p",
+      "text": "程式依據：manage.py；bakerydemo/settings/dev.py；nuxt-bakery-demo/.env.example；requirements/development.txt。"
+    },
+    {
+      "index": 121,
+      "type": "p",
+      "text": "5  網站內容及雙語初始化"
+    },
+    {
+      "index": 122,
+      "type": "p",
+      "text": "5.1  選擇內容來源"
+    },
+    {
+      "index": 123,
+      "type": "p",
+      "text": "要重現既有網站，優先還原經核准的 PostgreSQL 與媒體備份。只安裝程式及 migrate 不會產生目前正式網站的完整內容、圖片、導覽與雙語資料。"
+    },
+    {
+      "index": 124,
+      "type": "p",
+      "text": "新版 load_initial_data 僅建立 SEMI E187 的中英文首頁、五種主題頁及基本網站／語系內容，不建立範例帳號、不載入 Bakery fixture 或媒體。已有 HomePage 時不改寫既有內容；若只有其他非預設內容會停止。reset_demo、create_random_data 與示範 fixture 已移除，不再作為安裝步驟。"
+    },
+    {
+      "index": 125,
+      "type": "p",
+      "text": "5.2  空白網站的必要設定"
+    },
+    {
+      "index": 126,
+      "type": "p",
+      "text": "先在空白資料庫執行 load_initial_data，再核對已建立的中文與英文 HomePage，記錄實際頁面 ID；不要重複建立相同首頁。"
+    },
+    {
+      "index": 127,
+      "type": "p",
+      "text": "在 Wagtail 站點設定中，將網站的 Root page 指向正確首頁，核對 Hostname、Port 與預設站點。若介面隱藏站點設定，由維護人員以受控方式設定。"
+    },
+    {
+      "index": 128,
+      "type": "p",
+      "text": "核對 zh-hant 與 en 的 Locale 及頁面翻譯關係；初始化後仍可依客戶核准內容維護。"
+    },
+    {
+      "index": 129,
+      "type": "p",
+      "text": "在『多語系網站內容』為該 Site 的兩種語系分別填寫品牌、網站名稱、聯絡資訊及頁尾，並發布。"
+    },
+    {
+      "index": 130,
+      "type": "p",
+      "text": "在『SEMI E187 導覽設定』選取並排序主要導覽頁面、設定頁尾 Logo。"
+    },
+    {
+      "index": 131,
+      "type": "p",
+      "text": "發布首頁及主題頁；確認頁面沒有阻擋公開 API 的瀏覽限制。"
+    },
+    {
+      "index": 132,
+      "type": "tbl",
+      "text": "項目\n正確設定\n常見誤解\n中文語系\nWagtail／上游 API：zh-hant；Nuxt：zh-tw\n不要把 zh-tw 傳給僅接受 zh-hant 的上游。\n英文語系\nWagtail 與 Nuxt 皆為 en\n新增英文頁面不代表翻譯關係已建立。\n首頁來源\n由 /api/site-settings/ 回傳 home_page_id\nREADME 舊例 ID 60 不是新安裝固定值。\n導覽來源\n網站設定的明確排序清單\n只勾選 Show in menus 不會自動進入本系統主選單。"
+    },
+    {
+      "index": 133,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 134,
+      "type": "p",
+      "text": "5.3  使用原始 HTML 匯入的替代路徑"
+    },
+    {
+      "index": 135,
+      "type": "p",
+      "text": "僅在具備核准來源 HTML、圖片與已建立的 HomePage 時使用。先 dry-run，確認目標頁面與差異，再備份資料；publish 會立即發布內容，不能當成無副作用測試。"
+    },
+    {
+      "index": 136,
+      "type": "p",
+      "text": "$homeId = Read-Host '實際目標首頁 ID'if ($homeId -notmatch '^\\d+$') { throw '首頁 ID 必須是數字' }.\\.venv\\Scripts\\python.exe manage.py import_semi_e187 `  --html-dir D:\\SEMI187\\source-html `  --asset-dir D:\\SEMI187\\source-assets `  --home-id $homeId --dry-run"
+    },
+    {
+      "index": 137,
+      "type": "p",
+      "text": "核對通過後，同一命令以 --publish 取代 --dry-run。這是單次來源匯入，不取代雙語網站內容、Site、Locale 與導覽設定。其他 seed／cleanup／import 命令依各自 --help 與核准步驟執行，不能全部當成必要初始化。"
+    },
+    {
+      "index": 138,
+      "type": "p",
+      "text": "程式依據：bakerydemo/base/public_api.py；base/i18n.py；base/models.py；base/management/commands/import_semi_e187.py、load_initial_data.py。"
+    },
+    {
+      "index": 139,
+      "type": "p",
+      "text": "6  設定參數對照"
+    },
+    {
+      "index": 140,
+      "type": "p",
+      "text": "6.1  Django 參數與設定檔位置"
+    },
+    {
+      "index": 141,
+      "type": "tbl",
+      "text": "參數\n本機／正式範例\n作用\nDJANGO_SETTINGS_MODULE\n本機：bakerydemo.settings.dev正式：bakerydemo.settings.production\n選擇設定模組，不能讓正式服務使用 dev。\nDATABASE_URL\npostgresql://使用者:密碼@127.0.0.1:5432/semie187\n資料庫來源；本機連接埠依實際設定。\nDJANGO_SECRET_KEY\n獨立產生的長隨機值\n正式服務必須持久固定；不得每次啟動變動。\nDJANGO_ALLOWED_HOSTS\ne187.tw,www.e187.tw\n不含協定或路徑，以逗號分隔且不插入空白。\nPRIMARY_HOST\ne187.tw\n主要網域及管理介面網址來源。\nREDIS_URL\nredis://127.0.0.1:6379\n快取與 passkey 限流；本版自行附加 /0、/1、/2。\nWEBAUTHN_RP_ID\ne187.tw\n網域名稱，不含協定、Port 或路徑。\nWEBAUTHN_ORIGIN\nhttps://e187.tw\n精確 HTTPS Origin，需與實際登入網址相符。"
+    },
+    {
+      "index": 142,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 143,
+      "type": "p",
+      "text": "正式設定放在 /etc/semi-e187/backend.env，由 systemd EnvironmentFile 載入。manage.py 載入根目錄 .env，不代表 Gunicorn 或維護命令會自動讀取同一份正式設定；執行前必須明確載入該環境檔。若有客戶專用設定模組，PYTHONPATH 及 shared/settings 也須一併保留。"
+    },
+    {
+      "index": 144,
+      "type": "p",
+      "text": "6.2  Nuxt 參數"
+    },
+    {
+      "index": 145,
+      "type": "tbl",
+      "text": "參數\n設定位置／值\n說明\nNUXT_BAKERY_BASE_URL\n本機 .env：http://127.0.0.1:8000正式 frontend.env：https://e187.tw\n只能填來源 Origin，不附加 /api/v2；必須可由 Nuxt 伺服器連線。\nNITRO_HOST／NITRO_PORT\n127.0.0.1／3100\n正式 Node 監聽位置；不對外開放原始服務埠。\nESIGN_API_BASE_URL／ESIGN_API_KEY\n本機 Nuxt .env 或建置環境\n現有 nuxt.config.ts 會將這兩值作為私有 runtimeConfig 的預設。\nNUXT_ESIGN_API_BASE_URL／NUXT_ESIGN_API_KEY\n正式 frontend.env\n執行 .output 時使用對應 runtimeConfig 覆寫；不使用 NUXT_PUBLIC_ 前綴。"
+    },
+    {
+      "index": 146,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 147,
+      "type": "p",
+      "text": "正式證書設定應在實際 Node 執行環境驗證，不能因為開發 .env 可用就推定建置成品會重新讀取同名 ESIGN_API_*。本機使用 Nuxt CLI 時可用範例 .env；正式 runtime 優先使用 NUXT_ESIGN_API_*，重啟後驗證查詢。"
+    },
+    {
+      "index": 148,
+      "type": "p",
+      "text": "程式依據：bakerydemo/settings/production.py；nuxt-bakery-demo/nuxt.config.ts；server/utils/bakery.ts、esign-certificates.ts。"
+    },
+    {
+      "index": 149,
+      "type": "p",
+      "text": "7  Ubuntu 伺服器基礎安裝"
+    },
+    {
+      "index": 150,
+      "type": "p",
+      "text": "7.1  安裝系統元件與建立目錄"
+    },
+    {
+      "index": 151,
+      "type": "p",
+      "text": "以下為核准 Ubuntu 主機的 Bash 命令範本。先檢查 hostnamectl、/etc/os-release、df -h、free -h、timedatectl；記錄實際版本與容量。更新套件索引後安裝元件，不在此流程擅自升級整套作業系統或改動既有遠端管理規則。"
+    },
+    {
+      "index": 152,
+      "type": "p",
+      "text": "sudo apt-get updatesudo apt-get install -y --no-install-recommends \\  git curl ca-certificates openssl build-essential gettext \\  python3 python3-venv python3-dev libpq-dev \\  libjpeg-dev zlib1g-dev libwebp-dev \\  redis-server nginx libnginx-mod-http-headers-more-filter \\  postgresql-common gnupgpython3 --versionnode --versionnpm --version"
+    },
+    {
+      "index": 153,
+      "type": "p",
+      "text": "Node.js 另以組織核准方式安裝至 .nvmrc 指定版本；若安裝包不是 /usr/bin/node，將第 9 章 ExecStart 改為實際絕對路徑。服務使用者 deploy 也必須能執行 node／npm 及讀取其相依檔案。"
+    },
+    {
+      "index": 154,
+      "type": "p",
+      "text": "id deploy >/dev/null 2>&1 || sudo useradd --system \\  --create-home --home-dir /home/deploy \\  --shell /usr/sbin/nologin deploysudo install -d -o deploy -g deploy \\  /srv/semi-e187/releases /srv/semi-e187/shared/media \\  /srv/semi-e187/backupssudo install -d -m 0750 -o root -g deploy /etc/semi-e187"
+    },
+    {
+      "index": 155,
+      "type": "p",
+      "text": "/srv/semi-e187/app 保留為目前 release 的軟連結，不建立成一般程式目錄。media 放在 shared，避免每次更新程式時遺失上傳檔案。"
+    },
+    {
+      "index": 156,
+      "type": "p",
+      "text": "7.2  PostgreSQL 與 Redis"
+    },
+    {
+      "index": 157,
+      "type": "p",
+      "text": "# 新主機：依 PostgreSQL 官方 PGDG 流程啟用套件來源sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.shsudo apt-get updateapt-cache policy postgresql-18 postgresql-client-18 redis-server# 核對候選版本後才安裝，不使用不固定主版的 postgresql 套件sudo apt-get install -y postgresql-18 postgresql-client-18sudo systemctl enable --now postgresql redis-server/usr/lib/postgresql/18/bin/pg_dump --versionsudo -u postgres psql"
+    },
+    {
+      "index": 158,
+      "type": "p",
+      "text": "在 psql 中執行；密碼使用互動提示"
+    },
+    {
+      "index": 159,
+      "type": "p",
+      "text": "CREATE ROLE bakery_user LOGIN;\\password bakery_userCREATE DATABASE semie187 OWNER bakery_user  ENCODING 'UTF8' TEMPLATE template0;\\q"
+    },
+    {
+      "index": 160,
+      "type": "p",
+      "text": "psql -h 127.0.0.1 -U bakery_user -d semie187 -W \\  -c \"SELECT current_database(), current_user;\"redis-cli pingsudo ss -lntp"
+    },
+    {
+      "index": 161,
+      "type": "p",
+      "text": "Redis 預期回覆 PONG；以 ss 確認 PostgreSQL 與 Redis 僅供核准內部來源。新站範例 DB 名稱為 semie187，既有測試站可能使用 semi_e187，必須讀取實際設定。移轉時本節只準備服務及應用角色，跳過 CREATE DATABASE，改由第 14.2 節建立新的還原資料庫。"
+    },
+    {
+      "index": 162,
+      "type": "p",
+      "text": "來源：PostgreSQL 官方 Ubuntu／PGDG 安裝說明；目前 production.py。REDIS_URL 不帶 /0 尾碼，本程式自行附加 /0、/1、/2；Redis 不是網站內容的備份來源。"
+    },
+    {
+      "index": 163,
+      "type": "p",
+      "text": "8  建立第一個發布版本"
+    },
+    {
+      "index": 164,
+      "type": "p",
+      "text": "8.1  環境檔範例"
+    },
+    {
+      "index": 165,
+      "type": "p",
+      "text": "先以 sudoedit 建立 /etc/semi-e187/backend.env，以下全部為示意值。Secret Key 與資料庫密碼使用不同隨機值；可用 openssl rand -hex 64 與 openssl rand -hex 32 產生後保存到受控密碼管理工具。"
+    },
+    {
+      "index": 166,
+      "type": "p",
+      "text": "DJANGO_SETTINGS_MODULE=bakerydemo.settings.productionDJANGO_SECRET_KEY=REPLACE_DJANGO_SECRETDJANGO_ALLOWED_HOSTS=e187.tw,www.e187.twPRIMARY_HOST=e187.twDATABASE_URL=postgresql://bakery_user:REPLACE_DB_PASSWORD@127.0.0.1:5432/semie187REDIS_URL=redis://127.0.0.1:6379WEBAUTHN_RP_ID=e187.twWEBAUTHN_ORIGIN=https://e187.twFAST_ID_ENABLED=falseDJANGO_LOG_LEVEL=INFOSECURE_HSTS_SECONDS=2592000"
+    },
+    {
+      "index": 167,
+      "type": "p",
+      "text": "/etc/semi-e187/frontend.env 範例；證書設定未備妥時留空"
+    },
+    {
+      "index": 168,
+      "type": "p",
+      "text": "NODE_ENV=productionNITRO_HOST=127.0.0.1NITRO_PORT=3100NUXT_BAKERY_BASE_URL=https://e187.twNUXT_ESIGN_API_BASE_URL=http://cert-api.internal:8011NUXT_ESIGN_API_KEY=REPLACE_CERTIFICATE_API_KEY"
+    },
+    {
+      "index": 169,
+      "type": "p",
+      "text": "sudo chown root:deploy /etc/semi-e187/backend.env \\  /etc/semi-e187/frontend.envsudo chmod 0640 /etc/semi-e187/backend.env \\  /etc/semi-e187/frontend.env"
+    },
+    {
+      "index": 170,
+      "type": "p",
+      "text": "8.2  準備指定版本與建置"
+    },
+    {
+      "index": 171,
+      "type": "p",
+      "text": "從經核准來源取得固定 commit 的完整交付包，解壓至新的 release 目錄。不要在目前 app 軟連結內 git pull，也不要把含未提交修改的本機目錄直接打包。以下變數在同一個 Bash 工作階段沿用。"
+    },
+    {
+      "index": 172,
+      "type": "p",
+      "text": "release_id=20261217-REPLACE_APPROVED_RELEASErelease=/srv/semi-e187/releases/$release_idtest ! -e \"$release\" || exit 1sudo install -d -m 0755 -o deploy -g deploy \"$release\"# 把核准來源包解壓到 $release，確認 manage.py 位於其根目錄test -f \"$release/manage.py\" || exit 1sudo -u deploy python3 -m venv \"$release/.venv\"req=\"$release/requirements/production.txt\"if test -f \"$release/requirements-resolved.txt\"; then  req=\"$release/requirements-resolved.txt\"fisudo -u deploy \"$release/.venv/bin/python\" -m pip install \\  -r \"$req\"sudo -u deploy \"$release/.venv/bin/python\" -m pip checksudo -u deploy bash -c \\  'cd \"$1/nuxt-bakery-demo\" && npm ci && npm run typecheck && npm run build' \\  _ \"$release\""
+    },
+    {
+      "index": 173,
+      "type": "p",
+      "text": "核准的 node／npm 必須在 deploy 的 PATH；獨立 runtime 應先指定其 bin 路徑。若交付包未附精確鎖定清單，requirements 範圍解析的結果須保存 pip freeze 並重新驗證核准，不能推定與來源版本相同。建置或 typecheck 失敗時不切換服務。"
+    },
+    {
+      "index": 174,
+      "type": "p",
+      "text": "完整搬移既有媒體後，將 release/bakerydemo/media 連結至 /srv/semi-e187/shared/media。若該位置已有檔案，先備份並搬到核准位置，不可直接 rm -rf。連結須由 deploy 可讀寫；父目錄亦需可穿越。"
+    },
+    {
+      "index": 175,
+      "type": "p",
+      "text": "只在上述 media 路徑尚不存在時執行"
+    },
+    {
+      "index": 176,
+      "type": "p",
+      "text": "sudo -u deploy ln -s /srv/semi-e187/shared/media \\  \"$release/bakerydemo/media\""
+    },
+    {
+      "index": 177,
+      "type": "p",
+      "text": "8.3  資料庫、靜態檔案與首次管理員"
+    },
+    {
+      "index": 178,
+      "type": "p",
+      "text": "維運管理工作階段，確認 release 路徑後執行"
+    },
+    {
+      "index": 179,
+      "type": "p",
+      "text": "sudo -iset -euo pipefailset -a. /etc/semi-e187/backend.envset +acd /srv/semi-e187/releases/20261217-REPLACE_APPROVED_RELEASE.venv/bin/python manage.py check.venv/bin/python manage.py migrate --plan.venv/bin/python manage.py migrate --noinput.venv/bin/python manage.py load_initial_data.venv/bin/python manage.py collectstatic --noinput.venv/bin/python manage.py check --deploy.venv/bin/gunicorn --check-config --config etc/gunicorn.conf.py"
+    },
+    {
+      "index": 180,
+      "type": "p",
+      "text": "本段只用於新的空白網站。移轉或回復既有資料庫，先完成第 14 章，不先 migrate 或 load_initial_data。檢視 migration 計畫並處理 check --deploy 的 Error；Warning 逐項記錄，不藉關閉安全設定消除。"
+    },
+    {
+      "index": 181,
+      "type": "p",
+      "text": "只在全新空白網站建立第一個管理員；沿用上面的正式環境工作階段"
+    },
+    {
+      "index": 182,
+      "type": "p",
+      "text": ".venv/bin/python manage.py createsuperuserexit"
+    },
+    {
+      "index": 183,
+      "type": "p",
+      "text": "管理命令若以 root 執行，須核對產出檔案擁有者。公開 static 使用目錄 755、檔案 644；media 保留既有公開／私有存取政策，不整批改成公開。完成後寫入核准版本與來源 manifest，並執行下列存取檢查。"
+    },
+    {
+      "index": 184,
+      "type": "p",
+      "text": "切換前；root 工作階段，僅處理候選版公開 static"
+    },
+    {
+      "index": 185,
+      "type": "p",
+      "text": "release=/srv/semi-e187/releases/20261217-REPLACE_APPROVED_RELEASEtest -d \"$release/bakerydemo/collect_static\" || exit 1find \"$release/bakerydemo/collect_static\" -type d -exec chmod 0755 {} +find \"$release/bakerydemo/collect_static\" -type f -exec chmod 0644 {} +python3 \"$release/deploy/verify_static_assets.py\" \\  --release \"$release\" --reader www-dataprintf '%s\\n' 'REPLACE_APPROVED_COMMIT_OR_MANIFEST' \\  > \"$release/DEPLOYED_COMMIT\""
+    },
+    {
+      "index": 186,
+      "type": "p",
+      "text": "程式依據：requirements.txt；docs/SEMI_E187_Production_Deployment_Runbook_zh-TW.md；account_security/checks.py。"
+    },
+    {
+      "index": 187,
+      "type": "p",
+      "text": "9  systemd 前後台服務"
+    },
+    {
+      "index": 188,
+      "type": "p",
+      "text": "9.1  後端 service"
+    },
+    {
+      "index": 189,
+      "type": "p",
+      "text": "建立 /etc/systemd/system/semi-e187-backend.service。新交付版採 Gunicorn（本機 Linux 驗證 27.0.1），入口為 bakerydemo.wsgi:application、設定檔為 etc/gunicorn.conf.py，預設 2 個 gthread worker、各 4 條執行緒。下列啟動前檢查只檢查公開 static，實際 Nginx 讀取與 HTTPS 驗收仍須另做。"
+    },
+    {
+      "index": 190,
+      "type": "p",
+      "text": "[Unit]Description=SEMI E187 Wagtail backend (Gunicorn)After=network.target postgresql.service redis-server.serviceRequires=postgresql.service redis-server.service[Service]Type=simpleUser=deployGroup=deployWorkingDirectory=/srv/semi-e187/appEnvironmentFile=/etc/semi-e187/backend.envExecStartPre=/usr/bin/python3 /srv/semi-e187/app/deploy/verify_static_assets.py --release /srv/semi-e187/appExecStart=/srv/semi-e187/app/.venv/bin/gunicorn --config /srv/semi-e187/app/etc/gunicorn.conf.py --bind 127.0.0.1:8000ExecReload=/bin/kill -s HUP $MAINPIDRestart=on-failureRestartSec=5KillSignal=SIGTERMKillMode=mixedTimeoutStartSec=60TimeoutStopSec=45PrivateTmp=trueNoNewPrivileges=true[Install]WantedBy=multi-user.target"
+    },
+    {
+      "index": 191,
+      "type": "p",
+      "text": "9.2  前端 service"
+    },
+    {
+      "index": 192,
+      "type": "p",
+      "text": "建立 /etc/systemd/system/semi-e187-frontend.service。下列 /usr/bin/node 必須換成實際已驗證的 Node 24.22.2 絕對路徑；正式既有環境可能採 /srv/semi-e187/runtime/...，不可僅複製範例。"
+    },
+    {
+      "index": 193,
+      "type": "p",
+      "text": "[Unit]Description=SEMI E187 Nuxt frontendAfter=network.target semi-e187-backend.serviceRequires=semi-e187-backend.service[Service]Type=simpleUser=deployGroup=deployWorkingDirectory=/srv/semi-e187/app/nuxt-bakery-demoEnvironmentFile=/etc/semi-e187/frontend.envEnvironment=NODE_ENV=productionExecStart=/usr/bin/node /srv/semi-e187/app/nuxt-bakery-demo/.output/server/index.mjsRestart=on-failureRestartSec=5PrivateTmp=trueNoNewPrivileges=true[Install]WantedBy=multi-user.target"
+    },
+    {
+      "index": 194,
+      "type": "p",
+      "text": "首次安裝確認 app 尚不存在，建立指向已建置 release 的軟連結後，再檢查及啟動 service。若 app 已存在，改依第 15 章更新流程，不執行下列首次連結命令。"
+    },
+    {
+      "index": 195,
+      "type": "p",
+      "text": "release=/srv/semi-e187/releases/20261217-REPLACE_APPROVED_RELEASEtest -f \"$release/manage.py\" || exit 1test ! -e /srv/semi-e187/app || exit 1test ! -L /srv/semi-e187/app || exit 1sudo ln -s \"$release\" /srv/semi-e187/appsudo systemctl daemon-reloadsudo systemd-analyze verify /etc/systemd/system/semi-e187-*.servicesudo systemctl enable --now semi-e187-backendsudo systemctl start semi-e187-frontendsudo systemctl enable semi-e187-frontendsystemctl is-active semi-e187-backend semi-e187-frontend"
+    },
+    {
+      "index": 196,
+      "type": "p",
+      "text": "兩項服務應為 active，且僅監聽 127.0.0.1。前台 Requires 後端，停止後端可能一併停止前台；恢復時先啟動後端，再明確啟動前台。更新時須核對 requirements/server.txt、etc/gunicorn.conf.py 及 service／drop-in 的 ExecStart、ExecReload，不能只替換程式連結。"
+    },
+    {
+      "index": 197,
+      "type": "p",
+      "text": "10  Nginx、HTTPS 與網路規則"
+    },
+    {
+      "index": 198,
+      "type": "p",
+      "text": "10.1  路由及 TLS 終止方式"
+    },
+    {
+      "index": 199,
+      "type": "p",
+      "text": "先決定 HTTPS 在本機 Nginx 終止，或在客戶閘道終止。兩種方式的 X-Forwarded-Proto 不同：直接 TLS 可由 Nginx 設為 $scheme；前方閘道終止時，僅接受已確認的可信任閘道傳遞原始協定。不得直接相信任意外部用戶端提供的轉送標頭。"
+    },
+    {
+      "index": 200,
+      "type": "p",
+      "text": "測試站完整範例位於 deploy/nginx/semi-e187.conf，內含 lularm.com 與其憑證路徑。它不是 e187.tw 的通用設定，必須先修改網域、憑證及存取規則，不能覆蓋正式機現有設定。"
+    },
+    {
+      "index": 201,
+      "type": "tbl",
+      "text": "Nginx 路由\n目標\n必要處理\n/static/\napp/bakerydemo/collect_static/\n使用 alias 並保留 MIME；不可限制成無法取得登入 JS。\n/media/\nshared/media/ 或 release 的媒體軟連結\n檔案與父目錄存取權正確。\n/account/security/\nhttp://127.0.0.1:8000\n保留 Cookie、CSRF、Host，回應不快取。\n/admin、/django-admin、/api/v2、/images、/documents\nhttp://127.0.0.1:8000\n保留 Host 與受信任協定資訊。\n/api/site-settings/、/sitemap.xml\nhttp://127.0.0.1:8000\n不能誤送至 Nuxt。\n其他，包括 /api/bakery/、/api/esign/\nhttp://127.0.0.1:3100\nNuxt SSR 與同源 API。"
+    },
+    {
+      "index": 202,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 203,
+      "type": "p",
+      "text": "僅適用 Nginx 直接終止 TLS 的代理區塊片段"
+    },
+    {
+      "index": 204,
+      "type": "p",
+      "text": "proxy_set_header Host $host;proxy_set_header X-Real-IP $remote_addr;proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;proxy_set_header X-Forwarded-Proto $scheme;"
+    },
+    {
+      "index": 205,
+      "type": "p",
+      "text": "Nginx 應保留上游完整 CSP 與 nonce；不能用固定 CSP 取代應用程式 nonce。範例採 headers-more 模組整合安全標頭，並對缺少上游標頭的錯誤頁提供保守 fallback。"
+    },
+    {
+      "index": 206,
+      "type": "p",
+      "text": "既有設定先備份；只在 nginx -t 成功後 reload"
+    },
+    {
+      "index": 207,
+      "type": "p",
+      "text": "sudo cp -a /etc/nginx/sites-available/semi-e187 \\  /srv/semi-e187/backups/nginx-before-change.confsudo nginx -tsudo systemctl reload nginx"
+    },
+    {
+      "index": 208,
+      "type": "p",
+      "text": "全新站點需先建立 sites-available 設定並啟用 sites-enabled 連結；備份命令只對已存在的檔案執行。憑證檔與 HTTP→HTTPS 導向完成後，逐一路由驗證。"
+    },
+    {
+      "index": 209,
+      "type": "p",
+      "text": "10.2  IP 白名單與內網 HTTP"
+    },
+    {
+      "index": 210,
+      "type": "p",
+      "text": "管理來源白名單依客戶核准的 CIDR／單一 IP 建立，保留既有 RVP／SSH 管道，變更前備份設定。應分開檢查管理頁面與 /static/account_security/ 的存取，避免登入畫面可開啟但 passkey JS 回覆 403。"
+    },
+    {
+      "index": 211,
+      "type": "p",
+      "text": "內網 HTTP 若只有文字而沒有 CSS，檢查 CSP upgrade-insecure-requests、Network 是否被升級為不可用 HTTPS，以及 static 的檔案權限。本機及特定遠端可能另有 HTTP transport-csp 修訂，須按實際交付清單核對；不能因此移除 HTTPS 安全設定。HTTP 內網 IP 也不等於能使用 Windows Hello。"
+    },
+    {
+      "index": 212,
+      "type": "p",
+      "text": "11  帳號、群組及 Windows Hello"
+    },
+    {
+      "index": 213,
+      "type": "p",
+      "text": "11.1  第一個管理員與後續帳號"
+    },
+    {
+      "index": 214,
+      "type": "p",
+      "text": "第一個管理員由 createsuperuser 互動建立；後續使用者在後台『設定／設置 → 使用者』新增，登入使用 Email（帳號 ID），別名只供顯示。新帳號需指定既有群組或管理員旗標，依核准權限矩陣授權。"
+    },
+    {
+      "index": 215,
+      "type": "p",
+      "text": "群組可設定對象、頁面、圖片、文件、集合的「瀏覽」，以及密碼到期、Windows Hello、網站歷史與久未更新頁面的報表瀏覽。僅有瀏覽時保留原生列表／頁面預覽，修改功能由後端阻擋。使用者所有群組權限採聯集；其他群組若有編輯權限仍可編輯，不由 Developer／Supervisor 名稱強制決定。"
+    },
+    {
+      "index": 216,
+      "type": "tbl",
+      "text": "安全政策\n本版預設\n注意事項\n密碼\n至少 12 字元，含大寫、小寫、數字\n另有相似／常見／純數字檢查與最近 3 次密碼限制。\n密碼效期\n90 天\n個別帳號例外可能由既有設定覆寫，交接時另核對。\n密碼登入失敗\n5 次，冷卻 15 分鐘\n依帳號與帳號／IP 組合限制，不在正式站故意反覆測錯。\nHello 註冊碼\n15 分鐘有效、一次性\n離開產碼頁後不再顯示；到期重新產生。"
+    },
+    {
+      "index": 217,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 218,
+      "type": "p",
+      "text": "11.2  Windows Hello 初始化與驗證"
+    },
+    {
+      "index": 219,
+      "type": "p",
+      "text": "確認 Windows 已設定 Hello PIN 或可用生物辨識；實際瀏覽器可使用公開金鑰驗證。"
+    },
+    {
+      "index": 220,
+      "type": "p",
+      "text": "正式使用固定 HTTPS 網域，例如 https://e187.tw；後端 RP ID=e187.tw、Origin=https://e187.tw。"
+    },
+    {
+      "index": 221,
+      "type": "p",
+      "text": "本機測試固定 http://localhost:8000；不要混用 127.0.0.1、不同 Port 或內網 IP。"
+    },
+    {
+      "index": 222,
+      "type": "p",
+      "text": "管理員新增 Windows Hello 登入帳號，或從 Windows Hello 管理頁為既有帳號產生註冊碼。"
+    },
+    {
+      "index": 223,
+      "type": "p",
+      "text": "使用者在日後會管理網站的 Windows 裝置開啟登入頁，選『註冊 Windows Hello』，輸入 Email 及註冊碼並驗證。"
+    },
+    {
+      "index": 224,
+      "type": "p",
+      "text": "按『註冊 Windows Hello』，由使用者自行在 Windows 安全性視窗確認儲存並輸入 PIN／生物辨識。"
+    },
+    {
+      "index": 225,
+      "type": "p",
+      "text": "完成後登出，再以『使用 Windows Hello 登入』測試。裝置或網域變更時，重新核對註冊及憑證適用範圍。"
+    },
+    {
+      "index": 226,
+      "type": "p",
+      "text": "e187.tw 與 lularm.com 是不同 RP／Origin，不共用註冊結果。還原資料庫也不會把裝置私鑰複製到另一台 Windows 電腦。PIN 為裝置驗證，不是網站帳號密碼。"
+    },
+    {
+      "index": 227,
+      "type": "p",
+      "text": "11.3  選配 Fast-ID"
+    },
+    {
+      "index": 228,
+      "type": "p",
+      "text": "FAST_ID_ENABLED=false 使用系統原生流程。只有取得正式服務資料並完成驗證時才啟用 Fast-ID；需填入 FAST_ID_BASE_URL、TENANT_ID、TENANT_KEY、CLIENT_ID、CLIENT_SECRET、MANAGEMENT_API_TOKEN、RP_ID、ORIGIN 與 TIMEOUT_SECONDS。Base URL 與 Origin 必須是核准的 HTTPS Origin，RP ID 為網域。"
+    },
+    {
+      "index": 229,
+      "type": "p",
+      "text": "變更前保留經測試可用的 Email 密碼管理員；重啟後檢查 check --deploy 與一組註冊／登入流程。失敗時回復原環境檔並重啟後台，不刪除帳號或現有憑證來嘗試修復。"
+    },
+    {
+      "index": 230,
+      "type": "p",
+      "text": "程式依據：account_security/validators.py、checks.py；settings/base.py、production.py；account_security/forms.py。"
+    },
+    {
+      "index": 231,
+      "type": "p",
+      "text": "12  電子證書 API 設定"
+    },
+    {
+      "index": 232,
+      "type": "p",
+      "text": "12.1  正式 API 與防火牆"
+    },
+    {
+      "index": 233,
+      "type": "p",
+      "text": "外部 API 為 GET /api/v1/external/certificates，以 X-API-Key 驗證。Nuxt 對外提供同源 /api/esign/certificates；瀏覽器不能持有外部金鑰。"
+    },
+    {
+      "index": 234,
+      "type": "p",
+      "text": "取得核准 API Origin、Key 與允許的伺服器來源 IP。不要把 API 路徑重複放入 Base URL。"
+    },
+    {
+      "index": 235,
+      "type": "p",
+      "text": "從 Nuxt 主機確認 DNS、路由與 API 連接埠可達；只允許核准的 Nuxt 後端主機存取。"
+    },
+    {
+      "index": 236,
+      "type": "p",
+      "text": "將正式 runtime 私有參數填入 frontend.env，重啟 semi-e187-frontend。"
+    },
+    {
+      "index": 237,
+      "type": "p",
+      "text": "呼叫同源 /api/esign/certificates，並開啟 /zh-tw/compliance-registry/ 檢查資料、查詢與詳細內容。"
+    },
+    {
+      "index": 238,
+      "type": "p",
+      "text": "現有程式外部請求逾時為 10 秒。API Key 未設定、API 回覆 401／403、網路逾時與成功但空清單應分別診斷，不以假證書替代正式資料。五種狀態由 API 回傳 status 決定，不再由前台日期覆寫。"
+    },
+    {
+      "index": 239,
+      "type": "tbl",
+      "text": "狀態\nAPI 意義\nPENDING\n待處理\nVALID\n證書有效，且尚未到期\nEXPIRED\n證書已超過有效期限\nSUSPENDED\n證書已暫停使用\nREVOKED\n證書已作廢，無法再使用"
+    },
+    {
+      "index": 240,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 241,
+      "type": "p",
+      "text": "不同交付版本的中文標籤可能仍為簡稱；本機未提交的文字調整不視為主分支已發布。到期日與暫停／作廢的判斷由來源 API 負責。"
+    },
+    {
+      "index": 242,
+      "type": "p",
+      "text": "12.2  本機 Mock 驗證"
+    },
+    {
+      "index": 243,
+      "type": "p",
+      "text": "另開 PowerShell 視窗 C"
+    },
+    {
+      "index": 244,
+      "type": "p",
+      "text": "cd D:\\SEMI187\\bakerydemo\\nuxt-bakery-demonpm run mock:esign"
+    },
+    {
+      "index": 245,
+      "type": "p",
+      "text": "視窗 B 停止既有 Nuxt 後執行，避免占用同一個 3100 埠"
+    },
+    {
+      "index": 246,
+      "type": "p",
+      "text": "npm run dev:mock"
+    },
+    {
+      "index": 247,
+      "type": "p",
+      "text": ".env.mock 使用 127.0.0.1:8011 與公開測試 Key local-esign-test-key。Mock 僅限本機假資料，不驗證正式 API Key、內網路由或實際證書；正式環境不可使用。"
+    },
+    {
+      "index": 248,
+      "type": "p",
+      "text": "程式依據：nuxt-bakery-demo/server/utils/esign-certificates.ts；server/api/esign/certificates.get.ts；.env.mock。"
+    },
+    {
+      "index": 249,
+      "type": "p",
+      "text": "13  驗證與交接檢查"
+    },
+    {
+      "index": 250,
+      "type": "p",
+      "text": "13.1  命令檢查"
+    },
+    {
+      "index": 251,
+      "type": "p",
+      "text": "systemctl is-active postgresql redis-server nginx \\  semi-e187-backend semi-e187-frontendsudo nginx -tcurl -fsS -o /dev/null -w '%{http_code}\\n' https://e187.tw/en/curl -fsS -o /dev/null -w '%{http_code}\\n' https://e187.tw/zh-tw/curl -fsS 'https://e187.tw/api/site-settings/?locale=zh-hant'curl -fsS 'https://e187.tw/api/bakery/home?locale=zh-tw' "
+    },
+    {
+      "index": 252,
+      "type": "p",
+      "text": "切換後的公開靜態資源驗收；從既有授權來源執行"
+    },
+    {
+      "index": 253,
+      "type": "p",
+      "text": "sudo python3 /srv/semi-e187/app/deploy/verify_static_assets.py \\  --release /srv/semi-e187/app --reader www-data \\  --base-url https://e187.tw --all-filescurl -fsS -o /dev/null -w '%{http_code}\\n' https://e187.tw/admin/login/"
+    },
+    {
+      "index": 254,
+      "type": "p",
+      "text": "測試站將網域改為 lularm.com；不要更動既有 IP 白名單只為讓驗收通過。CSS 必須為 text/css，JS 為 JavaScript MIME，403／HTML 錯誤頁或內容雜湊不符均視為未通過。"
+    },
+    {
+      "index": 255,
+      "type": "p",
+      "text": "公開 API 預期為 200 並含正確資料。登入入口可有預期導向；請檢查最終頁面。憑證查詢須在設定完成後另驗證，不能用其他頁面正常推定其已可用。"
+    },
+    {
+      "index": 256,
+      "type": "p",
+      "text": "13.2  瀏覽器驗收"
+    },
+    {
+      "index": 257,
+      "type": "p",
+      "text": "中英文首頁、導覽子選單、聯絡資料與頁尾均可讀取；切換語系後內容仍對應。"
+    },
+    {
+      "index": 258,
+      "type": "p",
+      "text": "認識標準、導入資源、驗證與合規、案例與生態、網站導覽及合規查詢路由正常。"
+    },
+    {
+      "index": 259,
+      "type": "p",
+      "text": "CSS／JavaScript／圖片回應 200，Content-Type 正確，沒有被升級到不可用 HTTPS 或被白名單擋住。"
+    },
+    {
+      "index": 260,
+      "type": "p",
+      "text": "後台 Email 登入、登出、密碼變更與 Windows Hello 註冊／登入正常。"
+    },
+    {
+      "index": 261,
+      "type": "p",
+      "text": "以指定測試內容確認草稿與發布差異；前台只讀已發布內容。驗收後移除或回復測試內容。"
+    },
+    {
+      "index": 262,
+      "type": "p",
+      "text": "證書成功、空清單、來源失敗三種情境的顯示可區分；畫面不暴露 API Key。"
+    },
+    {
+      "index": 263,
+      "type": "p",
+      "text": "13.3  程式與測試"
+    },
+    {
+      "index": 264,
+      "type": "p",
+      "text": "獨立 PowerShell 測試工作階段；不要沿用為正式服務設定"
+    },
+    {
+      "index": 265,
+      "type": "p",
+      "text": "$env:DJANGO_SETTINGS_MODULE='bakerydemo.settings.test'$env:DATABASE_URL='sqlite:///:memory:'$env:PYTHONUTF8='1'.\\.venv\\Scripts\\python.exe manage.py testRemove-Item Env:DJANGO_SETTINGS_MODULERemove-Item Env:DATABASE_URL"
+    },
+    {
+      "index": 266,
+      "type": "p",
+      "text": "cd nuxt-bakery-demonpm testnpm run typechecknpm run build# 僅在本次範圍需要時再跑完整整合測試npm run test:integration"
+    },
+    {
+      "index": 267,
+      "type": "p",
+      "text": "測試必須使用此次實際交付的版本，保存總數、通過、略過及失敗原因。本手冊的指令已做語法與流程核對，仍需在目標 OS、套件、設定及實際資料組合完成安裝驗收；既有環境的測試紀錄不能代替新主機的實際驗收。"
+    },
+    {
+      "index": 268,
+      "type": "p",
+      "text": "14  備份、移轉與還原"
+    },
+    {
+      "index": 269,
+      "type": "p",
+      "text": "本章分成 PostgreSQL 伺服器與 Windows SQLite 兩條流程。完整備份須同時包含資料庫、原始媒體、實際交付程式、設定與版本證據；schema-only 不能還原完整網站。範例以專用 SEMI E187 主機為準，共用主機須由維運人員先列出核准的設定範圍。"
+    },
+    {
+      "index": 270,
+      "type": "p",
+      "text": "14.1  PostgreSQL 完整備份"
+    },
+    {
+      "index": 271,
+      "type": "tbl",
+      "text": "備份檔案\n必須保存的內容\n核對重點\ndatabase-full.dump\n完整網站資料、資料表、序號及 migration 狀態\npg_restore --list 成功；仍須另做實際還原\nmedia.tar.gz\nshared/media 的原始圖片、文件、頭像與路徑\n不可只有縮圖；與資料庫使用相同停寫時間點\nconfig.tar.gz\n系統 env、Nginx、服務單元／drop-in、客戶設定與防護工具\n含機密，限制存取；還原前先核對\nrelease-source.tar.gz\n實際來源、鎖定檔、補丁與 Nuxt .output\n保留 .output/server/node_modules；不是只有 Git main\n版本及校驗檔\npip freeze、工具版本、release 路徑及 SHA256SUMS\n來源／目標使用相容版本，校驗碼一致\nTLS 憑證另包\n憑證鏈、私鑰及續期必要資料，或外部閘道交接紀錄\n加密保管，不能遺失軟連結所指向的實體私鑰"
+    },
+    {
+      "index": 272,
+      "type": "p",
+      "text": "以下為停機一致性備份：所有 Bash 區塊在同一個 root 工作階段執行。先通知維護並確認沒有匯入、排程或其他資料寫入；若需要不停機及時間點回復，須另設計 PostgreSQL WAL／儲存快照流程。不要把下列互動密碼流程直接放入排程。"
+    },
+    {
+      "index": 273,
+      "type": "p",
+      "text": "建立唯一備份目錄，確認來源與工具版本。資料庫名稱及帳號必須取自實際設定，不能把範例 semie187 套到另一個資料庫。"
+    },
+    {
+      "index": 274,
+      "type": "p",
+      "text": "sudo -iset -euo pipefailumask 077stamp=$(date -u +%Y%m%dT%H%M%SZ)backup_dir=/srv/semi-e187/backups/full-$stamptest ! -e \"$backup_dir\"install -d -m 0700 \"$backup_dir\"active_release=$(readlink -f /srv/semi-e187/app)test -f \"$active_release/manage.py\"PG_BIN=/usr/lib/postgresql/18/binexport PGHOST=127.0.0.1 PGPORT=5432read -r -p '來源資料庫名稱：' PGDATABASEread -r -p '來源資料庫帳號：' PGUSERexport PGDATABASE PGUSERread -r -s -p '資料庫密碼：' PGPASSWORD; printf '\\n'export PGPASSWORD\"$PG_BIN/pg_dump\" --version\"$PG_BIN/psql\" -X --no-password -c \\"
+    },
+    {
+      "index": 275,
+      "type": "p",
+      "text": "  'SELECT current_database(), current_user, version();'du -sh /srv/semi-e187/shared/media \"$active_release\"df -h /srv/semi-e187/backups"
+    },
+    {
+      "index": 276,
+      "type": "p",
+      "text": "停止前後台並匯出資料。事前應確認兩者正在服務；備份失敗時可先依本節最後的啟動命令恢復原站，因本流程不改寫來源資料。"
+    },
+    {
+      "index": 277,
+      "type": "p",
+      "text": "systemctl is-active --quiet semi-e187-backendsystemctl is-active --quiet semi-e187-frontendsystemctl stop semi-e187-frontend semi-e187-backend\"$PG_BIN/pg_dump\" --no-password --format=custom \\  --file=\"$backup_dir/database-full.dump\" --dbname=\"$PGDATABASE\"\"$PG_BIN/pg_restore\" --list \"$backup_dir/database-full.dump\" \\  > \"$backup_dir/archive-list.txt\"tar -czpf \"$backup_dir/media.tar.gz\" \\  -C /srv/semi-e187/shared media"
+    },
+    {
+      "index": 278,
+      "type": "p",
+      "text": "保存本系統設定。專用主機範例包含完整 Nginx 設定；共用主機應改成核准的 site／map／geo／module 相依清單，避免混入其他專案機密。"
+    },
+    {
+      "index": 279,
+      "type": "p",
+      "text": "config_items=(etc/semi-e187 etc/nginx)for item in /etc/systemd/system/semi-e187-*.service \\  /etc/systemd/system/semi-e187-*.service.d \\  /srv/semi-e187/shared/settings /srv/semi-e187/shared/tools; do  if [[ -e \"$item\" || -L \"$item\" ]]; then    config_items+=(\"${item#/}\")  fidonetar -czpf \"$backup_dir/config.tar.gz\" -C / \"${config_items[@]}\"tar -tzf \"$backup_dir/config.tar.gz\" > \"$backup_dir/config-list.txt\""
+    },
+    {
+      "index": 280,
+      "type": "p",
+      "text": "保存實際程式與版本。來源包保留 Nuxt 建置成品內的 runtime 依賴，只排除開發用 node_modules、venv、資料與獨立備份的 env。不得用 Git archive 取代含核准補丁的現行程式。"
+    },
+    {
+      "index": 281,
+      "type": "p",
+      "text": "tar -czpf \"$backup_dir/release-source.tar.gz\" \\  --exclude='./.venv' --exclude='./.git' --exclude='./.codex-tmp' \\  --exclude='./node_modules' \\  --exclude='./nuxt-bakery-demo/node_modules' \\  --exclude='./nuxt-bakery-demo/.nuxt' \\  --exclude='./bakerydemo/collect_static' \\  --exclude='./bakerydemo/media' --exclude='./.env' \\  --exclude='./nuxt-bakery-demo/.env*' \\  -C \"$active_release\" .\"$active_release/.venv/bin/python\" -m pip freeze \\  > \"$backup_dir/requirements-resolved.txt\"{  printf 'release=%s\\n' \"$active_release\"  cat /etc/os-release  \"$active_release/.venv/bin/python\" --version  node --version  \"$PG_BIN/pg_dump\" --version  redis-server --version"
+    },
+    {
+      "index": 282,
+      "type": "p",
+      "text": "} > \"$backup_dir/version.txt\"systemctl cat semi-e187-backend semi-e187-frontend \\  > \"$backup_dir/services.txt\""
+    },
+    {
+      "index": 283,
+      "type": "p",
+      "text": "另存 TLS 材料。使用 Certbot 時輸入實際憑證名稱（可能不是網域本身）；採外部閘道或自訂 TLS 時，改依該憑證管理流程備份私鑰、憑證鏈及續期方式。"
+    },
+    {
+      "index": 284,
+      "type": "p",
+      "text": "read -r -p 'Certbot 憑證名稱；未使用則留空：' cert_nameif [[ -n \"$cert_name\" ]]; then  [[ \"$cert_name\" =~ ^[A-Za-z0-9.-]+$ ]]  test -d \"/etc/letsencrypt/live/$cert_name\"  tls_items=(\"live/$cert_name\" \"archive/$cert_name\" \\    \"renewal/$cert_name.conf\")  for item in accounts renewal-hooks; do    test ! -d \"/etc/letsencrypt/$item\" || tls_items+=(\"$item\")  done  tar -czpf \"$backup_dir/tls-private.tar.gz\" \\    -C /etc/letsencrypt \"${tls_items[@]}\"fi"
+    },
+    {
+      "index": 285,
+      "type": "p",
+      "text": "產生校驗清單並恢復服務。若任何檢查失敗，先保留不完整備份供診斷，不能標記為可還原；恢復原站後另建新的備份目錄重做。"
+    },
+    {
+      "index": 286,
+      "type": "p",
+      "text": "test -s \"$backup_dir/database-full.dump\"tar -tzf \"$backup_dir/media.tar.gz\" >/dev/nulltar -tzf \"$backup_dir/release-source.tar.gz\" >/dev/null(  cd \"$backup_dir\"  find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -print0 \\    | sort -z | xargs -0 sha256sum > SHA256SUMS.txt  sha256sum -c SHA256SUMS.txt)unset PGPASSWORDsystemctl start semi-e187-backendsystemctl is-active --quiet semi-e187-backendsystemctl start semi-e187-frontendsystemctl is-active semi-e187-backend semi-e187-frontendcurl -fsS -o /dev/null https://e187.tw/admin/login/exit"
+    },
+    {
+      "index": 287,
+      "type": "p",
+      "text": "將上述 e187.tw 改為實際網域；受白名單保護的頁面，從既有核准來源驗證。備份包含帳號雜湊與機密設定，應加密並另存離機副本。建議依核准 RPO／RTO 訂定每日備份及更新前備份，並保留至少一組已成功還原驗證的版本；實際份數與保留期限由委託方確認。"
+    },
+    {
+      "index": 288,
+      "type": "p",
+      "text": "選用 GPG 的加密交付範例；新工作階段，路徑改為當次目錄"
+    },
+    {
+      "index": 289,
+      "type": "p",
+      "text": "sudo -iumask 077backup_dir=/srv/semi-e187/backups/full-REPLACE_TIMESTAMPtest -f \"$backup_dir/SHA256SUMS.txt\"test ! -e \"$backup_dir.tar.gz.gpg\"tar -czf \"$backup_dir.tar.gz\" -C \"$(dirname \"$backup_dir\")\" \\  \"$(basename \"$backup_dir\")\"gpg --symmetric --cipher-algo AES256 \\  --output \"$backup_dir.tar.gz.gpg\" \"$backup_dir.tar.gz\"sha256sum \"$backup_dir.tar.gz.gpg\"exit"
+    },
+    {
+      "index": 290,
+      "type": "p",
+      "text": "加密密語透過受控管道另外交付，不與備份放在同一位置。加密完成仍應保留已核准的可用副本；本流程不自動刪除任何舊備份。pg_dump 只涵蓋單一資料庫，應用角色在還原主機重建，cluster 層級角色／tablespace 另記錄。"
+    },
+    {
+      "index": 291,
+      "type": "p",
+      "text": "14.2  PostgreSQL 還原至新主機"
+    },
+    {
+      "index": 292,
+      "type": "p",
+      "text": "本節用於新的空白還原主機；同機演練只能使用新的資料庫、release、媒體路徑及獨立埠，不套用下列全站設定安裝步驟。先完成第 3、7 章的 OS、Python／Node、PostgreSQL 18、Redis、Nginx 及 deploy 角色，跳過空白網站 migrate／初始化／另建管理員。所有 Bash 區塊沿用同一個 root 工作階段。"
+    },
+    {
+      "index": 293,
+      "type": "p",
+      "text": "取得完整備份並校驗。若為 GPG 包，先互動解密、檢視 tar 清單，再解壓到受控目錄；以下 backup_dir 指向已解密的完整備份目錄。"
+    },
+    {
+      "index": 294,
+      "type": "p",
+      "text": "sudo -iset -euo pipefailumask 077backup_dir=/srv/semi-e187/backups/full-REPLACE_TIMESTAMPtest -f \"$backup_dir/SHA256SUMS.txt\"(cd \"$backup_dir\" && sha256sum -c SHA256SUMS.txt)tar -tzf \"$backup_dir/release-source.tar.gz\" | head -n 20 || truestamp=$(date -u +%Y%m%dT%H%M%SZ)restore_work=/srv/semi-e187/backups/restore-$stampcandidate=/srv/semi-e187/releases/restore-$stampnew_media=/srv/semi-e187/shared/media-restore-$stamptest ! -e \"$restore_work\"; test ! -e \"$candidate\"test ! -e \"$new_media\"install -d -m 0700 \"$restore_work\"install -d -m 0755 -o deploy -g deploy \"$candidate\"# 只在新主機執行：若有運行中的原站，停止並重新確認目標if systemctl is-active --quiet semi-e187-backend; then exit 1; fiif systemctl is-active --quiet semi-e187-frontend; then exit 1; fi"
+    },
+    {
+      "index": 295,
+      "type": "p",
+      "text": "備份來源須可信，先核對清單沒有不預期的絕對路徑或上層路徑。查看 version.txt、services.txt 與 requirements-resolved.txt，備妥同版或經驗證相容的 Python／Node／PG client。不要把升級 OS、WSGI 或資料庫主版混入資料還原。"
+    },
+    {
+      "index": 296,
+      "type": "p",
+      "text": "建立全新的 UTF-8 資料庫並完整還原。PGUSER 是已由第 7 章準備好的應用角色；目標名稱每次唯一，禁止指向現行服務資料庫。"
+    },
+    {
+      "index": 297,
+      "type": "p",
+      "text": "PG_BIN=/usr/lib/postgresql/18/binexport PGHOST=127.0.0.1 PGPORT=5432read -r -p '目標應用資料庫角色：' PGUSERexport PGUSERrestore_db=semie187_restore_$stampsudo -u postgres \"$PG_BIN/createdb\" --template=template0 \\  --encoding=UTF8 --owner=\"$PGUSER\" \"$restore_db\"export PGDATABASE=\"$restore_db\"read -r -s -p '目標角色密碼：' PGPASSWORD; printf '\\n'export PGPASSWORD\"$PG_BIN/pg_restore\" --no-password --no-owner --no-privileges \\  --single-transaction --exit-on-error --dbname=\"$PGDATABASE\" \\  \"$backup_dir/database-full.dump\"\"$PG_BIN/psql\" -X --no-password -c \\  'SELECT current_database(), current_user;'\"$PG_BIN/psql\" -X --no-password -c \\  \"SELECT COUNT(*) FROM pg_tables WHERE schemaname='public';\"unset PGPASSWORD"
+    },
+    {
+      "index": 298,
+      "type": "p",
+      "text": "此處不用 --clean／DROP，也不先 migrate 產生另一批框架資料。還原錯誤時停止，保留日誌與失敗的新資料庫；排除問題後使用另一個新名稱再做，不覆蓋原資料庫。"
+    },
+    {
+      "index": 299,
+      "type": "p",
+      "text": "還原程式與原始媒體到新的位置，保留舊資料。以下只變更本次新建目錄的擁有者；媒體保留原存取模式，不整批 chmod 644。"
+    },
+    {
+      "index": 300,
+      "type": "p",
+      "text": "tar -xzpf \"$backup_dir/release-source.tar.gz\" \\  --no-same-owner -C \"$candidate\"test -f \"$candidate/manage.py\"tar -xzpf \"$backup_dir/media.tar.gz\" --no-same-owner \\  -C \"$restore_work\"mv -T \"$restore_work/media\" \"$new_media\"chown -R deploy:deploy \"$candidate\" \"$new_media\"test ! -e \"$candidate/bakerydemo/media\"test ! -L \"$candidate/bakerydemo/media\"sudo -u deploy ln -s \"$new_media\" \"$candidate/bakerydemo/media\"install -o deploy -g deploy -m 0640 \\  \"$backup_dir/requirements-resolved.txt\" \\  \"$candidate/requirements-restored.txt\"sudo -u deploy python3 -m venv \"$candidate/.venv\"sudo -u deploy \"$candidate/.venv/bin/python\" -m pip install \\  -r \"$candidate/requirements-restored.txt\"sudo -u deploy \"$candidate/.venv/bin/python\" -m pip check"
+    },
+    {
+      "index": 301,
+      "type": "p",
+      "text": "上例 python3 必須與版本紀錄相容，不一定是目標主機的預設版本。若備份含可用的 Nuxt .output，先以記錄的 Node 驗證；需重新建置時才依原 package-lock 執行 npm ci、typecheck、build。不可刪掉 .output/server/node_modules，也不能用目前 main 的 requirements 取代備份版本。"
+    },
+    {
+      "index": 302,
+      "type": "p",
+      "text": "將設定先解到暫存目錄檢閱，再安裝到新主機。保留原 Django Secret Key、客戶設定模組、單元／drop-in 與防護工具；只有 DB 連線及實際環境差異依核准資料調整。"
+    },
+    {
+      "index": 303,
+      "type": "p",
+      "text": "install -d -m 0700 \"$restore_work/config\"tar -xzpf \"$backup_dir/config.tar.gz\" \\  -C \"$restore_work/config\"config_root=$restore_work/configtest -f \"$config_root/etc/semi-e187/backend.env\"test -f \"$config_root/etc/semi-e187/frontend.env\"# 先核對以上 env、服務及 Nginx；只適用新的專用還原主機install -d -m 0750 -o root -g deploy /etc/semi-e187cp -a \"$config_root/etc/semi-e187/.\" /etc/semi-e187/chown root:deploy /etc/semi-e187/*.envchmod 0640 /etc/semi-e187/*.envsudoedit /etc/semi-e187/backend.env# 將 DATABASE_URL 改成剛才的 restore_db；密碼須 URL 編碼printf '新的資料庫名稱：%s\\n' \"$restore_db\"sudoedit /etc/semi-e187/frontend.env# 核對 CMS Origin、外部 API 及目標網域，不直接沿用錯誤主機"
+    },
+    {
+      "index": 304,
+      "type": "p",
+      "text": "for item in settings tools; do  source_dir=\"$config_root/srv/semi-e187/shared/$item\"  if [[ -d \"$source_dir\" ]]; then    target_dir=\"/srv/semi-e187/shared/$item\"    test ! -e \"$target_dir\" || mv -T \"$target_dir\" \\      \"$target_dir.before-$stamp\"    cp -a \"$source_dir\" \"$target_dir\"  fidonefor name in semi-e187-backend semi-e187-frontend; do  source_unit=\"$config_root/etc/systemd/system/$name.service\"  test -f \"$source_unit\"  install -o root -g root -m 0644 \"$source_unit\" \\    \"/etc/systemd/system/$name.service\"  unit_dir=\"/etc/systemd/system/$name.service.d\"  test ! -d \"$unit_dir\" || mv -T \"$unit_dir\" \"$unit_dir.before-$stamp\"  if [[ -d \"$config_root$unit_dir\" ]]; then    cp -a \"$config_root$unit_dir\" \"$unit_dir\""
+    },
+    {
+      "index": 305,
+      "type": "p",
+      "text": "  fidone"
+    },
+    {
+      "index": 306,
+      "type": "p",
+      "text": "若還原的 local.py 或 shared/settings 固定指定 MEDIA_ROOT，將新機上的該設定改為本次 new_media 的實際路徑；預設的 release/bakerydemo/media 則使用前述軟連結。第 6 步會同時檢查資料庫與媒體目標，不符時先修正新機設定再繼續。還原時核對同一交付版的 requirements/server.txt、Gunicorn 設定及啟動單元；載入正確環境檔後先執行 gunicorn --check-config，再啟動及驗證 HTTP。Windows Hello 須保留原 RP／Origin 與可用裝置；改網域時安排重新註冊，不能靠資料庫搬移私鑰或 PIN。"
+    },
+    {
+      "index": 307,
+      "type": "p",
+      "text": "還原本機 Nginx／TLS 並核對路由。只在新的專用還原主機使用整份 Nginx 設定；共用主機改由管理員逐一合併核准檔案。"
+    },
+    {
+      "index": 308,
+      "type": "p",
+      "text": "test -d \"$config_root/etc/nginx\"test ! -e /etc/nginx || mv -T /etc/nginx \"/etc/nginx.before-$stamp\"cp -a \"$config_root/etc/nginx\" /etc/nginxif [[ -f \"$backup_dir/tls-private.tar.gz\" ]]; then  install -d -m 0700 \"$restore_work/tls\"  tar -xzpf \"$backup_dir/tls-private.tar.gz\" -C \"$restore_work/tls\"  install -d -m 0700 /etc/letsencrypt  cp -a \"$restore_work/tls/.\" /etc/letsencrypt/fi# 自訂憑證／閘道 TLS 另按其核准流程還原，不關閉憑證驗證sudoedit /etc/nginx/sites-available/semi-e187# /media/ 的 alias 改為本次 new_media 的實際路徑並保留尾斜線# 核對網域、證書實體路徑、Host、轉送協定與白名單nginx -t"
+    },
+    {
+      "index": 309,
+      "type": "p",
+      "text": "正式 DNS 尚未切換時，Nuxt 的 CMS Origin 也必須指向還原主機，不能只讓瀏覽器看到新主機、SSR 卻向舊站讀資料。直接在新機終止 TLS 的範例，可先備份並編輯此新機的 hosts；此操作不修改公開 DNS。若由外部閘道終止 TLS，請由網管建立對應的驗收路由。"
+    },
+    {
+      "index": 310,
+      "type": "p",
+      "text": "cp -a /etc/hosts \"$restore_work/hosts.before\"sudoedit /etc/hosts# 僅在這台新還原主機加入實際網域，例如：# 127.0.0.1 e187.tw www.e187.twgetent ahostsv4 e187.tw# 確認解析至新機，並核對 frontend.env 的 NUXT_BAKERY_BASE_URL# 驗收／正式 DNS 切換後，依核准網路設計移除此暫時覆寫"
+    },
+    {
+      "index": 311,
+      "type": "p",
+      "text": "明確載入新目標的設定，先驗證實際 DB 再做 migration 與 static。表／欄位數必須對照同一備份版本；本版清理後的結構為 72 表、509 欄位、123 外鍵，其他舊版不能硬套此數字。"
+    },
+    {
+      "index": 312,
+      "type": "p",
+      "text": "set -a. /etc/semi-e187/backend.envset +aexport PYTHONPATH=\"$candidate:/srv/semi-e187/shared/settings:${PYTHONPATH:-}\"# 若 Unit／drop-in 額外覆寫設定模組，先設為相同的核准值cd \"$candidate\"# 先檢查實際連線目標；不同資料庫就停止，不執行 migrationexport E187_RESTORE_DB=\"$restore_db\" E187_RESTORE_MEDIA=\"$new_media\".venv/bin/python - <<'PY'import os,djangofrom pathlib import Pathdjango.setup()from django.conf import settingsfrom django.db import connectionwith connection.cursor() as c:    c.execute(\"SELECT current_database()\")    actual=c.fetchone()[0]assert actual==os.environ[\"E187_RESTORE_DB\"],\"還原目標不符\""
+    },
+    {
+      "index": 313,
+      "type": "p",
+      "text": "media_target=Path(os.environ[\"E187_RESTORE_MEDIA\"]).resolve()assert Path(settings.MEDIA_ROOT).resolve()==media_target,\"媒體目標不符\"print(actual)PY.venv/bin/python manage.py check.venv/bin/python manage.py migrate --plan# 僅在計畫與交付版本相符且已核對後執行.venv/bin/python manage.py migrate --noinput.venv/bin/python manage.py collectstatic --noinput.venv/bin/python manage.py check --deployfind bakerydemo/collect_static -type d -exec chmod 0755 {} +find bakerydemo/collect_static -type f -exec chmod 0644 {} +python3 deploy/verify_static_assets.py \\  --release \"$candidate\" --reader www-data"
+    },
+    {
+      "index": 314,
+      "type": "p",
+      "text": "建立新主機的 app 連結並啟動。既有 app 不應在本節被覆寫；遇到已存在路徑，改走第 15 章受控切換。"
+    },
+    {
+      "index": 315,
+      "type": "p",
+      "text": "test ! -e /srv/semi-e187/app; test ! -L /srv/semi-e187/appln -s \"$candidate\" /srv/semi-e187/appsystemctl daemon-reloadsystemd-analyze verify /etc/systemd/system/semi-e187-*.servicesystemctl enable --now postgresql redis-serversystemctl start semi-e187-backendsystemctl is-active --quiet semi-e187-backendsystemctl start semi-e187-frontendnginx -tsystemctl reload nginxsystemctl is-active postgresql redis-server nginx \\  semi-e187-backend semi-e187-frontendexit"
+    },
+    {
+      "index": 316,
+      "type": "p",
+      "text": "完成第 14.4 節驗收後才安排正式 DNS／閘道切換；失敗時保持新環境隔離，原主機與原資料庫不受本節操作影響。原站同機回復需另以維護窗口還原原 env、服務設定與 previous 程式連結，不能只回復程式而沿用已改過的資料庫。"
+    },
+    {
+      "index": 317,
+      "type": "p",
+      "text": "14.3  Windows SQLite 備份與還原"
+    },
+    {
+      "index": 318,
+      "type": "p",
+      "text": "先在視窗 A、B 以 Ctrl+C 停止 Django、Nuxt，並關閉其他寫入 SQLite 的程序。SQLite 只用於本機驗證；若 DATABASE_URL 指向 PostgreSQL，不使用本節檔案備份方式。確認開發設定的 MEDIA_ROOT 與 .env 的資料庫檔案實際路徑。"
+    },
+    {
+      "index": 319,
+      "type": "p",
+      "text": "PowerShell：備份至新目錄；包含一致的 SQLite 快照"
+    },
+    {
+      "index": 320,
+      "type": "p",
+      "text": "$ErrorActionPreference = 'Stop'$root = 'D:\\SEMI187\\bakerydemo'$python = Join-Path $root '.venv\\Scripts\\python.exe'$dbFile = Join-Path $root 'bakerydemodb'$media = Join-Path $root 'bakerydemo\\media'$stamp = Get-Date -Format 'yyyyMMddTHHmmss'$dest = \"D:\\SEMI187\\backups\\sqlite-$stamp\"if (Test-Path -LiteralPath $dest) { throw '備份目錄已存在' }New-Item -ItemType Directory -Path $dest | Out-Null$backupCode = @'import sqlite3,sysfrom pathlib import Pathsrc_path=Path(sys.argv[1]).resolve()if not src_path.is_file(): raise SystemExit(\"來源不存在\")src=sqlite3.connect(src_path.as_uri()+\"?mode=ro\",uri=True)dst=sqlite3.connect(sys.argv[2])src.backup(dst)assert dst.execute(\"PRAGMA integrity_check\").fetchone()[0]==\"ok\""
+    },
+    {
+      "index": 321,
+      "type": "p",
+      "text": "dst.close();src.close()'@$backupCode | & $python - $dbFile (Join-Path $dest 'database.sqlite3')if ($LASTEXITCODE -ne 0) { throw 'SQLite 備份檢查失敗' }if (Test-Path -LiteralPath $media) {  Copy-Item -LiteralPath $media -Destination (Join-Path $dest 'media') -Recurse} else {  New-Item -ItemType Directory -Path (Join-Path $dest 'media') | Out-Null}foreach ($pair in @(@('.env','backend.env'),  @('nuxt-bakery-demo\\.env','frontend.env'),  @('bakerydemo\\settings\\local.py','local-settings.py'))) {  $path = Join-Path $root $pair[0]  if (Test-Path -LiteralPath $path) {    Copy-Item -LiteralPath $path -Destination (Join-Path $dest $pair[1])  }}$sourceZip = Read-Host '相符核准來源 ZIP 的完整路徑'"
+    },
+    {
+      "index": 322,
+      "type": "p",
+      "text": "Copy-Item -LiteralPath $sourceZip -Destination (Join-Path $dest 'release-source.zip')& $python -m pip freeze | Set-Content (Join-Path $dest 'requirements-resolved.txt') -Encoding utf8Get-ChildItem -LiteralPath $dest -Recurse -File |  Where-Object { $_.FullName -ne (Join-Path $dest 'SHA256SUMS.csv') } |  Get-FileHash -Algorithm SHA256 |  Select-Object @{Name='RelativePath';Expression={    $_.Path.Substring($dest.Length + 1)}},Hash |  Export-Csv (Join-Path $dest 'SHA256SUMS.csv') -NoTypeInformation -Encoding utf8Write-Output $dest"
+    },
+    {
+      "index": 323,
+      "type": "p",
+      "text": "核准來源 ZIP 必須包含當次實際程式及補丁，根目錄可找到 manage.py，且不夾帶 .env、資料庫、media、venv 或開發 node_modules。保存 Python／Node 版本與來源 manifest；備份內 env 與資料庫有機密，須限制存取並加密離機保管。"
+    },
+    {
+      "index": 324,
+      "type": "p",
+      "text": "PowerShell：先校驗，再還原到全新的工作區"
+    },
+    {
+      "index": 325,
+      "type": "p",
+      "text": "$ErrorActionPreference = 'Stop'$backup = 'D:\\SEMI187\\backups\\sqlite-REPLACE_TIMESTAMP'Import-Csv (Join-Path $backup 'SHA256SUMS.csv') | ForEach-Object {  $p = Join-Path $backup $_.RelativePath  if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne $_.Hash) {    throw \"校驗失敗：$p\"  }}$stamp = Get-Date -Format 'yyyyMMddTHHmmss'$restoreRoot = \"D:\\SEMI187\\restore-$stamp\\bakerydemo\"if (Test-Path -LiteralPath $restoreRoot) { throw '目標已存在' }Expand-Archive -LiteralPath (Join-Path $backup 'release-source.zip') `  -DestinationPath $restoreRootif (-not (Test-Path (Join-Path $restoreRoot 'manage.py'))) {  throw '請核對來源包外層目錄，將 restoreRoot 指向 manage.py 所在位置'}Copy-Item -LiteralPath (Join-Path $backup 'database.sqlite3') `  -Destination (Join-Path $restoreRoot 'bakerydemodb')"
+    },
+    {
+      "index": 326,
+      "type": "p",
+      "text": "Copy-Item -LiteralPath (Join-Path $backup 'media') `  -Destination (Join-Path $restoreRoot 'bakerydemo\\media') -RecurseCopy-Item -LiteralPath (Join-Path $backup 'backend.env') `  -Destination (Join-Path $restoreRoot '.env')if (Test-Path (Join-Path $backup 'frontend.env')) {  Copy-Item -LiteralPath (Join-Path $backup 'frontend.env') `    -Destination (Join-Path $restoreRoot 'nuxt-bakery-demo\\.env')}if (Test-Path (Join-Path $backup 'local-settings.py')) {  Copy-Item -LiteralPath (Join-Path $backup 'local-settings.py') `    -Destination (Join-Path $restoreRoot 'bakerydemo\\settings\\local.py')}Set-Location $restoreRootpy -3.12 -m venv .venv$python = Join-Path $restoreRoot '.venv\\Scripts\\python.exe'& $python -m pip install -r (Join-Path $backup 'requirements-resolved.txt')if ($LASTEXITCODE -ne 0) { throw '套件還原失敗，請核對原 Python 版本' }"
+    },
+    {
+      "index": 327,
+      "type": "p",
+      "text": "py -3.12 需換成備份記錄的相容版本。開啟還原工作區的 .env、local.py，修正任何指向原資料庫、原 MEDIA_ROOT 或正式來源的覆寫。接著使用下段固定新 SQLite 路徑，驗證實際 Django 設定後才執行管理命令。"
+    },
+    {
+      "index": 328,
+      "type": "p",
+      "text": "$env:DJANGO_SETTINGS_MODULE='bakerydemo.settings.dev'$env:DATABASE_URL='sqlite:///' + (Join-Path $restoreRoot 'bakerydemodb').Replace('\\','/')$verifyCode = @'from pathlib import Pathimport os,sqlite3,sysfrom dotenv import load_dotenv,set_keyroot=Path(sys.argv[1]).resolve()db=(root/\"bakerydemodb\").resolve()set_key(root/\".env\",\"DATABASE_URL\",\"sqlite:///\"+db.as_posix())set_key(root/\".env\",\"DJANGO_SETTINGS_MODULE\",\"bakerydemo.settings.dev\")load_dotenv(root/\".env\",override=True)import djangodjango.setup()from django.conf import settingscfg=settings.DATABASES[\"default\"]assert cfg[\"ENGINE\"]==\"django.db.backends.sqlite3\"assert Path(cfg[\"NAME\"]).resolve()==db,\"local.py 仍指向其他資料庫\"assert Path(settings.MEDIA_ROOT).resolve()==(root/\"bakerydemo/media\").resolve()"
+    },
+    {
+      "index": 329,
+      "type": "p",
+      "text": "c=sqlite3.connect(db.as_uri()+\"?mode=ro\",uri=True)assert c.execute(\"PRAGMA integrity_check\").fetchone()[0]==\"ok\"c.close();print(\"還原路徑與 SQLite 檢查通過\")'@$verifyCode | & $python - $restoreRootif ($LASTEXITCODE -ne 0) { throw '修正還原設定後再繼續' }& $python manage.py check& $python manage.py migrate --plan# 核對為相符版本、必要 migration 才執行& $python manage.py migrate& $python manage.py runserver 127.0.0.1:18000"
+    },
+    {
+      "index": 330,
+      "type": "p",
+      "text": "另開 PowerShell：只連到還原後端，使用獨立前台埠"
+    },
+    {
+      "index": 331,
+      "type": "p",
+      "text": "Set-Location 'D:\\SEMI187\\restore-REPLACE_TIMESTAMP\\bakerydemo\\nuxt-bakery-demo'npm ciif ($LASTEXITCODE -ne 0) { throw '前台套件安裝失敗' }$env:NUXT_BAKERY_BASE_URL='http://127.0.0.1:18000'npm run dev -- --host 127.0.0.1 --port 13100"
+    },
+    {
+      "index": 332,
+      "type": "p",
+      "text": "以 http://localhost:13100/ 與 http://localhost:18000/admin/ 驗證資料、圖片、文件及可用的 Email 登入。獨立埠不代表原 Windows Hello 憑證適用；要驗證既有 Hello，須先停止舊實例，使用與備份相同的 localhost Origin／Port。未驗收前保留原工作區，不複製覆寫原資料庫。完成後關閉還原專用工作階段，勿將其中的環境變數沿用到原站。"
+    },
+    {
+      "index": 333,
+      "type": "p",
+      "text": "14.4  還原驗收與演練紀錄"
+    },
+    {
+      "index": 334,
+      "type": "tbl",
+      "text": "檢查項目\n驗收方式\n合格條件\n資料完整性\n比對同版備份的表數、重點資料筆數、主鍵、外鍵及 migration\n頁面、版本、帳號、群組、設定與媒體對應，不以空結構代替網站\n環境與啟動\n核對 DB 名稱、Secret Key、WSGI 單元、Node 路徑、服務狀態\n無誤連原資料庫；前後台 active 且 HTTP 可用\n內容與媒體\n中英文首頁、導覽、FAQ、文件、圖片、草稿與已發布版本\n路徑正確；公開資源可讀、私有資料仍受授權保護\n安全及外部服務\nEmail／Hello、CSRF、HTTPS、API 成功／空清單／失敗\n不公開 Key；原網域／裝置限制已核對\n備份可用性\n記錄來源及目標版本、校驗碼、起訖時間與錯誤處理\n有實際還原成功紀錄與核准 RPO／RTO"
+    },
+    {
+      "index": 335,
+      "type": "p",
+      "text": "# 從核准來源驗證新機，避免公開 DNS 仍指向原站而誤判通過site_host=e187.twread -r -p '還原主機的驗收 IP：' restore_ipsystemctl is-active semi-e187-backend semi-e187-frontend nginxsudo nginx -tfor path in /zh-tw/ /en/ /admin/login/; do  curl -fsS --resolve \"$site_host:443:$restore_ip\" \\    -o /dev/null -w '%{http_code}\\n' \"https://$site_host$path\"done# 以下工具由已核對 hosts／DNS 的還原主機執行sudo python3 /srv/semi-e187/app/deploy/verify_static_assets.py \\  --release /srv/semi-e187/app --reader www-data \\  --base-url https://e187.tw --all-filessudo journalctl -u semi-e187-backend -u semi-e187-frontend \\  --since '15 minutes ago' -p err --no-pager"
+    },
+    {
+      "index": 336,
+      "type": "p",
+      "text": "還原網站與對應檔案通過、完成必要的真實裝置及 API 驗證後，才安排對外切換。保留原站、原資料庫與備份至驗收完成；定期在隔離環境重做演練，記錄實際耗時，不能以 pg_restore --list 或服務 active 代替還原成功證明。"
+    },
+    {
+      "index": 337,
+      "type": "p",
+      "text": "15  日常更新與程式回復"
+    },
+    {
+      "index": 338,
+      "type": "p",
+      "text": "15.1  判斷更新類型"
+    },
+    {
+      "index": 339,
+      "type": "tbl",
+      "text": "變更\n操作\n重啟範圍\n僅 Nuxt\n固定版本建置、檢查靜態檔、候選版本比對後切換\n僅前台；保留舊後台執行目錄。\nDjango／Python／migration\n資料備份、migration 計畫與靜態檔收集\n依維護時段重啟前後台。\n環境檔／Nginx／service／網域\n單列設定差異與回復檔，先驗證後套用\n只重載必要元件；TLS／Origin 需重新驗證。"
+    },
+    {
+      "index": 340,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 341,
+      "type": "p",
+      "text": "取得核准固定 commit，確認工作目錄乾淨；比較現行部署版本與候選版本，不自動帶入未提交檔案。"
+    },
+    {
+      "index": 342,
+      "type": "p",
+      "text": "在 releases 建立新目錄；保持 app 指向舊版本。安裝鎖定相依、建置、執行必要測試。"
+    },
+    {
+      "index": 343,
+      "type": "p",
+      "text": "先保存同一時間點的完整資料、媒體與設定，檢視 migrate --plan；新 release 的 collect_static 必須通過實際 Nginx 讀取與公開 HTTP／MIME／內容檢查。示範模組刪表的 migration 不可逆，若仍有相關頁面或引用會先停止，不能跳過保護檢查強行刪表。"
+    },
+    {
+      "index": 344,
+      "type": "p",
+      "text": "記錄 previous 的實際路徑，再於維護時段切換 app 軟連結並重啟必要服務。"
+    },
+    {
+      "index": 345,
+      "type": "p",
+      "text": "切換後確認後端與相依前台都已啟動，再檢查 HTTP、內容及日誌。單純程式更新且結構相容才可只切回 previous；若有刪表、資料轉換、設定或 WSGI 變更，須同時採用匹配的資料庫／設定回復計畫。"
+    },
+    {
+      "index": 346,
+      "type": "p",
+      "text": "15.2  受控切換及回復範例"
+    },
+    {
+      "index": 347,
+      "type": "p",
+      "text": "previous=$(readlink -f /srv/semi-e187/app)candidate=/srv/semi-e187/releases/REPLACE_RELEASEtest -d \"$candidate\" || exit 1test -L /srv/semi-e187/app || exit 1test ! -e /srv/semi-e187/app.next || exit 1test ! -L /srv/semi-e187/app.next || exit 1sudo ln -s \"$candidate\" /srv/semi-e187/app.nextsudo mv -Tf /srv/semi-e187/app.next /srv/semi-e187/appsudo systemctl restart semi-e187-backendsudo systemctl is-active --quiet semi-e187-backendsudo systemctl start semi-e187-frontendsystemctl is-active semi-e187-backend semi-e187-frontend"
+    },
+    {
+      "index": 348,
+      "type": "p",
+      "text": "以上只表示已核准的程式連結切換，不代替備份、migration 或服務設定更新。previous 必須另記錄在部署紀錄。結構相容的單純程式回復可用下例；前台限定更新只重啟前台，不改動後端執行目錄。"
+    },
+    {
+      "index": 349,
+      "type": "p",
+      "text": "# 僅限舊程式與目前 DB、環境及單元已確認相容test -d \"$previous\" || exit 1test ! -e /srv/semi-e187/app.rollback || exit 1test ! -L /srv/semi-e187/app.rollback || exit 1sudo ln -s \"$previous\" /srv/semi-e187/app.rollbacksudo mv -Tf /srv/semi-e187/app.rollback /srv/semi-e187/appsudo systemctl restart semi-e187-backendsudo systemctl start semi-e187-frontendsystemctl is-active semi-e187-backend semi-e187-frontend"
+    },
+    {
+      "index": 350,
+      "type": "p",
+      "text": "若資料庫已改變且舊程式不相容，先維護停寫，以第 14 章的完整備份還原至新的資料庫／媒體路徑，並回復匹配的 env、單元／drop-in 與原始碼後再啟動。切換到 Gunicorn 時也必須同步更新 ExecStart／ExecReload；不可只回復程式卻保留另一種 WSGI 的啟動設定。"
+    },
+    {
+      "index": 351,
+      "type": "p",
+      "text": "sudo journalctl -u semi-e187-backend -u semi-e187-frontend \\  --since '10 minutes ago' -p err --no-pagerreadlink -f /srv/semi-e187/appcat /srv/semi-e187/app/DEPLOYED_COMMIT"
+    },
+    {
+      "index": 352,
+      "type": "p",
+      "text": "程式依據：docs/SEMI_E187_Production_Deployment_Runbook_zh-TW.md。"
+    },
+    {
+      "index": 353,
+      "type": "p",
+      "text": "15.3  來源索引與版本限制"
+    },
+    {
+      "index": 354,
+      "type": "p",
+      "text": "版本與依賴：.nvmrc；requirements/base.txt、development.txt、production.txt、server.txt；Nuxt package.json／package-lock.json；實際來源 manifest 與 requirements-resolved.txt。"
+    },
+    {
+      "index": 355,
+      "type": "p",
+      "text": "後端設定：manage.py；bakerydemo/settings/base.py、dev.py、production.py；account_security/checks.py、validators.py。"
+    },
+    {
+      "index": 356,
+      "type": "p",
+      "text": "內容與路由：bakerydemo/urls.py；base/public_api.py、i18n.py、models.py；nuxt-bakery-demo/nuxt.config.ts、server/api/bakery/home.get.ts。"
+    },
+    {
+      "index": 357,
+      "type": "p",
+      "text": "證書串接：nuxt-bakery-demo/server/utils/esign-certificates.ts；server/api/esign/certificates.get.ts；.env.mock。"
+    },
+    {
+      "index": 358,
+      "type": "p",
+      "text": "啟動與防護：etc/gunicorn.conf.py；deploy/systemd/semi-e187-backend.service；deploy/verify_static_assets.py；示範模組清理及測試站部署紀錄。"
+    },
+    {
+      "index": 359,
+      "type": "p",
+      "text": "以下官方資料用於版本與備份工具規則核對，查閱日期為 2026-12-17。硬體配置為本文件的維運規劃建議，並非廠商規定。"
+    },
+    {
+      "index": 360,
+      "type": "p",
+      "text": "Ubuntu 維護週期：https://ubuntu.com/about/release-cycle"
+    },
+    {
+      "index": 361,
+      "type": "p",
+      "text": "Django 6 PostgreSQL 相容條件：https://docs.djangoproject.com/en/6.0/ref/databases/#postgresql-notes"
+    },
+    {
+      "index": 362,
+      "type": "p",
+      "text": "PostgreSQL Ubuntu 安裝：https://www.postgresql.org/download/linux/ubuntu/"
+    },
+    {
+      "index": 363,
+      "type": "p",
+      "text": "PostgreSQL pg_dump：https://www.postgresql.org/docs/18/app-pgdump.html"
+    },
+    {
+      "index": 364,
+      "type": "p",
+      "text": "PostgreSQL pg_restore：https://www.postgresql.org/docs/18/app-pgrestore.html"
+    },
+    {
+      "index": 365,
+      "type": "p",
+      "text": "Gunicorn 官方說明：https://gunicorn.org/"
+    },
+    {
+      "index": 366,
+      "type": "p",
+      "text": ""
+    },
+    {
+      "index": 367,
+      "type": "sectPr",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "release": "/srv/semi-e187/releases/20261217-hydration-2118bc5",
+  "commit": "660f32cb687e804027390708081bd8dede07345c",
+  "previousCommit": "e2af557143b373eddcb7c88109f3bb42cbd1e6b2",
+  "sourceFilesCompared": 556,
+  "updatedSourceFiles": [".dockerignore"],
+  "runtimeProgramsChanged": false,
+  "servicesRestarted": false,
+  "databaseTouched": false,
+  "mediaTouched": false,
+  "productionUpdated": false,
+  "startedAt": "2026-12-17T03:15:26Z",
+  "sourceFilesVerified": 556,
+  "configurationFilesVerified": 15,
+  "allServicePidsUnchanged": true,
+  "publicVerification": {
+    "passed": true,
+    "commit": "660f32cb687e804027390708081bd8dede07345c",
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/en/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/zh-tw/resources/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/en/certification/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/admin/login/",
+        "status": 200,
+        "securityHeadersPresent": true
+      },
+      {
+        "path": "/account/security/windows-hello/enrol/",
+        "status": 200,
+        "securityHeadersPresent": true
+      }
+    ],
+    "referencedStyleAndScriptAssetsVerified": 31,
+    "htmlIntegrityHeaderRetained": true,
+    "productionUpdated": false
+  },
+  "completedAt": "2026-12-17T03:16:43Z"
+}
