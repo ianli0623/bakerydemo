@@ -31,7 +31,14 @@ class ApplicationHandler(BaseHTTPRequestHandler):
             return
         nonce = secrets.token_urlsafe(24)
         self.send_response(200)
-        self.send_header("Content-Type", "text/html")
+        self.send_header(
+            "Content-Type",
+            "application/json" if self.path == "/json-integrity" else "text/html",
+        )
+        if self.path == "/html-integrity":
+            self.send_header("Cache-Control", "no-transform")
+        elif self.path == "/json-integrity":
+            self.send_header("Cache-Control", "max-age=60")
         self.send_header(
             "Content-Security-Policy",
             f"default-src 'self'; script-src 'nonce-{nonce}'; "
@@ -209,6 +216,16 @@ class NginxResponseHeadersTests(TestCase):
                 self.assertIn("form-action 'none'", headers["Content-Security-Policy"])
                 self.assertEqual(headers["X-Frame-Options"], "SAMEORIGIN")
                 self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+
+    def test_frontend_cache_policy_preserves_html_integrity_without_caching(self):
+        for path, expected in (
+            ("/html-integrity", "private, no-store, max-age=0, no-transform"),
+            ("/json-integrity", "private, no-store, max-age=0"),
+        ):
+            with self.subTest(path=path):
+                status, headers, _body = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertEqual(headers["Cache-Control"], expected)
 
     def test_http_redirect_receives_fallback_headers(self):
         status, headers, _body = self.request("/en/", secure=False)
