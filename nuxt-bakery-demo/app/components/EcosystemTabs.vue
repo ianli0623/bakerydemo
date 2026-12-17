@@ -36,15 +36,11 @@ onMounted(syncSelection);
     <div :id="`ecosystem-panel-${selected.key}`" class="resource-tabs__panel">
       <h2 class="section-title">{{ selected.card.title }}</h2>
       <div class="resource-tabs__intro">
-        <p
-          v-if="selected.card.number || selected.card.eyebrow"
-          class="section-eyebrow"
-        >
-          {{
-            [selected.card.number, selected.card.eyebrow]
-              .filter(Boolean)
-              .join(' · ')
-          }}
+        <p v-if="selected.card.number" class="section-eyebrow">
+          {{ selected.card.number }}
+        </p>
+        <p v-if="selected.card.date" class="section-eyebrow">
+          <time :datetime="selected.card.date">{{ selected.card.date }}</time>
         </p>
         <p>{{ selected.card.summary }}</p>
         <ContentLink v-if="selected.card.link" :link="selected.card.link" />

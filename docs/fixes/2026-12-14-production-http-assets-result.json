@@ -1,0 +1,17 @@
+{
+  "stage": "deployed",
+  "previous": "/srv/semi-e187/releases/20261210-about-width-f4c2a270fb25",
+  "candidate": "/srv/semi-e187/releases/20261214-http-assets-556925b5a6ef",
+  "backup": "/srv/semi-e187/backups/http-assets-20261214-556925b5a6ef",
+  "checks": {
+    "http:en": 200,
+    "http:zh-tw": 200,
+    "https:en": 200,
+    "https:zh-tw": 200
+  },
+  "pagesCompared": 16,
+  "backendPIDUnchanged": true,
+  "configurationsUnchanged": true,
+  "services": ["active", "active", "active"],
+  "completedAt": "2026-12-14T09:12:43.370800+00:00"
+}

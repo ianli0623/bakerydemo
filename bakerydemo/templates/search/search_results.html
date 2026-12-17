@@ -26,15 +26,7 @@
                                     <div class="listing-card__contents">
                                         <h2 class="listing-card__title">{{ result.specific }}</h2>
                                         <p class="listing-card__content-type">
-                                            {% if result.specific.content_type.model == "blogpage" %}
-                                                Blog Post
-                                            {% elif result.specific.content_type.model == "locationpage" %}
-                                                Location
-                                            {% elif result.specific.content_type.model == "recipepage" %}
-                                                Recipe
-                                            {% else %}
-                                                Bread
-                                            {% endif %}
+                                            {{ result.specific.verbose_name }}
                                         </p>
                                         <p class="listing-card__description">
                                             {% if result.specific.search_description %}{{ result.specific.search_description|richtext }}{% endif %}
@@ -61,13 +53,7 @@
                                             <div class="listing-card__contents">
                                                 <h2 class="listing-card__title">{{ search_promotion.page.specific }}</h2>
                                                 <p class="listing-card__content-type">
-                                                    {% if search_promotion.page.specific.content_type.model == "blogpage" %}
-                                                        Blog Post
-                                                    {% elif search_promotion.page.specific.content_type.model == "locationpage" %}
-                                                        Location
-                                                    {% else %}
-                                                        Bread
-                                                    {% endif %}
+                                                    {{ search_promotion.page.specific.verbose_name }}
                                                 </p>
                                                 <p class="listing-card__description">
                                                     {% if search_promotion.page.specific.search_description %}{{ search_promotion.page.specific.search_description|richtext }}{% endif %}

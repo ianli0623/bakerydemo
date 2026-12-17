@@ -6,7 +6,6 @@ from wagtail.admin.panels import get_edit_handler
 from wagtail.models import Locale, Page, Site
 
 from bakerydemo.base.models import BilingualNews, HomePage, SiteSettings, StandardPage
-from bakerydemo.blog.models import BlogIndexPage
 
 
 class NewsFixtureMixin:
@@ -150,7 +149,9 @@ class BilingualNewsTests(NewsFixtureMixin, TestCase):
 
     def test_publication_rejects_page_types_without_a_frontend_route(self):
         page = self.home.add_child(
-            instance=BlogIndexPage(title="Blog", slug="legacy-blog", locale=self.zh)
+            instance=Page(
+                title="Unsupported page", slug="unsupported-page", locale=self.zh
+            )
         )
         page.save_revision().publish()
         news = self.make_news(external_url_zh="", internal_page_zh=page)

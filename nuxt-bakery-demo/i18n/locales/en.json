@@ -122,9 +122,10 @@
     },
     "certificateStatuses": {
       "pending": "Pending",
-      "valid": "Valid",
-      "suspended": "Suspended",
-      "revoked": "Revoked"
+      "valid": "Certificate is valid and has not expired",
+      "expired": "Certificate has passed its expiry date",
+      "suspended": "Certificate use is suspended",
+      "revoked": "Certificate has been revoked and can no longer be used"
     },
     "workflowStatuses": {
       "processing": "Document processing",
@@ -188,7 +189,10 @@
     "number": "No.",
     "title": "File Name",
     "summary": "Key points of the standard",
-    "status": "File Status and Downloads"
+    "status": "File Status",
+    "link": "File Link",
+    "view": "View document",
+    "newTab": " (opens in a new tab)"
   },
   "embed": {
     "openMedia": "Open external media",

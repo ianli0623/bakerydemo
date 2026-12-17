@@ -37,16 +37,16 @@ You can also run the project test suite with:
 ./manage.py test
 ```
 
-### Demo data management
+### Initial site structure and database changes
 
-If you change content or images in this repo and need to prepare a new fixture file for export, do the following on a branch:
+The Bakery demonstration fixture and its reset commands have been retired. On an empty database, initialize the SEMI E187 page structure with:
 
 ```bash
-./manage.py dumpdata --natural-foreign --indent 2 -e auth.permission -e contenttypes -e wagtailcore.GroupCollectionPermission -e wagtailimages.rendition -e sessions -e wagtailsearch.indexentry -e wagtailsearch.sqliteftsindexentry -e wagtailcore.referenceindex -e wagtailcore.pagesubscription -e wagtailcore.workflowcontenttype -e wagtailadmin.editingsession > bakerydemo/base/fixtures/bakerydemo.json
-npx prettier --write bakerydemo/base/fixtures/bakerydemo.json
+./manage.py migrate
+./manage.py load_initial_data
 ```
 
-Please optimize any included images to 1200px wide with JPEG compression at 60%. Note that `media/images` is ignored in the repo by `.gitignore` but `media/original_images` is not. Wagtail's local image "renditions" are excluded in the fixture recipe above.
+This does not create example users or load media. Use migrations for schema changes and keep the historical migration-only apps installed for existing upgrades. Before applying destructive migrations, take a complete database backup and confirm that any existing content has been migrated to supported page types. Do not commit database dumps containing website data, credentials, or account security records.
 
 Make a pull request to https://github.com/wagtail/bakerydemo
 

@@ -1,0 +1,19 @@
+{
+  "focusedTests": 29,
+  "focusedPassed": true,
+  "fullSuiteTests": 492,
+  "preexistingFailuresAndErrors": [
+    "ERROR: test_apply_adds_bilingual_guides_before_process_and_preserves_original_content (bakerydemo.base.tests.test_resource_guides.ResourceGuidesTests.test_apply_adds_bilingual_guides_before_process_and_preserves_original_content)",
+    "ERROR: test_apply_requires_backup_and_refuses_other_pages (bakerydemo.base.tests.test_resource_guides.ResourceGuidesTests.test_apply_requires_backup_and_refuses_other_pages)",
+    "ERROR: test_one_draft_prevents_changes_to_both_languages (bakerydemo.base.tests.test_resource_guides.ResourceGuidesTests.test_one_draft_prevents_changes_to_both_languages)",
+    "ERROR: test_preview_does_not_write_content_or_revisions (bakerydemo.base.tests.test_resource_guides.ResourceGuidesTests.test_preview_does_not_write_content_or_revisions)",
+    "ERROR: test_repeat_keeps_editor_changes_and_does_not_create_revisions (bakerydemo.base.tests.test_resource_guides.ResourceGuidesTests.test_repeat_keeps_editor_changes_and_does_not_create_revisions)",
+    "FAIL: test_apply_only_creates_drafts_and_is_idempotent (bakerydemo.base.tests.test_news_import.NewsImportTests.test_apply_only_creates_drafts_and_is_idempotent)"
+  ],
+  "skipped": 5,
+  "baselineTests": 474,
+  "baselineReproducedSameFailures": true,
+  "browserUsedIsolatedDatabase": true,
+  "browserConfirmedCheckboxHeaderAlignment": true,
+  "deployed": false
+}

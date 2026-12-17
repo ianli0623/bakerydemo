@@ -348,13 +348,14 @@ User=deploy
 Group=deploy
 WorkingDirectory=/srv/semi-e187/app
 EnvironmentFile=/etc/semi-e187/backend.env
-Environment=VIRTUAL_ENV=/srv/semi-e187/app/.venv
-ExecStart=/srv/semi-e187/app/.venv/bin/uwsgi --master --workers 2 --threads 4 --http-socket 127.0.0.1:8000 --wsgi-file bakerydemo/wsgi.py --need-app --die-on-term --vacuum
+ExecStart=/srv/semi-e187/app/.venv/bin/gunicorn --config /srv/semi-e187/app/etc/gunicorn.conf.py --bind 127.0.0.1:8000
+ExecReload=/bin/kill -s HUP $MAINPID
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM
+KillMode=mixed
 TimeoutStartSec=60
-TimeoutStopSec=30
+TimeoutStopSec=45
 PrivateTmp=true
 NoNewPrivileges=true
 

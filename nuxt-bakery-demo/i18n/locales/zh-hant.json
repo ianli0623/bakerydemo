@@ -122,9 +122,10 @@
     },
     "certificateStatuses": {
       "pending": "待處理",
-      "valid": "有效",
-      "suspended": "暫停",
-      "revoked": "已作廢"
+      "valid": "證書有效，且尚未到期",
+      "expired": "證書已超過有效期限",
+      "suspended": "證書已暫停使用",
+      "revoked": "證書已作廢，無法再使用"
     },
     "workflowStatuses": {
       "processing": "文件處理中",
@@ -188,7 +189,10 @@
     "number": "編號",
     "title": "文件名稱",
     "summary": "規範重點",
-    "status": "文件狀態"
+    "status": "文件狀態",
+    "link": "文件連結",
+    "view": "查看文件",
+    "newTab": "（另開新分頁）"
   },
   "embed": {
     "openMedia": "開啟外部媒體",

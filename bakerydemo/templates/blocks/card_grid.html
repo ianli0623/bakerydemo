@@ -13,7 +13,7 @@
                             {{ card.title }}
                         {% endif %}
                     </h3>
-                    {% if card.number %}<p>{{ card.number }}</p>{% endif %}
+                    {% if card.date %}<time datetime="{{ card.date|date:'Y-m-d' }}">{{ card.date|date:"Y-m-d" }}</time>{% endif %}
                     {% if card.summary %}<details><summary>摘要</summary><p>{{ card.summary }}</p></details>{% endif %}
                 </li>
             {% endfor %}
@@ -23,7 +23,7 @@
             {% for card in value.cards %}
                 <article>
                     {% if card.number %}<p>{{ card.number }}</p>{% endif %}
-                    {% if card.eyebrow %}<p>{{ card.eyebrow }}</p>{% endif %}
+                    {% if card.date %}<p><time datetime="{{ card.date|date:'Y-m-d' }}">{{ card.date|date:"Y-m-d" }}</time></p>{% endif %}
                     <h3>{{ card.title }}</h3>
                     <p>{{ card.summary }}</p>
                     {% if card.link %}

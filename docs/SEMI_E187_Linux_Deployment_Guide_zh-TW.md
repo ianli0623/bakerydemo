@@ -69,7 +69,7 @@ test -f bakerydemo/account_security/passkey_providers.py
 | Nuxt 前台 | `127.0.0.1:3100` | 否 | SSR 前台與 `/api/bakery/` |
 | Wagtail 後台 | `127.0.0.1:8000` | 否 | 後台、API、媒體與 WebAuthn |
 | PostgreSQL | `127.0.0.1:5432` | 否 | 網站內容、帳號、Passkey 公開金鑰與稽核紀錄 |
-| Redis | `127.0.0.1:6379` | 否 | 跨 uWSGI Worker 的登入失敗計數與暫時鎖定 |
+| Redis | `127.0.0.1:6379` | 否 | 跨 Gunicorn Worker 的登入失敗計數與暫時鎖定 |
 
 對外只開放 SSH、HTTP 與 HTTPS，不要開放 `3100`、`8000`、`5432` 或 `6379`。
 
@@ -475,17 +475,21 @@ User=deploy
 Group=deploy
 WorkingDirectory=/srv/semi-e187/app
 EnvironmentFile=/etc/semi-e187/backend.env
-Environment=VIRTUAL_ENV=/srv/semi-e187/app/.venv
-ExecStart=/srv/semi-e187/app/.venv/bin/uwsgi --master --workers 2 --threads 4 --http-socket 127.0.0.1:8000 --wsgi-file bakerydemo/wsgi.py --need-app --die-on-term --vacuum
+ExecStart=/srv/semi-e187/app/.venv/bin/gunicorn --config /srv/semi-e187/app/etc/gunicorn.conf.py --bind 127.0.0.1:8000
+ExecReload=/bin/kill -s HUP $MAINPID
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=45
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Redis 讓兩個 uWSGI Worker 共用 Windows Hello 登入失敗次數。如果移除 Redis 並改用記憶體快取，每個 Worker 會有不同計數，不適合正式環境。
+Redis 讓兩個 Gunicorn Worker 共用 Windows Hello 登入失敗次數。如果移除 Redis 並改用記憶體快取，每個 Worker 會有不同計數，不適合正式環境。
+
+版本管理的服務範本位於 `deploy/systemd/semi-e187-backend.service`。從舊版 uWSGI 切換時，必須同步更新服務的 `ExecStart`，僅更新 Python 套件不會改變既有 systemd 設定；切換及回復步驟見 [Gunicorn 遷移說明](SEMI_E187_Gunicorn_Migration_zh-TW.md)。
 
 ## 16. 建立 Nuxt systemd 服務
 

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { BakeryCardGridBlock } from '#shared/types/bakery'
-import { getCardHeadingTag } from '~/utils/stream-field'
-import ContentLink from './ContentLink.vue'
+import type { BakeryCardGridBlock } from '#shared/types/bakery';
+import { getCardHeadingTag } from '~/utils/stream-field';
+import ContentLink from './ContentLink.vue';
 
 defineProps<{
-  value: BakeryCardGridBlock['value']
-}>()
+  value: BakeryCardGridBlock['value'];
+}>();
 </script>
 
 <template>
@@ -29,8 +29,8 @@ defineProps<{
         <p v-if="card.number" class="content-card__number">
           {{ card.number }}
         </p>
-        <p v-if="card.eyebrow" class="content-card__eyebrow">
-          {{ card.eyebrow }}
+        <p v-if="card.date" class="content-card__date">
+          <time :datetime="card.date">{{ card.date }}</time>
         </p>
         <component :is="getCardHeadingTag(value.heading)">
           {{ card.title }}

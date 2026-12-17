@@ -27,6 +27,7 @@ from .passkeys import (
     record_passkey_event,
     validate_enrolment,
 )
+from .report_permissions import can_view_report
 
 ENROLMENT_SESSION_KEY = "account_security_passkey_enrolment_id"
 REGISTRATION_CHALLENGE_SESSION_KEY = "account_security_passkey_registration_challenge"
@@ -530,7 +531,8 @@ def _passkey_management_context(*, enrolment_code=None, enrolment_user=None):
 
 @require_GET
 def passkey_management(request):
-    _require_superuser(request)
+    if not can_view_report(request.user, "view_windows_hello_report"):
+        raise PermissionDenied
     return render(
         request,
         "account_security/passkey_management.html",

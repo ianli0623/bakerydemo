@@ -1,0 +1,16 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load i18n wagtailadmin_tags %}
+
+{% block main_content %}
+    <table class="listing">
+        <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Actions" %}</th></tr></thead>
+        <tbody>
+            {% for row in rows %}
+                <tr><td class="title"><a href="{{ row.url }}">{{ row.title }}</a></td><td><a href="{{ row.url }}">{% trans "Browse" %}</a></td></tr>
+            {% empty %}
+                <tr><td colspan="2">{% trans "No data available in your permitted scope." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% include "wagtailadmin/shared/pagination_nav.html" with items=items %}
+{% endblock %}

@@ -112,6 +112,9 @@ async function showDetails(record: CertificateRegistryRecord) {
           <option value="valid">
             {{ t('complianceRegistry.certificateStatuses.valid') }}
           </option>
+          <option value="expired">
+            {{ t('complianceRegistry.certificateStatuses.expired') }}
+          </option>
           <option value="suspended">
             {{ t('complianceRegistry.certificateStatuses.suspended') }}
           </option>

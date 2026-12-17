@@ -1,0 +1,10 @@
+{% extends "wagtaildocs/documents/index_results.html" %}
+{% load i18n %}
+
+{% block no_results_message %}
+    {% if is_searching %}
+        {{ block.super }}
+    {% else %}
+        <p>{% trans "No data available in your permitted scope." %}</p>
+    {% endif %}
+{% endblock %}

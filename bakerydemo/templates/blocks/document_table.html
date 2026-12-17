@@ -5,22 +5,24 @@
         <thead>
             <tr>
                 <th scope="col">編號</th>
-                <th scope="col">文件</th>
-                <th scope="col">摘要</th>
-                <th scope="col">狀態</th>
-                <th scope="col">連結</th>
+                <th scope="col">文件名稱</th>
+                <th scope="col">規範重點</th>
+                <th scope="col">文件狀態</th>
+                <th scope="col">文件連結</th>
             </tr>
         </thead>
         <tbody>
-            {% for row in value.rows %}
+            {% for row in document_rows %}
                 <tr>
                     <td>{{ row.number }}</td>
                     <th scope="row">{{ row.title }}</th>
                     <td>{{ row.summary }}</td>
-                    <td>{{ row.status }}</td>
+                    <td>{{ row.status|default:"—" }}</td>
                     <td>
-                        {% if row.link.label %}
-                            {% include "blocks/_content_link.html" with link=row.link only %}
+                        {% if row.link.kind == "internal" or row.link.kind == "external" %}
+                            <a href="{{ row.link.href }}"{% if row.link.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="查看文件：{{ row.title }}{% if row.link.new_tab %}（另開新分頁）{% endif %}">查看文件{% if row.link.new_tab %} <span aria-hidden="true">↗</span>{% endif %}</a>
+                        {% else %}
+                            <span>—</span>
                         {% endif %}
                     </td>
                 </tr>

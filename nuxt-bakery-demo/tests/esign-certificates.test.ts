@@ -7,6 +7,7 @@ import {
   toESignErrorDetails,
 } from '../server/utils/esign-certificates-core.ts';
 import { fetchESignCertificates } from '../server/utils/esign-certificates.ts';
+import { filterComplianceRegistryRecords } from '../app/utils/compliance-registry.ts';
 
 test('normalizeESignBaseUrl accepts HTTP origins and removes trailing slashes', () => {
   assert.equal(
@@ -43,6 +44,12 @@ test('toCertificateRegistryRecords maps every supported certificate status', () 
         expiresAt: '2027-02-02',
       },
       {
+        certificateNo: 'expired-001',
+        currentVersionNo: 'V5',
+        status: 'EXPIRED',
+        expiresAt: '2026-01-31',
+      },
+      {
         certificateNo: 'suspended-001',
         currentVersionNo: 'V3',
         status: 'SUSPENDED',
@@ -75,6 +82,14 @@ test('toCertificateRegistryRecords maps every supported certificate status', () 
       workflowStatus: 'none',
     },
     {
+      certificateNumber: 'expired-001',
+      currentVersion: 'V5',
+      issuedOn: '-',
+      expiresOn: '2026-01-31',
+      certificateStatus: 'expired',
+      workflowStatus: 'none',
+    },
+    {
       certificateNumber: 'suspended-001',
       currentVersion: 'V3',
       issuedOn: '-',
@@ -91,6 +106,61 @@ test('toCertificateRegistryRecords maps every supported certificate status', () 
       workflowStatus: 'none',
     },
   ]);
+});
+
+test('registry uses the API status without recalculating expiry from the date', () => {
+  const records = toCertificateRegistryRecords({
+    success: true,
+    code: 200,
+    message: 'OK',
+    data: ['PENDING', 'VALID', 'SUSPENDED', 'REVOKED'].map((status) => ({
+      certificateNo: `past-date-${status}`,
+      currentVersionNo: 'V1',
+      status,
+      expiresAt: '2000-01-01',
+    })),
+  });
+
+  assert.deepEqual(
+    records.map((record) => record.certificateStatus),
+    ['pending', 'valid', 'suspended', 'revoked'],
+  );
+});
+
+test('registry filters expired certificates using the API status and certificate number', () => {
+  const records = toCertificateRegistryRecords({
+    success: true,
+    code: 200,
+    message: 'OK',
+    data: ['EXPIRED', 'VALID', 'SUSPENDED', 'REVOKED'].map((status) => ({
+      certificateNo: `CERT-${status}`,
+      currentVersionNo: 'V1',
+      status,
+      expiresAt: '2000-01-01',
+    })),
+  });
+
+  assert.deepEqual(
+    filterComplianceRegistryRecords(records, {
+      query: ' cert-expired ',
+      certificateStatus: 'expired',
+    }).map((record) => record.certificateNumber),
+    ['CERT-EXPIRED'],
+  );
+  assert.deepEqual(
+    filterComplianceRegistryRecords(records, {
+      query: 'CERT-VALID',
+      certificateStatus: 'expired',
+    }),
+    [],
+  );
+  assert.deepEqual(
+    filterComplianceRegistryRecords(records, {
+      query: '',
+      certificateStatus: '',
+    }),
+    records,
+  );
 });
 
 test('toCertificateRegistryRecords accepts an empty successful list', () => {

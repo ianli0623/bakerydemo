@@ -1,0 +1,52 @@
+{
+  "status": "deployed",
+  "candidate": "/srv/semi-e187/releases/20261216-readonly-actions-c47534552c",
+  "previous": "/srv/semi-e187/releases/20261216-browse-card-dates-9b1da532d8",
+  "backendTests": 502,
+  "backendSkipped": 4,
+  "adminPages": 85,
+  "readonlyAudit": {
+    "passed": true,
+    "isolatedDatabase": true,
+    "pageFooterOnlyBack": true,
+    "imageAddLinksAbsent": true,
+    "nativeMutationRejected": true
+  },
+  "staticFilesVerified": 1021,
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "configurationFilesUnchanged": true,
+  "protectedContentAndPermissionsUnchanged": true,
+  "isolatedDatabaseRemoved": true,
+  "deployedAt": "2026-12-16T03:41:58.988289+00:00",
+  "productionUpdated": false,
+  "host": "lularm.com",
+  "sourceManifestVerified": true,
+  "sourceFiles": 8,
+  "sourcePackageSHA256": "e073cb740ac416fd83695ba7158a9f534910b00316d653bf8d8d97e6909f7716",
+  "staticStartupGuardPassed": true,
+  "databaseMigrationsRequired": false,
+  "backupDirectory": "/srv/semi-e187/backups/20261216-readonly-actions-c47534552c",
+  "localValidation": {
+    "focusedTests": 36,
+    "focusedPassed": true,
+    "fullBackendTests": 502,
+    "fullBackendPassed": 497,
+    "fullBackendSkipped": 5,
+    "fullBackendFailures": 0,
+    "browserVerifiedOnlyBackInFooter": true,
+    "browserVerifiedBackNavigation": true,
+    "browserVerifiedNoImageAddEntry": true,
+    "browserErrorsOrWarnings": 0,
+    "isolatedBrowserDatabase": true,
+    "temporaryBrowserServerStopped": true,
+    "ruff": "passed",
+    "ruffFormat": "passed",
+    "djhtml": "passed"
+  },
+  "scope": "Browse-only page footer shows only Back; native page/image routes use scoped read-only views; no image add/upload entry."
+}

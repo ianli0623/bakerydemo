@@ -1,0 +1,2 @@
+# WSGI server shared by production and Linux integration tests.
+gunicorn>=27.0.1,<28

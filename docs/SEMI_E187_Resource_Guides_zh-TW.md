@@ -15,7 +15,7 @@
 1. 開啟對應語言的「導入資源」頁面。
 2. 找到區塊標題「參與體系與指引指南」的「卡片列表」。
 3. 「導入資源顯示位置」保持「驗證流程與技術指南」，並將這組卡片放在「流程步驟」前。
-4. 編輯各卡片標題、摘要及連結後發布該頁；更改標題不會改變顯示子頁。
+4. 編輯各卡片的日期、標題、摘要及連結後發布該頁；日期為必填欄位，編號可留白。更改標題不會改變顯示子頁。
 
 一般附加卡片預設在「制度文件」，可明確選擇顯示位置。這個選項只影響導入資源頁，其他 StandardPage 的卡片呈現不變。內容不從驗證與合規讀取。
 
@@ -25,12 +25,14 @@
 
 管理命令預設僅預覽；指定 `--apply --backup` 後才會建立備份及 Wagtail 發布修訂。命令只接受公開、未鎖定且沒有草稿的中英文 resources 頁面，可重跑，已新增區塊保留編輯者修改。
 
+建立新卡片時須以 `--date YYYY-MM-DD` 明確指定卡片日期，同一批中英文卡片使用相同日期。命令不會猜測日期或自動填入今天；缺少日期、日期不存在或格式錯誤時會停止，不會建立備份或修訂。若指定頁面均已有指引，重跑可省略日期，也不會覆蓋既有日期。
+
 ```sh
-python manage.py seed_resource_guides --page-id 92 --page-id 98
-python manage.py seed_resource_guides --page-id 92 --page-id 98 --apply --backup .codex-tmp/resource-guides-20261209/local-content-before.json
+python manage.py seed_resource_guides --page-id 92 --page-id 98 --date 2026-12-14
+python manage.py seed_resource_guides --page-id 92 --page-id 98 --date 2026-12-14 --apply --backup .codex-tmp/resource-guides-20261209/local-content-before.json
 ```
 
-頁面編號是目前本機專案的內容編號；其他環境應先確認目的頁面。此工作不部署至測試或正式環境。
+頁面編號是目前本機專案的內容編號，日期僅為填寫範例；執行前應確認目的頁面並改填實際卡片日期。此工作不部署至測試或正式環境。
 
 ## 本機驗證紀錄
 

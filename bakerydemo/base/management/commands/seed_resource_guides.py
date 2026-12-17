@@ -1,5 +1,6 @@
 import json
 from copy import deepcopy
+from datetime import date
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
@@ -17,11 +18,22 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--page-id", type=int, action="append", required=True)
+        parser.add_argument(
+            "--date", help="新增卡片的日期（YYYY-MM-DD）；不會自動填入今天的日期。"
+        )
         parser.add_argument("--apply", action="store_true")
         parser.add_argument("--backup")
 
     @transaction.atomic
     def handle(self, *args, **options):
+        card_date = None
+        if options["date"] is not None:
+            try:
+                card_date = date.fromisoformat(options["date"])
+                if card_date.isoformat() != options["date"]:
+                    raise ValueError
+            except ValueError as error:
+                raise CommandError("--date 必須是有效的 YYYY-MM-DD 日期。") from error
         changes = []
         for page_id in sorted(set(options["page_id"])):
             try:
@@ -44,7 +56,9 @@ class Command(BaseCommand):
             if any(block.get("id") == block_id for block in original):
                 self.stdout.write(f"保留 {language} 既有參與指引：{page.pk}")
                 continue
-            value = guide_value(language, page.pk)
+            if card_date is None:
+                raise CommandError("新增指引卡片必須指定 --date（YYYY-MM-DD）。")
+            value = guide_value(language, page.pk, card_date)
             grid = page.body.stream_block.child_blocks["card_grid"]
             grid.clean(grid.to_python(value))
             updated = deepcopy(original)

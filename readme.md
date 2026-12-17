@@ -1,25 +1,10 @@
-# Wagtail demo project
+# SEMI E187 website
 
-This is a demonstration project for the amazing [Wagtail CMS](https://github.com/wagtail/wagtail).
+This site uses [Wagtail CMS](https://github.com/wagtail/wagtail) and was adapted from Bakerydemo for SEMI E187.
 
-The demo site is designed to provide examples of common features and recipes to introduce you to Wagtail development. Beyond the code, it will also let you explore the admin/editorial interface of the CMS.
+The active site uses `HomePage`, `StandardPage`, shared navigation, localized content, news, media, and account security. Bakery demonstration models and their tables have been retired. Their historical migrations remain solely to support upgrades of existing installations.
 
-Note that we do _not_ recommend using this project to start your own site - the demo is intended to be a springboard to get you started. Feel free to copy code from the demo into your own project.
-
-### Wagtail Features Demonstrated in This Demo
-
-This demo is aimed primarily at developers wanting to learn more about the internals of Wagtail, and assumes you'll be reading its source code. After browsing the features, pay special attention to code we've used for:
-
-- Dividing a project up into multiple apps
-- Custom content models and "contexts" in the "breads" and "locations" apps
-- A typical weblog in the "blog" app
-- Example of using a "base" app to contain miscellaneous functionality (e.g. Contact Form, About, etc.)
-- "StandardPage" model using mixins borrowed from other apps
-- Example of customizing the Wagtail Admin via _wagtail_hooks_
-- Example of using the Wagtail "snippets" system to represent bread categories, countries, and ingredients
-- Example of a custom "Galleries" feature that pulls in images used in other content types in the system
-- Example of creating ManyToMany relationships via the Ingredients feature on BreadPage
-- And much more
+`load_initial_data` creates only the empty SEMI E187 Chinese and English page structure. It leaves existing home pages unchanged and creates no example accounts or media. See [the retirement record](docs/SEMI_E187_Demo_Module_Retirement_zh-TW.md) for scope, backup requirements, and validation.
 
 **Document contents**
 
@@ -61,7 +46,7 @@ vagrant ssh
 The demo site will now be accessible at [http://localhost:8000/](http://localhost:8000/) and the Wagtail admin
 interface at [http://localhost:8000/admin/](http://localhost:8000/admin/).
 
-Log into the admin with the credentials `admin / changeme`.
+Create your own administrator with `python manage.py createsuperuser`, then use that account to log in. No default demo credentials are installed.
 
 Use `Ctrl+c` to stop the local server. To stop the Vagrant environment, run `exit` then `vagrant halt`.
 
@@ -97,7 +82,7 @@ docker compose up
 The demo site will now be accessible at [http://localhost:8000/](http://localhost:8000/) and the Wagtail admin
 interface at [http://localhost:8000/admin/](http://localhost:8000/admin/).
 
-Log into the admin with the credentials `admin / changeme`.
+Create your own administrator with `docker compose exec app /venv/bin/python manage.py createsuperuser`, then use that account to log in. No default demo credentials are installed.
 
 **Important:** This `docker-compose.yml` is configured for local testing only, and is _not_ intended for production use.
 
@@ -170,7 +155,7 @@ To set up your database and load initial data, run the following commands:
 ./manage.py runserver
 ```
 
-Log into the admin with the credentials `admin / changeme`.
+Create your own administrator with `python manage.py createsuperuser`, then use that account to log in. No default demo credentials are installed.
 
 # Next steps
 
@@ -195,31 +180,6 @@ However, native DB search can't search specific fields in our models on a genera
 So for demo purposes ONLY, we hard-code the model names we want to search into `search.views`, which is
 not ideal. In production, use ElasticSearch and a simplified search query, per
 [https://docs.wagtail.org/en/stable/topics/search/searching.html](https://docs.wagtail.org/en/stable/topics/search/searching.html).
-
-### Sending email from the contact form
-
-The following setting in `base.py` and `production.py` ensures that live email is not sent by the demo contact form.
-
-`EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'`
-
-In production on your own site, you'll need to change this to:
-
-`EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'`
-
-and configure [SMTP settings](https://docs.djangoproject.com/en/stable/topics/email/#smtp-backend) appropriate for your email provider.
-
-### Users included in demo data
-
-The demo data includes users with different roles and preferences. You can use these users to quickly test the permission system in Wagtail or how localization is handled in the admin interface.
-
-| Username    | Password   | Superuser | Groups     | Preferred language | Timezone      | Active |
-| ----------- | ---------- | --------- | ---------- | ------------------ | ------------- | ------ |
-| `admin`     | `changeme` | Yes       | None       | undefined          | undefined     | Yes    |
-| `editor`    | `changeme` | No        | Editors    | undefined          | undefined     | Yes    |
-| `moderator` | `changeme` | No        | Moderators | undefined          | undefined     | Yes    |
-| `inactive`  | `changeme` | Yes       | None       | undefined          | undefined     | No     |
-| `german`    | `changeme` | Yes       | None       | German             | Europe/Berlin | Yes    |
-| `arabic`    | `changeme` | Yes       | None       | Arabic             | Asia/Beirut   | Yes    |
 
 ### Ownership of demo content
 

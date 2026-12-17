@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: bakerydemo account security\n"
@@ -9,6 +10,49 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Browse"
+msgstr "瀏覽"
+
+msgid "Toggle all browse permissions"
+msgstr "全選／取消全部瀏覽權限"
+
+msgid ""
+"Browse permits read-only access to the selected data and enables admin sign-"
+"in. Permissions from all groups are combined."
+msgstr "勾選瀏覽可進入後台並查看授權資料。使用者所屬的所有群組權限會合併計算；其他群組若有編輯權限，仍可編輯。"
+
+msgid ""
+"Read only: you can browse the authorised data. Adding, editing, deleting and"
+" publishing require separate permissions."
+msgstr "僅供瀏覽：您可以查看授權範圍內的資料。新增、編輯、刪除與發佈需另有對應權限。"
+
+msgid "No data available in your permitted scope."
+msgstr "授權範圍內目前沒有資料。"
+
+msgid "%(name)s (browse)"
+msgstr "%(name)s（瀏覽）"
+
+msgid "SEMI E187 navigation settings"
+msgstr "SEMI E187 導覽設定"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Back to list"
+msgstr "返回列表"
+
+msgid "Preview draft"
+msgstr "預覽草稿"
+
+msgid "View file"
+msgstr "查看檔案"
+
+msgid "Footer logo"
+msgstr "頁尾標誌"
+
+msgid "Primary navigation"
+msgstr "主要導覽"
 
 msgid "localized site content"
 msgstr "多語系網站內容"
@@ -64,10 +108,14 @@ msgstr "全選／取消全部刪除權限"
 msgid "Toggle all custom permissions"
 msgstr "全選／取消全部自訂權限"
 
-msgid "The username or password is incorrect, or this account is temporarily unavailable."
+msgid ""
+"The username or password is incorrect, or this account is temporarily "
+"unavailable."
 msgstr "帳號或密碼錯誤，或此帳號目前暫時無法登入。"
 
-msgid "The email address or password is incorrect, or this account is temporarily unavailable."
+msgid ""
+"The email address or password is incorrect, or this account is temporarily "
+"unavailable."
 msgstr "Email 或密碼錯誤，或此帳號目前暫時無法登入。"
 
 msgid "Alias / display name"
@@ -103,7 +151,8 @@ msgstr "密碼至少必須包含 1 個數字。"
 msgid "The password must contain a symbol."
 msgstr "密碼至少必須包含 1 個特殊符號。"
 
-msgid "Use at least 12 characters with uppercase, lowercase, number, and symbol."
+msgid ""
+"Use at least 12 characters with uppercase, lowercase, number, and symbol."
 msgstr "請使用至少 12 個字元，並包含英文大寫、英文小寫、數字及特殊符號。"
 
 msgid "This password was recently used. Choose a different password."
@@ -219,7 +268,9 @@ msgstr "Windows Hello 註冊"
 msgid "Windows Hello enrolment code"
 msgstr "Windows Hello 註冊碼"
 
-msgid "Copy this Windows Hello enrolment code now. It will not be shown again and expires in 15 minutes."
+msgid ""
+"Copy this Windows Hello enrolment code now. It will not be shown again and "
+"expires in 15 minutes."
 msgstr "請立即複製這組 Windows Hello 註冊碼；離開此頁後將不再顯示，並於 15 分鐘後失效。"
 
 msgid "Copy code"
@@ -228,13 +279,19 @@ msgstr "複製註冊碼"
 msgid "Code copied."
 msgstr "註冊碼已複製。"
 
-msgid "The user must open the Windows Hello enrolment page on the Windows computer they will use for administration."
+msgid ""
+"The user must open the Windows Hello enrolment page on the Windows computer "
+"they will use for administration."
 msgstr "使用者必須在日後用來管理網站的 Windows 電腦上開啟 Windows Hello 註冊頁。"
 
-msgid "The enrolment details are invalid or expired. Ask an administrator for a new code."
+msgid ""
+"The enrolment details are invalid or expired. Ask an administrator for a new"
+" code."
 msgstr "註冊資料不正確或已失效，請向管理者索取新的註冊碼。"
 
-msgid "The enrolment code is valid. Continue to register Windows Hello on this computer."
+msgid ""
+"The enrolment code is valid. Continue to register Windows Hello on this "
+"computer."
 msgstr "註冊碼有效，請繼續在這台電腦上註冊 Windows Hello。"
 
 msgid "Register Windows Hello"
@@ -261,28 +318,41 @@ msgstr "無法建立 Fast-ID 帳號，請稍後再試。"
 msgid "The Fast-ID account could not be deleted. The local user was kept."
 msgstr "無法刪除 Fast-ID 帳號，本機使用者已保留。"
 
-msgid "After deleting the account, remove the e187.tw passkey in Windows Settings > Accounts > Passkeys to avoid duplicate passkeys later."
+msgid ""
+"After deleting the account, remove the e187.tw passkey in Windows Settings >"
+" Accounts > Passkeys to avoid duplicate passkeys later."
 msgstr "刪除帳號後，請至 Windows「設定 → 帳戶 → Passkeys」刪除 e187.tw 金鑰，避免日後出現重複金鑰。"
 
-msgid "Fast-ID-linked users cannot be bulk deleted. Delete them one at a time."
+msgid ""
+"Fast-ID-linked users cannot be bulk deleted. Delete them one at a time."
 msgstr "已連結 Fast-ID 的使用者無法批次刪除，請逐一刪除。"
 
-msgid "Deleting this account will also permanently delete its Fast-ID Tenant User and server-side credentials."
+msgid ""
+"Deleting this account will also permanently delete its Fast-ID Tenant User "
+"and server-side credentials."
 msgstr "刪除此帳號也會永久刪除 Fast-ID Tenant User 與伺服器端憑證。"
 
-msgid "Fast-ID is disabled, so a linked account cannot be deleted safely. Enable Fast-ID first."
+msgid ""
+"Fast-ID is disabled, so a linked account cannot be deleted safely. Enable "
+"Fast-ID first."
 msgstr "Fast-ID 已停用，無法安全刪除已連結的帳號。請先啟用 Fast-ID。"
 
-msgid "The Fast-ID account was deleted, but the local account could not be removed and has been disabled. Try deleting it again."
+msgid ""
+"The Fast-ID account was deleted, but the local account could not be removed "
+"and has been disabled. Try deleting it again."
 msgstr "Fast-ID 帳號已刪除，但本機帳號未能移除，並已停用。請再試一次。"
 
 msgid "Sign in with Windows Hello"
 msgstr "使用 Windows Hello 登入"
 
-msgid "Use Windows Hello on this computer to sign in without entering a username or password."
+msgid ""
+"Use Windows Hello on this computer to sign in without entering a username or"
+" password."
 msgstr "使用這台電腦的 Windows Hello 登入，不必輸入帳號或密碼。"
 
-msgid "Use Windows Hello on this computer to sign in without entering an email address or password."
+msgid ""
+"Use Windows Hello on this computer to sign in without entering an email "
+"address or password."
 msgstr "使用這台電腦的 Windows Hello 登入，不必輸入 Email 或密碼。"
 
 msgid "Continue with Windows Hello"
@@ -310,14 +380,20 @@ msgid "The Windows Hello credential was revoked."
 msgstr "Windows Hello 登入憑證已撤銷。"
 
 #, python-format
-msgid "Copy the enrolment code for %(username)s now. It expires in 15 minutes and will not be shown again."
+msgid ""
+"Copy the enrolment code for %(username)s now. It expires in 15 minutes and "
+"will not be shown again."
 msgstr "請立即複製 %(username)s 的註冊碼；註冊碼將於 15 分鐘後失效，且不會再次顯示。"
 
 #, python-format
-msgid "Copy the enrolment code for %(email)s now. It expires in 15 minutes and will not be shown again."
+msgid ""
+"Copy the enrolment code for %(email)s now. It expires in 15 minutes and will"
+" not be shown again."
 msgstr "請立即複製 %(email)s 的註冊碼；註冊碼將於 15 分鐘後失效，且不會再次顯示。"
 
-msgid "Manage registered Windows Hello credentials and issue one-time enrolment codes for admin users."
+msgid ""
+"Manage registered Windows Hello credentials and issue one-time enrolment "
+"codes for admin users."
 msgstr "管理已註冊的 Windows Hello 憑證，並為後台使用者產生一次性註冊碼。"
 
 msgid "Active credentials"
@@ -351,3 +427,17 @@ msgstr "找不到後台使用者。"
 
 msgid "Select at least one group or grant administrator access."
 msgstr "請至少選擇一個群組，或勾選管理員。"
+
+msgid "Reports: %(name)s"
+msgstr "報表：%(name)s"
+
+msgid ""
+"Report browsing permits viewing the complete selected report, without "
+"granting page or account editing. Windows Hello enrolment and revocation "
+"remain administrator-only."
+msgstr "報表瀏覽可查看所選報表的完整資料，不會授予頁面或帳號編輯權限。Windows Hello 的產生註冊碼與撤銷憑證仍僅限管理員操作。"
+
+msgid ""
+"View Windows Hello registration status. Only administrators can issue "
+"enrolment codes or revoke credentials."
+msgstr "查看 Windows Hello 註冊狀態；僅管理員可產生註冊碼或撤銷憑證。"

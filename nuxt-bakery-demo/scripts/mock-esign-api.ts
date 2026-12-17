@@ -42,6 +42,12 @@ const successData = [
     expiresAt: '2027-02-28',
   },
   {
+    certificateNo: 'LOCAL-EXPIRED-001',
+    currentVersionNo: 'V5',
+    status: 'EXPIRED',
+    expiresAt: '2026-01-31',
+  },
+  {
     certificateNo: 'LOCAL-SUSPENDED-001',
     currentVersionNo: 'V3',
     status: 'SUSPENDED',

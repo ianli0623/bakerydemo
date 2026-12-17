@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "host": "lularm.com",
+  "release": "/srv/semi-e187/releases/20261216-static-guard-1eeafdc7ac",
+  "pagesChecked": 69,
+  "pageCategories": [
+    "account",
+    "collections",
+    "collections-add",
+    "collections-edit",
+    "content-add",
+    "content-edit",
+    "content-list",
+    "dashboard",
+    "django-admin",
+    "documents",
+    "documents-add",
+    "documents-edit",
+    "groups",
+    "groups-add",
+    "groups-edit",
+    "images",
+    "images-add",
+    "images-edit",
+    "navigation-settings",
+    "page-add",
+    "page-edit",
+    "page-history",
+    "page-tree",
+    "password-change",
+    "password-report",
+    "reports",
+    "users",
+    "users-add",
+    "users-edit",
+    "windows-hello-report"
+  ],
+  "pageAuditIsolation": "temporary database and media copy",
+  "referencedStaticAssets": 43,
+  "dynamicAssets": [
+    {
+      "path": "/admin/jsi18n/",
+      "status": 200,
+      "contentType": "text/javascript; charset=\"utf-8\""
+    },
+    {
+      "path": "/admin/sprite/?h=ea186ec4",
+      "status": 200,
+      "contentType": "image/svg+xml; charset=utf-8"
+    }
+  ],
+  "static": {
+    "passed": true,
+    "release": "/srv/semi-e187/releases/20261216-static-guard-1eeafdc7ac",
+    "staticFiles": 1021,
+    "staticDirectories": 57,
+    "httpChecked": 1021,
+    "reader": "www-data",
+    "failures": []
+  },
+  "media": {
+    "passed": true,
+    "filesChecked": 93,
+    "directoriesChecked": 4
+  },
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "liveProtectedTablesChecked": 21,
+  "liveAccountConfigurationAndContentUnchanged": true,
+  "permissionTablesChangedDuringAudit": [
+    "auth_group",
+    "auth_group_permissions",
+    "wagtailcore_groupcollectionpermission",
+    "wagtailcore_grouppagepermission"
+  ],
+  "auditDidNotWriteLiveAccountsContentOrPermissions": true,
+  "concurrentLoginActivity": {
+    "lastLoginFieldsUpdated": 2,
+    "successfulPasskeyLoginEventsAdded": 1
+  },
+  "backendFrontendNginxConfigurationUnchanged": true,
+  "startupGuardInstalledAndPassed": true,
+  "freshCollectstaticWithUmask077": true,
+  "linuxRegressionTestsPassed": 9,
+  "privateStaticReleaseRejected": true,
+  "newNginxPermissionErrors": 0,
+  "sourceManifest": {
+    "baseCommit": "240a61a1e78a91ca412f8dc4fb17c0f77a4e00d1",
+    "files": {
+      "bakerydemo/static_storage.py": "960cdb45acf6047f37d64d581934effd3eb0ee32697767e4aae5d4298372c2a4",
+      "bakerydemo/settings/production.py": "66f86b5ab35d580ee91d84496b8067fb4a599f0f87a61f7a410aa47c8633fb94",
+      "bakerydemo/base/tests/test_static_storage.py": "c9e7dfcb9fee16bc72ac8f9386316eff9df4d5e27d46ceac49a50204d5684e19",
+      "bakerydemo/base/tests/test_deployment_assets.py": "a7bde6e78e151d44ad575e22cdac6eee222da73c8dc7b5a224304b6a1c835ce1",
+      "deploy/verify_static_assets.py": "b20fe069304568ccb1b48eae0c5378589993d745b92ba93057f46582925a18f0"
+    },
+    "packageSHA256": "e1795c6c16b1315d2b1398932f11c4152b19aa04f856128aba1025d1c7598d9b",
+    "tag": "1eeafdc7ac"
+  },
+  "temporaryAuditDatabaseRemoved": true
+}

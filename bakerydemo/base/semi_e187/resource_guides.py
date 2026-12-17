@@ -47,7 +47,7 @@ GUIDES = {
 }
 
 
-def guide_value(language, page_id):
+def guide_value(language, page_id, card_date):
     content = GUIDES[language]
     return {
         "heading": content["heading"],
@@ -60,6 +60,7 @@ def guide_value(language, page_id):
         "cards": [
             {
                 "number": "",
+                "date": card_date.isoformat(),
                 "eyebrow": "",
                 "title": title,
                 "summary": summary,

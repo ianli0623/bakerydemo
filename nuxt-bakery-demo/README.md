@@ -98,7 +98,7 @@ cd D:\Ian\github\bakerydemo\nuxt-bakery-demo
 npm run dev:mock
 ```
 
-開啟 `http://localhost:3100/zh-tw/compliance-registry/`，即可檢查四種證書狀態、
+開啟 `http://localhost:3100/zh-tw/compliance-registry/`，即可檢查五種證書狀態、
 查詢及詳細資料。也可以直接檢查 Mock 回應：
 
 ```powershell
@@ -120,7 +120,27 @@ npm run mock:esign
 測試完成後可執行 `Remove-Item Env:ESIGN_MOCK_SCENARIO`。這個 Mock 只能驗證本機
 串接邏輯，不能驗證客戶正式 API Key、內網路由、防火牆或正式資料。
 
+證書狀態直接依 API 回傳的 `status` 顯示及篩選：
+
+| API 狀態 | 中文顯示 | English |
+| --- | --- | --- |
+| `PENDING` | 待處理 | Pending |
+| `VALID` | 證書有效，且尚未到期 | Certificate is valid and has not expired |
+| `EXPIRED` | 證書已超過有效期限 | Certificate has passed its expiry date |
+| `SUSPENDED` | 證書已暫停使用 | Certificate use is suspended |
+| `REVOKED` | 證書已作廢，無法再使用 | Certificate has been revoked and can no longer be used |
+
+前台不會使用本機時間或 `expiresAt` 重新判斷狀態。依 API 規格，到期日當天仍為
+`VALID`，隔天由 API 改為 `EXPIRED`；已暫停或作廢的證書即使超過到期日，仍保留
+API 回傳的 `SUSPENDED` 或 `REVOKED`。
+
 ## 前台路由與選單
+
+卡片項目分別維護「編號」與「日期」。編號可留空；日期使用後台日期選擇器，
+儲存草稿與發布時皆為必填。消息列表以獨立日期欄位顯示日期，不再將新卡片的編號
+當成日期。舊「編號／日期」若為有效的 `YYYY-MM-DD`、`YYYY/MM/DD` 或 `YYYYMMDD`，
+載入時會自動帶入日期欄位；純編號與無法辨識的值會保留，沒有日期時需由編輯者補選。
+這項相容處理不會直接改寫已儲存的頁面或歷史版本。
 
 | 路由              | Wagtail 內容               |
 | ----------------- | -------------------------- |

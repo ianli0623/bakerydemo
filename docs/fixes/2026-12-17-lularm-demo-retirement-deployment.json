@@ -1,0 +1,111 @@
+{
+  "status": "deployed",
+  "candidate": "/srv/semi-e187/releases/20261216-demo-retirement-4fb17d4665",
+  "previous": "/srv/semi-e187/releases/20261216-document-list-preview-fe7df84923",
+  "backendTests": 529,
+  "backendSkipped": 4,
+  "adminPages": 85,
+  "staticFilesVerified": 1025,
+  "configurationFilesUnchanged": true,
+  "protectedContentAndPermissionsUnchanged": true,
+  "frontendDependencyRestartVerified": true,
+  "deployedAt": "2026-12-16T23:22:30.070463+00:00",
+  "productionUpdated": false,
+  "host": "lularm.com",
+  "activeReleaseVerified": true,
+  "sourceManifestVerified": true,
+  "sourcePackageSHA256": "24ca1166318d28a01e998ce38c260d28c8fad4109cd1ccd24084deba19ff7555",
+  "updatedFiles": 25,
+  "removedFiles": 32,
+  "retiredTablesRemoved": 24,
+  "demoRecordsRemoved": 75,
+  "remainingTables": 72,
+  "columns": 509,
+  "foreignKeys": 123,
+  "pageTypes": [
+    {
+      "type": "base.homepage",
+      "rows": 2
+    },
+    {
+      "type": "base.standardpage",
+      "rows": 10
+    },
+    {
+      "type": "wagtailcore.page",
+      "rows": 1
+    }
+  ],
+  "services": {
+    "nginx": "active",
+    "semi-e187-backend": "active",
+    "semi-e187-frontend": "active",
+    "semi-e187-esign-mock": "active"
+  },
+  "runtimeCheckPassed": true,
+  "noPendingMigrations": true,
+  "staticStartupGuardPassed": true,
+  "maintenanceRemoved": true,
+  "isolatedDatabaseRemoved": true,
+  "retiredMetadataCleanup": {
+    "retired_revisions_by_type": [
+      [
+        "breads",
+        "breadingredient",
+        10
+      ]
+    ],
+    "retired_workflow_links_by_type": [
+      [
+        "recipes",
+        "recipepage",
+        1
+      ]
+    ],
+    "historical_log_rows_preserved": 163,
+    "historical_log_type_references_cleared": 47,
+    "log_other_fields_unchanged": true
+  },
+  "scopeValidation": {
+    "passed": true,
+    "baselineFilesVerified": 563,
+    "untargetedFilesUnchanged": 517,
+    "updatedFiles": 25,
+    "removedFiles": 32,
+    "frontendRebuilt": false,
+    "dependenciesChanged": false
+  },
+  "backupDirectory": "/srv/semi-e187/backups/20261216-demo-retirement-4fb17d4665",
+  "date": "2026-12-17",
+  "backendPassed": 525,
+  "backendSkipReason": "NGINX_TEST_BINARY was not configured for four optional local Nginx header tests; actual Nginx file access and public HTTPS assets were verified.",
+  "publicHTTP": {
+    "passed": true,
+    "pages": [
+      {
+        "path": "/zh-tw/",
+        "status": 200
+      },
+      {
+        "path": "/en/",
+        "status": 200
+      },
+      {
+        "path": "/admin/login/",
+        "status": 200
+      }
+    ],
+    "frontendPublicFiles": 20,
+    "allFrontendContentHashesMatched": true
+  },
+  "browserVerification": {
+    "method": "Codex in-app browser",
+    "pages": [
+      "https://lularm.com/zh-tw/",
+      "https://lularm.com/en/",
+      "https://lularm.com/admin/login/"
+    ],
+    "contentImagesAndStylesObservedNormal": true,
+    "loginOrDeviceCredentialChangesPerformed": false
+  }
+}

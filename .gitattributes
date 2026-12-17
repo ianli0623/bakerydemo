@@ -1,0 +1,3 @@
+# Container entry scripts must remain executable by Linux after Windows checkout.
+/docker-entrypoint.sh text eol=lf
+/Dockerfile text eol=lf

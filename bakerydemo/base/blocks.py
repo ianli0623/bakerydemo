@@ -20,6 +20,7 @@ from wagtail.embeds.blocks import EmbedBlock
 from wagtail.images.blocks import ImageChooserBlock
 
 from .block_preview import BlockStylePreviewMixin
+from .card_dates import split_legacy_card_date
 from .link_validation import HTTP_SCHEMES, validate_external_url
 
 
@@ -176,14 +177,36 @@ class ContentLinkBlock(StructBlock):
 
 
 class CardBlock(StructBlock):
-    number = CharBlock(label="編號／日期", required=False)
+    number = CharBlock(label="編號", required=False)
+    date = DateBlock(
+        label="日期", required=True, required_on_save=True, format="%Y-%m-%d"
+    )
+    # Retain stored categories while hiding their editor and public display.
     eyebrow = CharBlock(label="分類標示", required=False)
     title = CharBlock(label="標題", required=True)
     summary = TextBlock(label="摘要", required=True)
     link = ContentLinkBlock(required=False)
 
+    def to_python(self, value):
+        return super().to_python(split_legacy_card_date(value))
+
+    def bulk_to_python(self, values):
+        return super().bulk_to_python(
+            [split_legacy_card_date(value) for value in values]
+        )
+
+    def normalize(self, value):
+        normalized = super().normalize(split_legacy_card_date(value))
+        return self._to_struct_value(
+            {
+                **normalized,
+                "date": self.child_blocks["date"].to_python(normalized.get("date")),
+            }
+        )
+
     class Meta:
         label = "卡片項目"
+        form_template = "base/blocks/card_item_form.html"
 
 
 class CardGridBlock(BlockStylePreviewMixin, StructBlock):
@@ -317,11 +340,18 @@ class DocumentTableBlock(BlockStylePreviewMixin, StructBlock):
     )
     rows = ListBlock(DocumentRowBlock(), label="文件資料列", min_num=1)
 
+    def get_context(self, value, parent_context=None):
+        context = super().get_context(value, parent_context=parent_context)
+        context["document_rows"] = self.get_api_representation(
+            value, context=parent_context
+        )["rows"]
+        return context
+
     class Meta:
         label = "文件表格"
         icon = "list-ul"
         template = "blocks/document_table.html"
-        description = "以表格顯示文件名稱、規範重點、狀態與選填連結。"
+        description = "以表格顯示編號、文件名稱、規範重點、文件狀態與獨立的文件連結。"
 
 
 class ProcessStepBlock(StructBlock):

@@ -112,7 +112,16 @@ class GroupPermissionAdminTests(TestCase):
                 heading.get_text(strip=True)
                 for heading in object_permissions.select("td.title h3")
             ],
-            ["使用者", "群組", "多語系網站內容", "SEMI E187 導覽設定"],
+            [
+                "使用者",
+                "群組",
+                "多語系網站內容",
+                "SEMI E187 導覽設定",
+                "報表：密碼到期提醒",
+                "報表：Windows Hello 管理",
+                "報表：網站歷史",
+                "報表：久未更新頁面",
+            ],
         )
         self.assertIsNone(soup.select_one("#other-permissions-section"))
         self.assertNotContains(response, "可存取 Wagtail 後台")

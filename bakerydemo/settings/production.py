@@ -223,7 +223,7 @@ MIDDLEWARE.insert(
     "whitenoise.middleware.WhiteNoiseMiddleware",
 )
 STORAGES["staticfiles"]["BACKEND"] = (
-    "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    "bakerydemo.static_storage.PublicStaticFilesStorage"
 )
 
 if "AWS_STORAGE_BUCKET_NAME" in os.environ:

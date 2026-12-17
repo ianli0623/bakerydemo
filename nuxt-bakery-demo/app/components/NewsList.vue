@@ -264,9 +264,6 @@ function pageLink(page: number) {
               {{ item.summary }}
             </p>
           </div>
-          <span v-if="item.category" class="news-list__category">{{
-            item.category
-          }}</span>
         </div>
         <time v-if="item.date" class="news-list__date" :datetime="item.date">{{
           item.date

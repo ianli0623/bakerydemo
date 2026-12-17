@@ -18,7 +18,11 @@
             </div>
         {% endif %}
 
-        <p>{% translate "Manage registered Windows Hello credentials and issue one-time enrolment codes for admin users." %}</p>
+        {% if request.user.is_superuser %}
+            <p>{% translate "Manage registered Windows Hello credentials and issue one-time enrolment codes for admin users." %}</p>
+        {% else %}
+            <p>{% translate "View Windows Hello registration status. Only administrators can issue enrolment codes or revoke credentials." %}</p>
+        {% endif %}
         <table class="listing">
             <thead>
                 <tr>
@@ -26,7 +30,9 @@
                     <th>{% translate "Alias / display name" %}</th>
                     <th>{% translate "Active credentials" %}</th>
                     <th>{% translate "Pending enrolment" %}</th>
-                    <th>{% translate "Actions" %}</th>
+                    {% if request.user.is_superuser %}
+                        <th>{% translate "Actions" %}</th>
+                    {% endif %}
                 </tr>
             </thead>
             <tbody>
@@ -43,12 +49,14 @@
                                             {% if credential.last_used_at %}
                                                 — {% blocktranslate with used=credential.last_used_at|date:"Y/m/d H:i" %}Last used {{ used }}{% endblocktranslate %}
                                             {% endif %}
-                                            <form method="post" action="{% url 'account_security_passkey_revoke' credential.pk %}">
-                                                {% csrf_token %}
-                                                <button class="button button-small button-secondary" type="submit">
-                                                    {% translate "Revoke" %}
-                                                </button>
-                                            </form>
+                                            {% if request.user.is_superuser %}
+                                                <form method="post" action="{% url 'account_security_passkey_revoke' credential.pk %}">
+                                                    {% csrf_token %}
+                                                    <button class="button button-small button-secondary" type="submit">
+                                                        {% translate "Revoke" %}
+                                                    </button>
+                                                </form>
+                                            {% endif %}
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -65,18 +73,20 @@
                                 {% translate "None" %}
                             {% endif %}
                         </td>
-                        <td>
-                            <form method="post" action="{% url 'account_security_passkey_generate_enrolment' row.user.pk %}">
-                                {% csrf_token %}
-                                <button class="button button-small" type="submit">
-                                    {% translate "Generate enrolment code" %}
-                                </button>
-                            </form>
-                        </td>
+                        {% if request.user.is_superuser %}
+                            <td>
+                                <form method="post" action="{% url 'account_security_passkey_generate_enrolment' row.user.pk %}">
+                                    {% csrf_token %}
+                                    <button class="button button-small" type="submit">
+                                        {% translate "Generate enrolment code" %}
+                                    </button>
+                                </form>
+                            </td>
+                        {% endif %}
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="5">{% translate "No admin users were found." %}</td>
+                        <td colspan="{% if request.user.is_superuser %}5{% else %}4{% endif %}">{% translate "No admin users were found." %}</td>
                     </tr>
                 {% endfor %}
             </tbody>

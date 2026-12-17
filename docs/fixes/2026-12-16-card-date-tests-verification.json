@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-16",
+  "scope": "Local card-date test fixes; no deployment",
+  "originalFailures": {
+    "resourceGuideErrors": 5,
+    "newsImportFailure": 1,
+    "reproducedBeforeFix": true,
+    "allResolved": true
+  },
+  "changes": [
+    "Require an explicit ISO --date when creating resource-guide cards, without defaulting to today or relaxing required card-date validation.",
+    "Retain existing guide dates and editorial changes on repeat runs.",
+    "Compare stored source JSON and historical revisions in both languages instead of mixing Python date objects with persisted strings.",
+    "Add regressions for missing and invalid dates, and importing mixed legacy and explicit dates without rewriting source content."
+  ],
+  "focusedTests": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "fullBackendSuite": {
+    "total": 495,
+    "passed": 490,
+    "skipped": 5,
+    "failures": 0,
+    "errors": 0,
+    "durationSeconds": 84.048,
+    "exitCode": 0,
+    "skipReasons": {
+      "posixPermissionsUnavailableOnWindows": 1,
+      "nginxTestBinaryNotConfigured": 4
+    }
+  },
+  "frontendUnitTests": {
+    "total": 159,
+    "passed": 159,
+    "skipped": 0,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "checks": {
+    "ruffChangedFiles": "passed",
+    "ruffFormatChangedFiles": "passed",
+    "djangoSystemCheck": "passed",
+    "migrationConsistency": "No changes detected"
+  },
+  "logsDirectory": ".codex-tmp/card-date-tests-20261216/",
+  "isolatedTestDatabase": true,
+  "liveLocalContentModified": false,
+  "deployed": false
+}

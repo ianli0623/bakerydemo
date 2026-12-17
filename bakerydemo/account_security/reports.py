@@ -2,12 +2,15 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 from django.utils import timezone
+from django.views.decorators.http import require_safe
 
+from .report_permissions import can_view_report
 from .services import get_password_expiry_status
 
 
+@require_safe
 def password_expiry_report(request):
-    if not request.user.is_superuser:
+    if not can_view_report(request.user, "view_password_expiry_report"):
         raise PermissionDenied
 
     now = timezone.now()

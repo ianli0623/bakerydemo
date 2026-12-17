@@ -40,6 +40,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "bakerydemo.account_security.apps.AccountSecurityConfig",
     "bakerydemo.base",
+    # Migration-only compatibility apps; no demo models or admin views.
     "bakerydemo.blog",
     "bakerydemo.breads",
     "bakerydemo.locations",
@@ -94,6 +95,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "bakerydemo.account_security.middleware.PasswordPolicyMiddleware",
+    "bakerydemo.account_security.browse_middleware.BrowseOnlyMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
 ]

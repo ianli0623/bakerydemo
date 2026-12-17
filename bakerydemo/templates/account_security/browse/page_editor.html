@@ -1,0 +1,18 @@
+{% extends "wagtailadmin/pages/edit.html" %}
+{% load i18n wagtailadmin_tags %}
+
+{% block form %}
+    <div id="page-edit-form" data-read-only-editor data-edit-form data-controller="w-init">
+        {{ edit_handler.render_form_content }}
+        <footer class="footer w-grid md:w-grid-flow-col" data-browse-actions>
+            <nav class="actions actions--primary footer__container" aria-label="{% trans 'Actions' %}">
+                <a class="button" href="{{ index_url }}">{% icon name="arrow-left" %}{% trans "Back" %}</a>
+            </nav>
+        </footer>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% versioned_static 'js/readonly-editor.js' %}" defer></script>
+{% endblock %}

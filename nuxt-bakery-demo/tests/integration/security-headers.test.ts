@@ -152,11 +152,58 @@ for (const { cmsBaseUrl, imageOrigin } of [
         ["'self'", 'data:', 'blob:', ...(imageOrigin ? [imageOrigin] : [])],
         'Allow only the configured HTTP(S) CMS image origin',
       );
-      assertInlineElementsUseNonce(await firstResponse.text(), firstNonce);
+      const firstHtml = await firstResponse.text();
+      assertInlineElementsUseNonce(firstHtml, firstNonce);
+
+      assert.doesNotMatch(
+        firstResponse.headers.get('content-security-policy')!,
+        /(?:^|;)\s*upgrade-insecure-requests(?:\s*;|\s*$)/,
+        'HTTP pages must not send CSS and JavaScript to an unavailable HTTPS endpoint',
+      );
+
+      const httpsResponse = await fetch(`${origin}/en/`, {
+        headers: { 'X-Forwarded-Proto': 'https' },
+      });
+      assertSecurityHeaders(httpsResponse);
+      assert.match(
+        httpsResponse.headers.get('content-security-policy')!,
+        /(?:^|;)\s*upgrade-insecure-requests(?:\s*;|\s*$)/,
+        'HTTPS deployments must retain insecure-resource upgrades',
+      );
+      for (const response of [firstResponse, httpsResponse]) {
+        assert.match(response.headers.get('vary') ?? '', /X-Forwarded-Proto/i);
+      }
+
+      const stylesheetLinks = [
+        ...firstHtml.matchAll(
+          /<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/gi,
+        ),
+      ];
+      assert(
+        stylesheetLinks.length > 0,
+        'The page must reference its CSS bundle',
+      );
+      for (const [, href] of stylesheetLinks) {
+        const assetUrl = new URL(href, origin);
+        assert.equal(
+          assetUrl.origin,
+          origin,
+          'CSS must load from the page origin',
+        );
+        const asset = await fetch(assetUrl);
+        assert.equal(asset.status, 200, `CSS not found: ${assetUrl.pathname}`);
+        assert.match(asset.headers.get('content-type') ?? '', /^text\/css\b/i);
+        assert((await asset.text()).length > 0, 'CSS must not be empty');
+      }
 
       const secondResponse = await fetch(`${origin}/en/`);
       const secondNonce = assertSecurityHeaders(secondResponse);
       assert.notEqual(secondNonce, firstNonce);
+      assert.doesNotMatch(
+        secondResponse.headers.get('content-security-policy')!,
+        /(?:^|;)\s*upgrade-insecure-requests(?:\s*;|\s*$)/,
+        'An HTTPS request must not change the next HTTP response policy',
+      );
     } catch (error) {
       throw new Error(`${String(error)}\nNitro output:\n${output}`);
     } finally {

@@ -1,5 +1,6 @@
 import json
 from copy import deepcopy
+from datetime import date
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -50,6 +51,7 @@ class ResourceGuidesTests(NewsFixtureMixin, TestCase):
             cls.pages.append(page)
 
     def seed(self, **kwargs):
+        kwargs.setdefault("date", "2026-12-14")
         page_args = [arg for page in self.pages for arg in ("--page-id", str(page.pk))]
         call_command(
             "seed_resource_guides",
@@ -114,6 +116,14 @@ class ResourceGuidesTests(NewsFixtureMixin, TestCase):
                 self.assertEqual(guide.value["heading"], title)
                 self.assertEqual(guide.value["resource_section"], "technical")
                 self.assertEqual(guide.value["layout"], "three")
+                self.assertEqual(
+                    [card["date"] for card in guide.value["cards"]],
+                    [date(2026, 12, 14)] * 3,
+                )
+                self.assertEqual(
+                    [card["date"] for card in updated[1]["value"]["cards"]],
+                    ["2026-12-14"] * 3,
+                )
                 data = guide.block.get_api_representation(guide.value)
                 self.assertEqual(
                     [card["link"] for card in data["cards"][:2]],
@@ -137,20 +147,54 @@ class ResourceGuidesTests(NewsFixtureMixin, TestCase):
             page.refresh_from_db()
             body = deepcopy(page.body.get_prep_value())
             body[1]["value"]["heading"] = "編輯者修改的指引標題"
+            body[1]["value"]["cards"][0]["date"] = "2026-12-15"
             page.body = body
             page.save_revision().publish()
             before = [
                 (p.pk, StandardPage.objects.get(pk=p.pk).latest_revision_id)
                 for p in self.pages
             ]
-            self.seed(apply=True, backup=str(Path(directory) / "not-needed.json"))
+            self.seed(
+                apply=True, date=None, backup=str(Path(directory) / "not-needed.json")
+            )
             page.refresh_from_db()
             self.assertEqual(page.body[1].value["heading"], "編輯者修改的指引標題")
+            self.assertEqual(page.body[1].value["cards"][0]["date"], date(2026, 12, 15))
             for page_id, revision_id in before:
                 self.assertEqual(
                     StandardPage.objects.get(pk=page_id).latest_revision_id, revision_id
                 )
             self.assertFalse((Path(directory) / "not-needed.json").exists())
+
+    def test_new_guides_require_an_explicit_date_without_writing(self):
+        before = [
+            (deepcopy(p.body.get_prep_value()), p.revisions.count()) for p in self.pages
+        ]
+        for apply in (False, True):
+            with self.subTest(apply=apply), TemporaryDirectory() as directory:
+                backup = Path(directory) / "before.json"
+                with self.assertRaisesMessage(CommandError, "--date"):
+                    self.seed(date=None, apply=apply, backup=str(backup))
+                self.assertFalse(backup.exists())
+        for page, (body, count) in zip(self.pages, before, strict=True):
+            page.refresh_from_db()
+            self.assertEqual(page.body.get_prep_value(), body)
+            self.assertEqual(page.revisions.count(), count)
+
+    def test_invalid_or_non_iso_date_does_not_write_a_backup_or_pages(self):
+        before = [
+            (deepcopy(p.body.get_prep_value()), p.revisions.count()) for p in self.pages
+        ]
+        for invalid_date in ("2026-02-30", "2026/12/14", "20261214", ""):
+            with self.subTest(date=invalid_date), TemporaryDirectory() as directory:
+                backup = Path(directory) / "before.json"
+                with self.assertRaisesMessage(CommandError, "YYYY-MM-DD"):
+                    self.seed(date=invalid_date, apply=True, backup=str(backup))
+                self.assertFalse(backup.exists())
+        for page, (body, count) in zip(self.pages, before, strict=True):
+            page.refresh_from_db()
+            self.assertEqual(page.body.get_prep_value(), body)
+            self.assertEqual(page.revisions.count(), count)
 
     def test_one_draft_prevents_changes_to_both_languages(self):
         page = self.pages[1]

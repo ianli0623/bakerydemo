@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-16",
+  "scope": "local Docker Linux validation only",
+  "git_head": "240a61a1e78a91ca412f8dc4fb17c0f77a4e00d1",
+  "working_tree": "uncommitted local changes; no push or deployment",
+  "image": "semi-e187-gunicorn:local",
+  "image_id": "sha256:832a6185f3d4379fcdadaebbcdbeb0fd783be1c690c177ab07a3ce11833af509",
+  "gunicorn_version": "27.0.1",
+  "uwsgi_installed_in_image": false,
+  "gunicorn_config_sha256": "9af96825a2b5c65cf1a22cb3b4a42939a79897301bcce961caafc27403c5270e",
+  "process_model": {
+    "workers": 2,
+    "worker_class": "gthread",
+    "threads_per_worker": 4
+  },
+  "full_django_suite": {
+    "tests": 530,
+    "passed": 530,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nginx_http_https_tests": {
+    "tests": 4,
+    "executed": true,
+    "included_in_full_suite": true
+  },
+  "gunicorn_http_tests": {
+    "tests": 5,
+    "executed": true,
+    "included_in_full_suite": true
+  },
+  "http_smoke": {
+    "gunicorn": "27.0.1",
+    "uwsgi_installed": false,
+    "checks": [
+      {
+        "check": "login-and-csrf",
+        "passed": true
+      },
+      {
+        "route": "/admin/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/admin/pages/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/admin/images/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/admin/documents/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/api/v2/pages/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/api/v2/news/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/api/site-settings/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "route": "/account/security/windows-hello/enrol/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "check": "production-manifest-assets",
+        "count": 266,
+        "passed": true
+      }
+    ]
+  },
+  "hup_reload": "passed; authenticated and static HTTP checks repeated afterwards",
+  "final_image_shutdown": {
+    "exit_code": 0,
+    "seconds": 1.42,
+    "oom_killed": false
+  },
+  "dependency_check": "uv pip check: 79 installed packages compatible",
+  "format_checks": [
+    "Ruff check",
+    "Ruff format --check",
+    "git diff --check"
+  ],
+  "temporary_containers_removed": true,
+  "test_data": "container-local SQLite and temporary accounts, no existing database mounted",
+  "runtime_smoke_settings": "production middleware/static storage; localhost HTTP cookie and redirect overrides only",
+  "not_executed": [
+    "remote systemd change",
+    "remote deployment",
+    "physical Windows Hello authenticator interaction"
+  ],
+  "test_environment_deployed": false,
+  "production_environment_deployed": false,
+  "logs": ".codex-tmp/gunicorn-migration-20261216/ (local ignored artifacts)"
+}

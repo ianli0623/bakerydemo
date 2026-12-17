@@ -1,4 +1,9 @@
-export type CertificateStatus = 'pending' | 'valid' | 'suspended' | 'revoked';
+export type CertificateStatus =
+  | 'pending'
+  | 'valid'
+  | 'expired'
+  | 'suspended'
+  | 'revoked';
 
 export type CertificateWorkflowStatus = 'none';
 

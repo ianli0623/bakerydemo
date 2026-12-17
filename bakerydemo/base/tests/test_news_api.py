@@ -32,6 +32,13 @@ def legacy_card(title="舊消息", number="2026-12-01", url="https://example.com
 
 
 class NewsApiTests(NewsFixtureMixin, TestCase):
+    def test_separate_card_date_is_used_instead_of_the_number(self):
+        card = {**legacy_card(number="NEWS-001"), "date": "2026-12-14"}
+        self.home.body = legacy_block([card])
+        self.home.save_revision().publish()
+        item = self.get_news().json()["items"][0]
+        self.assertEqual(item["date"], "2026-12-14")
+
     def enable_unified(self):
         self.news_settings.unified_news_enabled = True
         self.news_settings.save()

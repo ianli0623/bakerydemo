@@ -6,6 +6,7 @@ import type {
 const statusMap: Record<string, CertificateStatus> = {
   PENDING: 'pending',
   VALID: 'valid',
+  EXPIRED: 'expired',
   SUSPENDED: 'suspended',
   REVOKED: 'revoked',
 };
@@ -58,6 +59,7 @@ export function toCertificateRegistryRecords(
       throw invalidPayload();
     }
 
+    // The API determines expiry and preserves suspended/revoked statuses.
     const status =
       typeof item.status === 'string' ? statusMap[item.status] : undefined;
     if (

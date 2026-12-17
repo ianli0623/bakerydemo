@@ -1,0 +1,27 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load i18n wagtailadmin_tags %}
+
+{% block bodyclass %}editor-view{% endblock %}
+
+{% block main_content %}
+    <h2>{{ object_title }}</h2>
+    {% if preview_url %}<p><a class="button button-secondary" href="{{ preview_url }}" target="_blank" rel="noopener">{% trans "Preview draft" %}</a></p>{% endif %}
+    {% if file_url %}
+        <p><a href="{{ file_url }}" target="_blank" rel="noopener">{% trans "View file" %}</a></p>
+        {% if kind == "images" %}<img src="{{ file_url }}" alt="{{ object_title }}" width="320">{% endif %}
+    {% endif %}
+    <dl>
+        {% for field in fields %}
+            <dt><strong>{{ field.label }}</strong></dt>
+            <dd>
+                {% if field.lines %}<ul>{% for line in field.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% else %}{{ field.value|default_if_none:"—" }}{% endif %}
+            </dd>
+        {% endfor %}
+    </dl>
+    {% if body %}<section aria-label="{% trans 'Content' %}">{{ body }}</section>{% endif %}
+    <footer class="footer w-grid md:w-grid-flow-col" data-browse-actions>
+        <nav class="actions actions--primary footer__container" aria-label="{% trans 'Actions' %}">
+            <a class="button" href="{{ index_url }}">{% icon name="arrow-left" %}{% trans "Back" %}</a>
+        </nav>
+    </footer>
+{% endblock %}

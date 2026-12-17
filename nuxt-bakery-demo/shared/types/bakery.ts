@@ -46,6 +46,7 @@ export interface BakeryContentLink {
 
 export interface BakeryCard {
   number: string;
+  date?: string | null;
   eyebrow: string;
   title: string;
   summary: string;

@@ -28,7 +28,6 @@ from bakerydemo.base.models import (
     BilingualNews,
     FooterText,
     LocalizedSiteContent,
-    Person,
 )
 
 # Use the same display alias field on the account page as the user editor.
@@ -135,30 +134,6 @@ def replace_userbar_accessibility_item(request, items, page):
         CustomAccessibilityItem() if isinstance(item, ContentCheckerItem) else item
         for item in items
     ]
-
-
-class PersonFilterSet(RevisionFilterSetMixin, WagtailFilterSet):
-    class Meta:
-        model = Person
-        fields = {
-            "job_title": ["icontains"],
-            "live": ["exact"],
-            "locked": ["exact"],
-        }
-
-
-class PersonViewSet(SnippetViewSet):
-    # Instead of decorating the Person model class definition in models.py with
-    # @register_snippet - which has Wagtail automatically generate an admin interface for this model - we can also provide our own
-    # SnippetViewSet class which allows us to customize the admin interface for this snippet.
-    # See the documentation for SnippetViewSet for more details
-    # https://docs.wagtail.org/en/stable/reference/viewsets.html#snippetviewset
-    model = Person
-    menu_label = "People"  # ditch this to use verbose_name_plural from model
-    icon = "group"  # change as required
-    list_display = ("first_name", "last_name", "job_title", "thumb_image")
-    list_export = ("first_name", "last_name", "job_title")
-    filterset_class = PersonFilterSet
 
 
 class FooterTextFilterSet(RevisionFilterSetMixin, WagtailFilterSet):

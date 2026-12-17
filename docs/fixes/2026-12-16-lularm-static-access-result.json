@@ -1,0 +1,184 @@
+{
+  "status": "fixed",
+  "release": "/srv/semi-e187/releases/20261215-group-permissions-240a61a",
+  "backup": "/srv/semi-e187/backups/static-access-20261216T003109Z",
+  "baseline": {
+    "currentStaticRootMode": "0o700",
+    "previousStaticRootMode": "0o700"
+  },
+  "changedDirectories": 57,
+  "changedFiles": 490,
+  "fileContentUnchanged": true,
+  "configurationUnchanged": true,
+  "allStaticPathsReadableByNginx": true,
+  "httpChecks": [
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/css/core.e41f0a50929d.css",
+      "status": 200,
+      "contentType": "text/css"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/css/core.e41f0a50929d.css",
+      "status": 200,
+      "contentType": "text/css"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/core.83202c8036ac.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/core.83202c8036ac.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/icons.1d4ddd7657c1.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/icons.1d4ddd7657c1.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/modal-workflow.c7d85612e1aa.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/modal-workflow.c7d85612e1aa.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/privacy-switch.86a4fd1e9a6b.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/privacy-switch.86a4fd1e9a6b.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/sidebar.640209f118df.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/sidebar.640209f118df.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor.873a11e5d7c4.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor.873a11e5d7c4.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/bootstrap-modal.07c3a78dcb1a.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/bootstrap-modal.07c3a78dcb1a.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/bootstrap-transition.80c77f2f36ae.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/bootstrap-transition.80c77f2f36ae.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/jquery-3.6.0.min.b99e3172f9b5.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/jquery-3.6.0.min.b99e3172f9b5.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/jquery-ui-1.13.2.min.c31c158b9d0c.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/jquery-ui-1.13.2.min.c31c158b9d0c.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/jquery.datetimepicker.695e601ad562.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/jquery.datetimepicker.695e601ad562.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/vendor/tag-it.0fff4fb55e10.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/vendor/tag-it.0fff4fb55e10.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "origin",
+      "path": "/static/wagtailadmin/js/wagtailadmin.7208545294ef.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "source": "public",
+      "path": "/static/wagtailadmin/js/wagtailadmin.7208545294ef.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    }
+  ]
+}

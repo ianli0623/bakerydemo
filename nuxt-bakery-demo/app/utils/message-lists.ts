@@ -30,13 +30,17 @@ export function toMessageList(
     total_pages: totalPages,
     total_count: cards.length,
     items: cards.slice(start, start + pageSize).map((card, index) => {
-      const label = card.number?.trim() || '';
+      const hasDate = Object.hasOwn(card, 'date');
+      const label = hasDate
+        ? card.date?.trim() || ''
+        : card.number?.trim() || '';
+      const date = normalizeDate(label);
       return {
         id: `${blockId}-${start + index}`,
         title: card.title,
         summary: card.summary,
-        date: normalizeDate(label),
-        date_label: label,
+        date,
+        date_label: hasDate ? date : label,
         category: card.eyebrow || '',
         link: card.link ?? {
           label: card.title,

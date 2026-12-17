@@ -74,11 +74,9 @@ def _legacy_card_entries(home, block, raw_block, site, locale):
         category = (card.get("eyebrow") or "").strip() or (prefix[1] if prefix else "")
         if prefix:
             title = title[prefix.end() :]
-        raw_date = (card.get("number") or "").strip()
-        try:
-            item_date = date.fromisoformat(raw_date).isoformat()
-        except ValueError:
-            item_date = ""
+        card_date = card.get("date")
+        item_date = card_date.isoformat() if isinstance(card_date, date) else ""
+        raw_date = item_date or (card.get("number") or "").strip()
         value = card.get("link") or {}
         page = value.get("internal_page")
         fragment = (value.get("fragment") or "").strip()

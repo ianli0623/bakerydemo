@@ -1,5 +1,21 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+class ReportAccess(models.Model):
+    """Permission catalog only; report data remains in its existing tables."""
+
+    class Meta:
+        managed = False
+        default_permissions = ()
+        verbose_name = _("Reports")
+        permissions = [
+            ("view_password_expiry_report", "Can view password expiry report"),
+            ("view_windows_hello_report", "Can view Windows Hello report"),
+            ("view_site_history_report", "Can view site history report"),
+            ("view_aging_pages_report", "Can view aging pages report"),
+        ]
 
 
 class UserSecurityState(models.Model):

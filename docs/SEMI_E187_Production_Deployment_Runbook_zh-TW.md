@@ -50,6 +50,8 @@ git diff --name-status "${deployedCommit}..${releaseCommit}"
 
 若無法確認變更是否影響資料庫，使用完整部署流程。
 
+後端 WSGI 伺服器已改用 Gunicorn。首次由 uWSGI 版本升級時，必須連同 systemd 的 `ExecStart` 一起切換，保留現有環境檔及靜態資源啟動檢查。請依 [Gunicorn 遷移說明](SEMI_E187_Gunicorn_Migration_zh-TW.md)準備及驗證；之後的程式更新仍依本手冊進行。
+
 ## 4. 本機部署前檢查
 
 ### 4.1 同步並確認 main
@@ -238,6 +240,19 @@ sudo bash -lc \
 
 顯示 `System check identified no issues` 後才可進行版本切換。
 
+### 7.4 安裝靜態資源驗收工具
+
+以下步驟使用候選版本的 `deploy/verify_static_assets.py`，將它安裝在 release 外，讓新版本與回復版本都能接受相同檢查。工具只讀取檔案與 HTTP 回應，不會自動變更權限。公開檔案以 Nginx 實際帳號 `www-data` 檢查；使用不同 Nginx 帳號的主機須一併調整。
+
+```bash
+sudo install -d -o root -g root -m 755 /srv/semi-e187/shared/tools
+sudo install -o root -g root -m 644 \
+  "$release/deploy/verify_static_assets.py" \
+  /srv/semi-e187/shared/tools/verify_static_assets.py
+```
+
+`asset_host` 必須符合本次目標主機：正式環境為 `e187.tw`，測試環境為 `lularm.com`。第 8、9 節的切換流程均須通過切換前檔案檢查及切換後完整 HTTPS 檢查。錯誤的靜態檔案不得只靠重啟服務或清除瀏覽器快取處理。
+
 ## 8. 前台限定部署
 
 只有在第 3 節確認變更未包含 Django、Python 套件、migration、環境設定或 Nginx 設定時，才使用本節。
@@ -256,12 +271,19 @@ sudo bash -lc \
 ### 8.2 切換 release 並只重啟前台
 
 ```bash
+asset_host="e187.tw" # 測試環境改為 lularm.com
+guard="/srv/semi-e187/shared/tools/verify_static_assets.py"
 old_target="$(readlink -f /srv/semi-e187/app)"
+
+sudo /usr/bin/python3 "$guard" --release "$release" --reader www-data || exit 1
+sudo /usr/bin/python3 "$guard" --release "$old_target" --reader www-data || exit 1
 
 if sudo systemctl stop semi-e187-frontend \
   && sudo ln -sfn "$release" /srv/semi-e187/app \
   && sudo systemctl start semi-e187-frontend \
-  && test "$(systemctl is-active semi-e187-frontend)" = "active"
+  && test "$(systemctl is-active semi-e187-frontend)" = "active" \
+  && sudo /usr/bin/python3 "$guard" --release "$release" \
+    --reader www-data --base-url "https://$asset_host" --all-files
 then
   printf 'DEPLOYED=%s\nPREVIOUS=%s\n' \
     "$(readlink -f /srv/semi-e187/app)" \
@@ -269,6 +291,8 @@ then
 else
   sudo ln -sfn "$old_target" /srv/semi-e187/app
   sudo systemctl restart semi-e187-frontend
+  sudo /usr/bin/python3 "$guard" --release "$old_target" \
+    --reader www-data --base-url "https://$asset_host" --all-files
   printf 'ROLLED_BACK=%s\n' "$old_target"
   exit 1
 fi
@@ -321,14 +345,21 @@ sudo bash -lc \
 ### 9.3 原子切換並設定失敗回復
 
 ```bash
+asset_host="e187.tw" # 測試環境改為 lularm.com
+guard="/srv/semi-e187/shared/tools/verify_static_assets.py"
 old_target="$(readlink -f /srv/semi-e187/app)"
+
+sudo /usr/bin/python3 "$guard" --release "$release" --reader www-data || exit 1
+sudo /usr/bin/python3 "$guard" --release "$old_target" --reader www-data || exit 1
 
 sudo systemctl stop semi-e187-frontend semi-e187-backend
 sudo ln -sfn "$release" /srv/semi-e187/app
 
 if sudo systemctl start semi-e187-backend semi-e187-frontend \
   && test "$(systemctl is-active semi-e187-backend)" = "active" \
-  && test "$(systemctl is-active semi-e187-frontend)" = "active"
+  && test "$(systemctl is-active semi-e187-frontend)" = "active" \
+  && sudo /usr/bin/python3 "$guard" --release "$release" \
+    --reader www-data --base-url "https://$asset_host" --all-files
 then
   printf 'DEPLOYED=%s\nPREVIOUS=%s\n' \
     "$(readlink -f /srv/semi-e187/app)" \
@@ -336,6 +367,8 @@ then
 else
   sudo ln -sfn "$old_target" /srv/semi-e187/app
   sudo systemctl restart semi-e187-backend semi-e187-frontend
+  sudo /usr/bin/python3 "$guard" --release "$old_target" \
+    --reader www-data --base-url "https://$asset_host" --all-files
   printf 'ROLLED_BACK=%s\n' "$old_target"
   exit 1
 fi
@@ -376,6 +409,39 @@ curl -L -sS -o /dev/null \
 ```
 
 上述網址應回傳正常的 `2xx`，或依預期導向登入頁後回傳 `2xx`。
+
+#### 10.2.1 後台靜態資源驗收
+
+HTML 回傳 200 不代表 CSS、JavaScript 已正常載入。候選版本切換前，須以 Nginx 的實際執行帳號驗證靜態檔案可讀；切換後再確認公開 HTTPS 回應及 MIME 類型。
+
+以下完整檢查先驗證所有靜態檔案與目錄是否可讀、manifest 指向的檔案是否存在，再逐一比對公開 HTTPS 回應的狀態碼、MIME 類型及內容 SHA-256。正式環境使用 `e187.tw`；測試環境改為 `lularm.com`。`release` 須沿用本次已確認的候選版本路徑。
+
+```bash
+asset_host="e187.tw"
+sudo /usr/bin/python3 /srv/semi-e187/shared/tools/verify_static_assets.py \
+  --release "$release" --reader www-data \
+  --base-url "https://$asset_host" --all-files \
+  --report "/srv/semi-e187/backups/static-check-${release_id}.json"
+```
+
+輸出必須包含 `"passed": true`，且程序結束碼為 `0`。候選版本尚未切換時，省略 `--base-url` 與 `--all-files`，只檢查候選版本檔案；公開 HTTPS 檢查須在切換後執行。任一 `403`、HTML 偽裝為 CSS/JavaScript、檔案缺失或內容不同，都會結束碼 `1`，使第 8、9 節流程進入回復。
+
+正式設定使用 `bakerydemo.static_storage.PublicStaticFilesStorage`，明確將公開靜態檔案及 `.gz`、`.br` 壓縮檔寫為 `644`，目錄寫為 `755`。即使建置子程序使用 `umask 077` 也能產生可讀檔案。私有上傳檔案、環境檔及金鑰沿用原有私有權限。複製舊版本仍可能繼承 `700` 目錄或 `600` 檔案，因此不能省略檢查；修復權限時，範圍只限經確認的公開靜態目錄。
+
+#### 10.2.2 後端啟動前自動檢查
+
+測試機於 2026-12-16 加入以下 systemd drop-in；正式機須在核准部署此防護版本時另行安裝。服務會以既有 `deploy` 帳號檢查公開權限及 manifest；失敗時後端不啟動，避免把靜態檔案不可讀的版本誤判為啟動成功。這項檢查不會呼叫 HTTPS，切換流程仍須執行第 10.2.1 節的實際 Nginx 與 HTTP 檢查。
+
+檔案：`/etc/systemd/system/semi-e187-backend.service.d/90-static-assets-guard-20261216.conf`。
+
+```ini
+[Service]
+ExecStartPre=/usr/bin/python3 /srv/semi-e187/shared/tools/verify_static_assets.py --release /srv/semi-e187/app
+```
+
+安裝前先確認共享工具可由服務帳號讀取，並且目前版本可通過檢查；安裝後執行 `sudo systemctl daemon-reload`。驗證啟動檢查可用 `systemctl show semi-e187-backend -p ExecStartPre`。若啟動遭阻擋，依工具輸出修正候選版本，或回復已通過檢查的版本。
+
+若 CSS 或 JavaScript 回傳 `403 text/html`，先查 Nginx 的 `Permission denied` 紀錄及檔案路徑權限。MIME 錯誤可能來自 HTML 錯誤頁，應修復讀取失敗，保留 `nosniff` 與 CSP 設定。
 
 ### 10.3 錯誤日誌
 
@@ -481,11 +547,15 @@ sudo systemctl restart semi-e187-frontend
 
 ```bash
 previous="<部署時輸出的 PREVIOUS 路徑>"
+asset_host="e187.tw" # 測試環境改為 lularm.com
 
 case "$previous" in
   /srv/semi-e187/releases/*) ;;
   *) echo "不安全的回復路徑：$previous"; exit 1 ;;
 esac
+
+sudo /usr/bin/python3 /srv/semi-e187/shared/tools/verify_static_assets.py \
+  --release "$previous" --reader www-data || exit 1
 
 sudo systemctl stop semi-e187-frontend semi-e187-backend
 sudo ln -sfn "$previous" /srv/semi-e187/app
@@ -494,6 +564,10 @@ sudo systemctl start semi-e187-backend semi-e187-frontend
 readlink -f /srv/semi-e187/app
 cat /srv/semi-e187/app/DEPLOYED_COMMIT
 systemctl is-active nginx semi-e187-backend semi-e187-frontend
+
+sudo /usr/bin/python3 /srv/semi-e187/shared/tools/verify_static_assets.py \
+  --release "$previous" --reader www-data \
+  --base-url "https://$asset_host" --all-files
 ```
 
 回復後重新執行第 10 節。若部署包含 migration，不可未經確認直接反向 migration 或覆蓋正式資料庫。
@@ -527,6 +601,7 @@ systemctl is-active nginx semi-e187-backend semi-e187-frontend
 - [ ] Django `manage.py check` 通過。
 - [ ] 完整部署已建立有效的 PostgreSQL 備份。
 - [ ] `collectstatic` 已完成。
+- [ ] 候選及回復版本均通過靜態檔案讀取與 manifest 檢查。
 - [ ] 已記錄切換前的 `old_target`。
 
 ### 部署後
@@ -535,5 +610,6 @@ systemctl is-active nginx semi-e187-backend semi-e187-frontend
 - [ ] `nginx`、後端與前端服務皆為 `active`。
 - [ ] 前台、`www`、後台與登入頁健康檢查正常。
 - [ ] 最近 10 分鐘沒有新的應用程式錯誤日誌。
+- [ ] 候選版本靜態檔可由 Nginx 讀取；公開 CSS、JavaScript 回傳成功且 MIME 類型正確。
 - [ ] 已用瀏覽器確認本次修改。
 - [ ] 舊 release 與必要備份仍保留。

@@ -30,7 +30,7 @@
                     {% if page.featured_section_1 %}
                         <h2 class="featured-cards__title">{{ page.featured_section_1_title }}</h2>
                         <ul class="featured-cards__list">
-                            {% for childpage in page.featured_section_1.specific.children|slice:"3" %}
+                            {% for childpage in page.featured_section_1.get_children.live.public.specific|slice:"3" %}
                                 <li>
                                     {% include "includes/card/listing-card.html" with page=childpage h2=False %}
                                 </li>
@@ -76,8 +76,8 @@
                 <div class="col-md-12 locations-section">
                     {% if page.featured_section_2 %}
                         <h2 class="locations-section__title">{{ page.featured_section_2_title }}</h2>
-                        {% for childpage in page.featured_section_2.specific.children|slice:"3" %}
-                            {% include "includes/card/location-card.html" with page=childpage %}
+                        {% for childpage in page.featured_section_2.get_children.live.public.specific|slice:"3" %}
+                            {% include "includes/card/listing-card.html" with page=childpage %}
                         {% endfor %}
                     {% endif %}
                 </div>
@@ -91,7 +91,7 @@
                         <div class="col-md-12 blog-section">
                             <h2 class="blog-section__title">{{ page.featured_section_3_title }}</h2>
                             <div class="blog-section__grid">
-                                {% for childpage in page.featured_section_3.specific.children|slice:"6" %}
+                                {% for childpage in page.featured_section_3.get_children.live.public.specific|slice:"6" %}
                                     {% include "includes/card/picture-card.html" with page=childpage portrait=True %}
                                 {% endfor %}
                             </div>

@@ -49,3 +49,41 @@ test('message list keeps invalid date labels as text and does not invent destina
   assert.equal(result.items[0].link.kind, 'disabled');
   assert.equal(toList('empty', [], 2).page, 1);
 });
+
+test('message lists use the separate date instead of the card number', () => {
+  const result = messageUtils.toMessageList(
+    'announcements',
+    [
+      {
+        number: 'NEWS-001',
+        date: '2026-12-14',
+        title: 'Notice',
+        summary: 'Text',
+        eyebrow: '',
+        link: null,
+      },
+    ],
+    1,
+  );
+  assert.equal(result.items[0].date, '2026-12-14');
+  assert.equal(result.items[0].date_label, '2026-12-14');
+});
+
+test('an explicitly empty date does not turn a number into a publication date', () => {
+  const result = messageUtils.toMessageList(
+    'announcements',
+    [
+      {
+        number: '20260323',
+        date: null,
+        title: 'Notice',
+        summary: 'Text',
+        eyebrow: '',
+        link: null,
+      },
+    ],
+    1,
+  );
+  assert.equal(result.items[0].date, '');
+  assert.equal(result.items[0].date_label, '');
+});

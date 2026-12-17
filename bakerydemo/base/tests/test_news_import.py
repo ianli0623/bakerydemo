@@ -44,23 +44,81 @@ class NewsImportTests(NewsFixtureMixin, TestCase):
         )
         return json.loads(output.getvalue())
 
+    def source_snapshot(self):
+        # Compare the stored JSON, not lazy StreamField values that may contain
+        # Python dates until the page is reloaded from the database.
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT page_ptr_id, body FROM base_homepage "
+                "WHERE page_ptr_id IN (%s, %s) ORDER BY page_ptr_id",
+                [self.home.pk, self.en_home.pk],
+            )
+            bodies = cursor.fetchall()
+        revisions = {
+            page.pk: list(page.revisions.order_by("pk").values_list("pk", "content"))
+            for page in (self.home, self.en_home)
+        }
+        return bodies, revisions
+
     def test_preview_is_read_only_and_never_pairs_by_position_or_date_alone(self):
+        original = self.source_snapshot()
         result = self.preview()
         self.assertEqual(result["candidate_count"], 3)
         self.assertEqual(result["paired_count"], 1)
         self.assertEqual(result["needs_review_count"], 2)
         self.assertFalse(BilingualNews.objects.exists())
+        self.assertEqual(self.source_snapshot(), original)
 
     def test_apply_only_creates_drafts_and_is_idempotent(self):
-        original = list(self.home.body.raw_data)
+        original = self.source_snapshot()
         self.preview("--apply")
         self.preview("--apply")
         self.assertEqual(BilingualNews.objects.count(), 3)
         self.assertFalse(BilingualNews.objects.filter(live=True).exists())
-        self.home.refresh_from_db()
-        self.assertEqual(list(self.home.body.raw_data), original)
+        self.assertEqual(self.source_snapshot(), original)
         self.news_settings.refresh_from_db()
         self.assertFalse(self.news_settings.unified_news_enabled)
+
+    def test_import_reads_legacy_and_explicit_dates_without_rewriting_source(self):
+        raw = [
+            {
+                "type": "card_grid",
+                "id": "52b8e9f2-2b50-4ed7-b131-9959c2b5d573",
+                "value": {
+                    "heading": "最新消息",
+                    "display_mode": "news_list",
+                    "layout": "three",
+                    "cards": [
+                        legacy_card("舊格式日期", number="2026/03/23"),
+                        {
+                            **legacy_card("獨立日期", number="NEWS-002"),
+                            "date": "2026-12-14",
+                        },
+                    ],
+                },
+            }
+        ]
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "UPDATE base_homepage SET body = %s WHERE page_ptr_id = %s",
+                [json.dumps(raw), self.home.pk],
+            )
+        self.en_home.body = []
+        self.en_home.save_revision().publish()
+        original = self.source_snapshot()
+
+        self.preview()
+        result = self.preview("--apply")
+
+        self.assertEqual(result["created_drafts"], 2)
+        self.assertEqual(
+            {
+                str(value)
+                for value in BilingualNews.objects.values_list("date", flat=True)
+            },
+            {"2026-03-23", "2026-12-14"},
+        )
+        self.assertEqual(self.source_snapshot(), original)
 
     def test_duplicate_destinations_are_not_merged_automatically(self):
         self.home.body = legacy_block([legacy_card("一"), legacy_card("二")])
