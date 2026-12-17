@@ -140,6 +140,11 @@ for (const { cmsBaseUrl, imageOrigin } of [
 
       const firstResponse = await fetch(`${origin}/en/`);
       assert.equal(firstResponse.status, 200);
+      assert.match(
+        firstResponse.headers.get('cache-control') ?? '',
+        /(?:^|,)\s*no-transform\s*(?:,|$)/i,
+        'SSR HTML must reach Vue without CDN email/DOM rewriting',
+      );
       const firstNonce = assertSecurityHeaders(firstResponse);
       const imageSources = firstResponse.headers
         .get('content-security-policy')!
@@ -172,7 +177,22 @@ for (const { cmsBaseUrl, imageOrigin } of [
       );
       for (const response of [firstResponse, httpsResponse]) {
         assert.match(response.headers.get('vary') ?? '', /X-Forwarded-Proto/i);
+        assert.match(
+          response.headers.get('cache-control') ?? '',
+          /(?:^|,)\s*no-transform\s*(?:,|$)/i,
+        );
       }
+
+      const apiResponse = await fetch(`${origin}/api/bakery/site-settings`);
+      assert.match(
+        apiResponse.headers.get('content-type') ?? '',
+        /application\/json/i,
+      );
+      assert.doesNotMatch(
+        apiResponse.headers.get('cache-control') ?? '',
+        /no-transform/i,
+        'The HTML integrity policy must not change JSON API caching',
+      );
 
       const stylesheetLinks = [
         ...firstHtml.matchAll(
@@ -193,6 +213,11 @@ for (const { cmsBaseUrl, imageOrigin } of [
         const asset = await fetch(assetUrl);
         assert.equal(asset.status, 200, `CSS not found: ${assetUrl.pathname}`);
         assert.match(asset.headers.get('content-type') ?? '', /^text\/css\b/i);
+        assert.doesNotMatch(
+          asset.headers.get('cache-control') ?? '',
+          /no-transform/i,
+          'Versioned static assets retain their existing cache policy',
+        );
         assert((await asset.text()).length > 0, 'CSS must not be empty');
       }
 
