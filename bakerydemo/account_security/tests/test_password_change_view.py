@@ -136,6 +136,32 @@ class SecurityPasswordChangeViewTests(TestCase):
 
         self.assertRedirects(response, reverse("wagtailadmin_home"))
 
+    def test_twelve_character_password_without_symbols_can_sign_in_to_admin(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+            self.url,
+            {
+                "old_password": "Current-Password-1!",
+                "new_password1": "FalconRiver7",
+                "new_password2": "FalconRiver7",
+            },
+        )
+
+        self.assertRedirects(response, reverse("wagtailadmin_home"))
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("FalconRiver7"))
+        self.assertFalse(self.user.account_security_state.must_change_password)
+
+        self.client.logout()
+        response = self.client.post(
+            reverse("wagtailadmin_login"),
+            {"username": self.user.email, "password": "FalconRiver7"},
+        )
+
+        self.assertRedirects(response, reverse("wagtailadmin_home"))
+        self.assertEqual(self.client.session["_auth_user_id"], str(self.user.pk))
+
     def test_password_inputs_do_not_render_values(self):
         self.client.force_login(self.user)
 
@@ -162,7 +188,7 @@ class SecurityPasswordChangeViewTests(TestCase):
         expected_rules = [
             "你的密碼不能與其他個人資訊太相近。",
             "你的密碼必須包含至少 12 個字元。",
-            "請使用至少 12 個字元，並包含英文大寫、英文小寫、數字及特殊符號。",
+            "請使用至少 12 個字元，並包含英文大寫、英文小寫及數字。",
             "新密碼不能與最近使用的 3 組密碼相同。",
             "你不能使用常見的密碼。",
             "你的密碼不能全都是數字。",
@@ -170,3 +196,4 @@ class SecurityPasswordChangeViewTests(TestCase):
         for rule in expected_rules:
             with self.subTest(rule=rule):
                 self.assertContains(response, rule)
+        self.assertNotContains(response, "特殊符號")

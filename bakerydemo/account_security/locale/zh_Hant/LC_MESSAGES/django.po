@@ -148,12 +148,10 @@ msgstr "密碼至少必須包含 1 個英文小寫字母。"
 msgid "The password must contain a number."
 msgstr "密碼至少必須包含 1 個數字。"
 
-msgid "The password must contain a symbol."
-msgstr "密碼至少必須包含 1 個特殊符號。"
-
 msgid ""
-"Use at least 12 characters with uppercase, lowercase, number, and symbol."
-msgstr "請使用至少 12 個字元，並包含英文大寫、英文小寫、數字及特殊符號。"
+"Use at least 12 characters with uppercase English letters, lowercase English "
+"letters, and numbers."
+msgstr "請使用至少 12 個字元，並包含英文大寫、英文小寫及數字。"
 
 msgid "This password was recently used. Choose a different password."
 msgstr "這組密碼最近使用過，請選擇其他密碼。"

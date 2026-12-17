@@ -32,14 +32,6 @@ class PasswordComplexityValidator:
                 "number",
                 _("The password must contain a number."),
             ),
-            (
-                any(
-                    not character.isalnum() and not character.isspace()
-                    for character in password
-                ),
-                "symbol",
-                _("The password must contain a symbol."),
-            ),
         )
         errors = [
             ValidationError(message, code=code)
@@ -51,7 +43,8 @@ class PasswordComplexityValidator:
 
     def get_help_text(self):
         return _(
-            "Use at least 12 characters with uppercase, lowercase, number, and symbol."
+            "Use at least 12 characters with uppercase English letters, lowercase English "
+            "letters, and numbers."
         )
 
 

@@ -29,4 +29,6 @@ class AccountSecurityTranslationTests(SimpleTestCase):
             labels = [str(field.label) for field in form.fields.values()]
 
         self.assertIn("至少 12 個字元", help_text)
+        self.assertIn("英文大寫、英文小寫及數字", help_text)
+        self.assertNotIn("特殊符號", help_text)
         self.assertEqual(labels, ["目前密碼", "新密碼", "確認新密碼"])
